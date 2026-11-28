@@ -30,7 +30,7 @@ export const lowDoseLungCt: Scan = {
     'No preparation and no contrast. Published self-pay prices run from $99 to about $224. [src:cleveland]',
   ],
 
-  reviewedBy: { reviewer: 'angel-rivera' },
+  reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
     cost: 'Usually $0 for eligible people under Medicare, Medicaid and most private plans; $99 to $224 self-pay [src:ala] [src:highpoint]',
     duration: 'About 15 minutes; the scan itself under a minute [src:ala]',

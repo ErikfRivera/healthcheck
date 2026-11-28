@@ -30,7 +30,7 @@ export const fullBodyMri: Scan = {
     'Published U.S. prices run from $499 for a 22-minute scan to $3,999 for the most extensive packages; insurance rarely covers it. [src:prenuvo-pricing]',
   ],
 
-  reviewedBy: { reviewer: 'angel-rivera' },
+  reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
     cost: '$499 to $3,999 in 2026 list prices at Prenuvo, Ezra and SimonMed; rarely covered by insurance [src:prenuvo-pricing] [src:cleveland]',
     duration: '22 to 75 minutes in the scanner depending on protocol; about 1 to 1.5 hours on site [src:cleveland]',

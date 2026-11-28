@@ -152,8 +152,8 @@ Every number on the site is a placeholder, marked `PLACEHOLDER` in
       `TODO(launch)` in `src/components/StructuredData.astro`)
 - [x] Named medical reviewer on the scan pages: Angel Rivera, MD
       (`src/data/reviewers.ts`, bio at `/reviewers/angel-rivera/`, `reviewedBy`
-      in the JSON-LD). Still to do: add each page's review date
-      (`reviewedBy.date`, which also emits `lastReviewed`); add his license
+      in the JSON-LD), reviewed 2026-11-27 (`reviewedBy.date`, which also
+      emits `lastReviewed`; update it on each re-review). Still to do: add his license
       number or NPI, board status and training, each with a link that verifies
       it; add a real headshot. His public profile lists psychiatry as his
       specialty, so a radiologist or the relevant specialist (cardiology for

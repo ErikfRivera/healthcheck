@@ -25,6 +25,7 @@ export const brainMri: Scan = {
     'Published prices: $799 for a standalone screening brain scan, versus a $613 average and $293 to $1,980 range for a single-region MRI without contrast on MDsave. [src:mdsave]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
     cost: '$293 to $1,980 for a single-region MRI on MDsave, averaging $613; Prenuvo lists a brain-only screen at $799 [src:mdsave]',
     duration: '30 to 60 minutes; about 15 to 25 minutes for abbreviated screening protocols [src:cleveland]',

@@ -30,6 +30,7 @@ export const ctAngiography: Scan = {
     'Contrast requires a kidney-function check: the risk of contrast-associated kidney injury is about 5% with normal function and 30% when eGFR is under 30. [src:acr-nkf]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
     cost: '$253 to $3,425 cash across 57 Indiana hospitals, median $838; AI plaque analysis can add $850 [src:selfpayrates] [src:veevo]',
     duration: '20 to 60 minutes in the room; 1 to 2 minutes in the scanner [src:cleveland]',

@@ -25,6 +25,7 @@ export const multiCancerBloodTest: Scan = {
     'The one FDA-approved cancer-screening blood test, Guardant’s Shield, screens for colorectal cancer only (83% sensitivity) and is Medicare-covered. [src:eclipse]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
     cost: '$949 list price for Galleri, $599 to $799 through providers and offers; most insurance does not cover it [src:galleri-request] [src:galleri-hcp]',
     duration: 'Blood draw of about 20 mL in two tubes, under 5 minutes [src:galleri-patient]',

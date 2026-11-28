@@ -1,0 +1,120 @@
+---
+/**
+ * Bio page for each medical reviewer, listing the pages they reviewed. The
+ * list is derived from the scans' `reviewedBy`, so it cannot drift from the
+ * bylines.
+ */
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { scans, site } from '../../data/site';
+import { reviewers, reviewCopy, type Reviewer } from '../../data/reviewers';
+
+export const getStaticPaths = (() =>
+  Object.values(reviewers).map((r) => ({ params: { id: r.id }, props: { reviewer: r as Reviewer } }))) satisfies GetStaticPaths;
+
+const { reviewer } = Astro.props;
+const reviewed = scans.filter((s) => s.reviewedBy?.reviewer === reviewer.id);
+const origin = Astro.site?.href ?? '/';
+const url = new URL(reviewer.path, origin).href;
+const title = `${reviewer.name}, ${reviewer.credential}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url,
+  name: `${title} — ${reviewCopy.bioKicker} — ${site.name}`,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${url}#person`,
+    name: reviewer.name,
+    honorificSuffix: reviewer.credential,
+    jobTitle: reviewer.title,
+    description: reviewer.bio,
+    url,
+    sameAs: reviewer.profiles.map((p) => p.url),
+  },
+};
+---
+
+<Base
+  title={`${title}, ${reviewCopy.bioKicker.toLowerCase()} — ${site.name}`}
+  description={reviewer.bio}
+  mdPath={reviewer.path.replace(/\/$/, '.md')}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Nav />
+
+  <main id="main">
+    <div class="page">
+      <article class="reviewer">
+        <span class="kicker">{reviewCopy.bioKicker} · {reviewer.specialty}</span>
+        <h1 class="reviewer-headline">{title}</h1>
+        <p class="reviewer-body">{reviewer.bio}</p>
+        <p class="reviewer-scope">{reviewCopy.scope}</p>
+
+        <h2 class="reviewer-h2">{reviewCopy.reviewedHeading}</h2>
+        <ul class="reviewer-list">
+          {
+            reviewed.map((s) => (
+              <li>
+                <a href={`/scans/${s.slug}/`}>{s.title}</a>
+                {s.reviewedBy?.date && <span class="tnum"> · {s.reviewedBy.date}</span>}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2 class="reviewer-h2">{reviewCopy.profilesHeading}</h2>
+        <ul class="reviewer-list">
+          {
+            reviewer.profiles.map((p) => (
+              <li>
+                <a href={p.url} rel="noopener">{p.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <hr class="rule" />
+
+      <SiteFooter />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .reviewer {
+    padding: 84px 0 70px;
+    max-width: 68ch;
+  }
+
+  .reviewer-headline {
+    font-size: 32px;
+    line-height: 42px;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  .reviewer-body,
+  .reviewer-scope {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--ink-78);
+    margin: 24px 0 0;
+  }
+
+  .reviewer-h2 {
+    font-size: 20px;
+    line-height: 28px;
+    margin: 42px 0 0;
+  }
+
+  .reviewer-list {
+    font-size: 15.5px;
+    line-height: 28px;
+    margin: 12px 0 0;
+    padding-left: 20px;
+  }
+</style>

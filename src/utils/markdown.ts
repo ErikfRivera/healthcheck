@@ -37,6 +37,7 @@ import {
 } from '../data/locations';
 import { citeMd, sourceIndex, stripCites } from './cite';
 import { methodFacts } from '../data/scans/types';
+import { reviewers, reviewCopy, type Reviewer } from '../data/reviewers';
 import {
   getLegacyEntries,
   legacyHref,
@@ -91,6 +92,12 @@ export const pages: readonly Page[] = [
     mdPath: cityMdPath(city),
     title: mriCityPage.title(city.city),
     blurb: city.metaDescription,
+  })),
+  ...Object.values(reviewers).map((r) => ({
+    path: r.path,
+    mdPath: r.path.replace(/\/$/, '.md'),
+    title: `${r.name}, ${r.credential} — ${reviewCopy.bioKicker.toLowerCase()}`,
+    blurb: r.bio,
   })),
 ];
 
@@ -181,6 +188,13 @@ export function renderHomeMarkdown(): string {
   ].join('\n');
 }
 
+function reviewerLine(scan: Scan): string[] {
+  if (!scan.reviewedBy) return [];
+  const r = reviewers[scan.reviewedBy.reviewer];
+  const on = scan.reviewedBy.date ? ` ${reviewCopy.onLabel} ${scan.reviewedBy.date}` : '';
+  return [`${reviewCopy.byline} [${r.name}, ${r.credential}](${r.path.replace(/\/$/, '.md')})${on}.`, ''];
+}
+
 export function renderScanMarkdown(scan: Scan): string {
   const n = sourceIndex(scan);
   const c = (text: string) => citeMd(text, n);
@@ -196,6 +210,7 @@ export function renderScanMarkdown(scan: Scan): string {
     '',
     `*${scanPage.alsoCalled}: ${scan.aka.join(', ')}. ${scanPage.updatedLabel} ${scan.updated}.*`,
     '',
+    ...reviewerLine(scan),
     ...priceLine(scan),
     scan.answer,
     '',
@@ -505,6 +520,35 @@ export async function renderLlmsTxt(origin: URL | undefined): Promise<string> {
     '',
     `- ${footer.disclaimer}`,
     '- All prices shown are "from" prices and vary by imaging center and location.',
+    '',
+  ].join('\n');
+}
+
+/** Markdown twin of a reviewer bio page. */
+export function renderReviewerMarkdown(r: Reviewer): string {
+  const reviewed = scans.filter((s) => s.reviewedBy?.reviewer === r.id);
+  return [
+    `# ${r.name}, ${r.credential}`,
+    '',
+    `*${reviewCopy.bioKicker} · ${r.specialty}*`,
+    '',
+    r.bio,
+    '',
+    reviewCopy.scope,
+    '',
+    `## ${reviewCopy.reviewedHeading}`,
+    '',
+    reviewed
+      .map((s) => `- [${s.title}](/scans/${s.slug}.md)${s.reviewedBy?.date ? ` · ${s.reviewedBy.date}` : ''}`)
+      .join('\n'),
+    '',
+    `## ${reviewCopy.profilesHeading}`,
+    '',
+    r.profiles.map((p) => `- [${p.label}](${p.url})`).join('\n'),
+    '',
+    '---',
+    '',
+    footer.disclaimer,
     '',
   ].join('\n');
 }

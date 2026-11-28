@@ -150,9 +150,14 @@ Every number on the site is a placeholder, marked `PLACEHOLDER` in
 - [ ] Legal review of the medical disclaimer in the footer
 - [ ] Add Offer/price structured data once real prices land (see the
       `TODO(launch)` in `src/components/StructuredData.astro`)
-- [ ] Add a named medical reviewer (MD or board-certified radiologist) to the
-      scan pages, with a bio page, and set `reviewedBy` in the JSON-LD; the
-      content is written to be reviewed, not to replace review
+- [x] Named medical reviewer on the scan pages: Angel Rivera, MD
+      (`src/data/reviewers.ts`, bio at `/reviewers/angel-rivera/`, `reviewedBy`
+      in the JSON-LD). Still to do: add each page's review date
+      (`reviewedBy.date`, which also emits `lastReviewed`); add his license
+      number or NPI, board status and training, each with a link that verifies
+      it; add a real headshot. His public profile lists psychiatry as his
+      specialty, so a radiologist or the relevant specialist (cardiology for
+      the heart scans) would strengthen review of the imaging pages
 - [ ] Submit `sitemap-index.xml` in Google Search Console after deploy
 - [ ] Verify the site in Bing Webmaster Tools, submit the sitemap and turn on
       IndexNow; Copilot and ChatGPT search retrieve through Bing

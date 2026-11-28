@@ -31,6 +31,7 @@ export const dexaScan: Scan = {
     'Stop calcium supplements 24 hours before the scan, and wait after any barium or contrast study. [src:radiologyinfo]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
     cost: '$64 to $432 for bone density on MDsave, averaging $145; body composition from $39 [src:mdsave] [src:bodyspec]',
     duration: '10 to 30 minutes for a spine-and-hip scan; about 7 to 12 minutes for body composition [src:radiologyinfo]',

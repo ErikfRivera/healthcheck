@@ -14,6 +14,7 @@
 import { site, footer, scanPage, scansIndex, type Scan } from '../data/site';
 import { siteSummary } from '../utils/markdown';
 import { stripCites } from '../utils/cite';
+import { reviewers } from '../data/reviewers';
 
 interface Props {
   scan: Scan;
@@ -26,6 +27,18 @@ const orgId = new URL('#organization', origin).href;
 const siteId = new URL('#website', origin).href;
 const testId = `${pageUrl}#test`;
 const pageId = `${pageUrl}#webpage`;
+
+const reviewer = scan.reviewedBy && reviewers[scan.reviewedBy.reviewer];
+const reviewerUrl = reviewer && new URL(reviewer.path, origin).href;
+const reviewedBy = reviewer && {
+  '@type': 'Person',
+  '@id': `${reviewerUrl}#person`,
+  name: reviewer.name,
+  honorificSuffix: reviewer.credential,
+  jobTitle: reviewer.title,
+  url: reviewerUrl,
+  sameAs: reviewer.profiles.map((p) => p.url),
+};
 
 const conditions = scan.schema.usedToDiagnose.map((name) => ({
   '@type': 'MedicalCondition',
@@ -78,6 +91,8 @@ const graph = {
       about: { '@id': testId },
       mainEntity: { '@id': testId },
       dateModified: scan.updated,
+      ...(reviewedBy && { reviewedBy }),
+      ...(scan.reviewedBy?.date && { lastReviewed: scan.reviewedBy.date }),
       lastReviewed: scan.updated,
       audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
       medicalAudience: { '@type': 'MedicalAudience', audienceType: 'Patient' },

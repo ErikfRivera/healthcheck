@@ -141,8 +141,10 @@ price data.
   search snippets.
 
 **D. Improve: scan and city pages (B → A needs first-party work)**
-1. Name a physician or radiologist reviewer with a bio page, and set `reviewedBy` (README launch
-   item). This is the largest single lift for a YMYL site.
+1. ~~Name a physician reviewer with a bio page.~~ Done on 2026-11-28: Angel Rivera, MD, credited on
+   all 12 scan pages, with a bio page and `reviewedBy` in the JSON-LD. Still open: review dates,
+   verifiable license, board and training details, a headshot, and a specialist reviewer for the
+   imaging pages (his listed specialty is psychiatry).
 2. Run a first-party price survey: call the centers listed on the city pages and a sample per
    scan, then publish the date, method and count. Each city page already tells readers to "call
    ahead". Do it for them.

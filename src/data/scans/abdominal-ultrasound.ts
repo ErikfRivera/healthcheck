@@ -31,6 +31,7 @@ export const abdominalUltrasound: Scan = {
     'Bowel gas and body size are the main limits: sound waves do not pass through air, and more tissue weakens them. [src:radiologyinfo]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
     cost: '$116 to $495 self-pay on MDsave, averaging $220; a $600 median hospital cash price [src:mdsave] [src:medicalpricecheck]',
     duration: 'About 30 minutes [src:cleveland]',

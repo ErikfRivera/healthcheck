@@ -12,6 +12,8 @@
  *   each section so passages stand alone when quoted out of context.
  */
 
+import type { ReviewerId } from '../reviewers';
+
 export interface Source {
   /** Short handle referenced by stats, quotes, guidelines and FAQs. */
   id: string;
@@ -94,6 +96,13 @@ export interface Scan {
   answer: string;
   /** Key takeaways, four to six short bullets. */
   takeaways: string[];
+
+  /**
+   * Who medically reviewed this page, and when. Set only after the reviewer
+   * has actually read and approved the page; `date` (YYYY-MM-DD) is the day
+   * of that review, not the content `updated` date.
+   */
+  reviewedBy?: { reviewer: ReviewerId; date?: string };
 
   /** Short structured facts, shared by the facts table and the comparison page. */
   facts: {

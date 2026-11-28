@@ -13,6 +13,7 @@ import ScanStructuredData from '../../components/ScanStructuredData.astro';
 import { scans, site, steps, guarantees, scanPage, scansIndex } from '../../data/site';
 import { citeHtml, sourceIndex, uncitedSources } from '../../utils/cite';
 import { methodFacts } from '../../data/scans/types';
+import { reviewers, reviewCopy } from '../../data/reviewers';
 
 export const getStaticPaths = (() =>
   scans.map((scan) => ({
@@ -36,6 +37,10 @@ const related = scan.related
 const h = scanPage.headings;
 const noun = scan.noun;
 const findHref = `/?scan=${scan.num}#scans`;
+const reviewer = scan.reviewedBy && reviewers[scan.reviewedBy.reviewer];
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const reviewedOn = scan.reviewedBy?.date && fmtDate(scan.reviewedBy.date);
 const updated = new Date(scan.updated).toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
@@ -75,6 +80,19 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
             <span aria-hidden="true"> · </span>
             <a href="#sources">{scan.sources.length} {scanPage.reviewLabel.toLowerCase()}</a>
           </p>
+          {
+            reviewer && (
+              <p class="scan-meta scan-reviewer tnum">
+                {reviewCopy.byline} <a href={reviewer.path}>{reviewer.name}, {reviewer.credential}</a>
+                {reviewedOn && (
+                  <>
+                    {' '}
+                    {reviewCopy.onLabel} <time datetime={scan.reviewedBy?.date}>{reviewedOn}</time>
+                  </>
+                )}
+              </p>
+            )
+          }
 
           {
             site.showPricing && (

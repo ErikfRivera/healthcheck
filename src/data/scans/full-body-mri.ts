@@ -31,6 +31,7 @@ export const fullBodyMri: Scan = {
   ],
 
   facts: {
+    cost: '$499 to $3,999 in 2026 list prices at Prenuvo, Ezra and SimonMed; rarely covered by insurance [src:prenuvo-pricing] [src:cleveland]',
     duration: '22 to 75 minutes in the scanner depending on protocol; about 1 to 1.5 hours on site [src:cleveland]',
     radiation: 'None [src:cleveland]',
     contrast: 'None in the main U.S. screening protocols [src:prenuvo-faq]',

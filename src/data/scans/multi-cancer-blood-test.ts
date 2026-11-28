@@ -26,6 +26,7 @@ export const multiCancerBloodTest: Scan = {
   ],
 
   facts: {
+    cost: '$949 list price for Galleri, $599 to $799 through providers and offers; most insurance does not cover it [src:galleri-request] [src:galleri-hcp]',
     duration: 'Blood draw of about 20 mL in two tubes, under 5 minutes [src:galleri-patient]',
     radiation: 'None for the test; follow-up imaging after a positive usually involves CT or PET [src:pathfinder]',
     contrast: 'None',

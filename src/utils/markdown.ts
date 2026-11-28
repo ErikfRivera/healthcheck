@@ -36,6 +36,7 @@ import {
   type CityMri,
 } from '../data/locations';
 import { citeMd, sourceIndex, stripCites } from './cite';
+import { methodFacts } from '../data/scans/types';
 import {
   getLegacyEntries,
   legacyHref,
@@ -140,14 +141,12 @@ export function renderHomeMarkdown(): string {
     '',
     hero.reassurance,
     '',
-    '## By the numbers',
-    '',
-    stats.map((s) => `- **${s.value}** — ${s.label}`).join('\n'),
-    '',
+    ...(site.showStats
+      ? ['## By the numbers', '', stats.map((s) => `- **${s.value}** — ${s.label}`).join('\n'), '']
+      : []),
     '## Preventive scans',
     '',
-    'Prices are "from" prices and vary by imaging center and location.',
-    '',
+    ...(site.showPricing ? ['Prices are "from" prices and vary by imaging center and location.', ''] : []),
     scans.map(scanSection).join('\n\n'),
     '',
     `## ${homeMriCities.headline}`,
@@ -200,6 +199,7 @@ export function renderScanMarkdown(scan: Scan): string {
     ...priceLine(scan),
     scan.answer,
     '',
+    ...(site.showPricing ? [] : [`**${scanPage.publishedPriceLabel}** ${c(scan.facts.cost)}`, '']),
     `## ${scanPage.takeawaysLabel}`,
     '',
     scan.takeaways.map((t) => `- ${c(t)}`).join('\n'),
@@ -281,6 +281,8 @@ export function renderScanMarkdown(scan: Scan): string {
     `- [${scansIndex.title}](/scans/index.md)`,
     '',
     `## ${h.sources}`,
+    '',
+    scanPage.method(methodFacts(scan, scan.updated)),
     '',
     scan.sources.map((s, i) => `${i + 1}. [${s.title}](${s.url}). ${s.publisher}, ${s.date}.`).join('\n'),
     '',

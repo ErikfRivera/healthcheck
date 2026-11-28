@@ -26,6 +26,7 @@ export const brainMri: Scan = {
   ],
 
   facts: {
+    cost: '$293 to $1,980 for a single-region MRI on MDsave, averaging $613; Prenuvo lists a brain-only screen at $799 [src:mdsave]',
     duration: '30 to 60 minutes; about 15 to 25 minutes for abbreviated screening protocols [src:cleveland]',
     radiation: 'None [src:radiologyinfo]',
     contrast: 'Gadolinium for many diagnostic scans; none in consumer screening protocols [src:radiologyinfo-contrast]',

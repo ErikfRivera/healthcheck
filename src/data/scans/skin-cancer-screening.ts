@@ -26,6 +26,7 @@ export const skinCancerScreening: Scan = {
   ],
 
   facts: {
+    cost: '$100 to $350 for the exam; a biopsy adds $150 to $400 before insurance [src:coloderm] [src:mira]',
     duration: '10 to 15 minutes if nothing suspicious is found [src:cleveland]',
     radiation: 'None [src:cleveland]',
     contrast: 'None',

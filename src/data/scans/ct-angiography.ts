@@ -31,6 +31,7 @@ export const ctAngiography: Scan = {
   ],
 
   facts: {
+    cost: '$253 to $3,425 cash across 57 Indiana hospitals, median $838; AI plaque analysis can add $850 [src:selfpayrates] [src:veevo]',
     duration: '20 to 60 minutes in the room; 1 to 2 minutes in the scanner [src:cleveland]',
     radiation: 'Moderate: listed at 8.7 mSv, often 2 to 4 mSv on modern scanners [src:radiologyinfo-dose]',
     contrast: 'Yes: iodinated IV contrast [src:radiologyinfo]',

@@ -32,6 +32,7 @@ export const coronaryCalciumCt: Scan = {
   ],
 
   facts: {
+    cost: '$100 to $199 at most hospital systems; $113 median across 594 listed prices; rarely covered by insurance [src:uchealth]',
     duration: 'Under 20 minutes; the scan itself takes seconds [src:radiologyinfo]',
     radiation: 'Low: about 1.7 mSv, roughly 6 months of background radiation [src:radiologyinfo-dose]',
     contrast: 'None; no IV [src:cleveland]',

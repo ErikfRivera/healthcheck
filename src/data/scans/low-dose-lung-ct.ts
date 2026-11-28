@@ -31,6 +31,7 @@ export const lowDoseLungCt: Scan = {
   ],
 
   facts: {
+    cost: 'Usually $0 for eligible people under Medicare, Medicaid and most private plans; $99 to $224 self-pay [src:ala] [src:highpoint]',
     duration: 'About 15 minutes; the scan itself under a minute [src:ala]',
     radiation: 'Low: about 1.5 mSv, roughly 6 months of background radiation [src:radiologyinfo-dose]',
     contrast: 'None [src:radiologyinfo]',

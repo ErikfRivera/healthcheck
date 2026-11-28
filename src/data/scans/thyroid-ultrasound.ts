@@ -26,6 +26,7 @@ export const thyroidUltrasound: Scan = {
   ],
 
   facts: {
+    cost: '$116 to $495 self-pay on MDsave, averaging $220 [src:mdsave]',
     duration: 'About 30 minutes [src:cleveland]',
     radiation: 'None [src:radiologyinfo]',
     contrast: 'None',

@@ -13,6 +13,7 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StructuredData from '../components/StructuredData.astro';
+import { site } from '../data/site';
 ---
 
 <Base
@@ -26,8 +27,14 @@ import StructuredData from '../components/StructuredData.astro';
   <main id="main">
     <div class="page">
       <Hero />
-      <hr class="rule" />
-      <Stats />
+      {
+        site.showStats && (
+          <>
+            <hr class="rule" />
+            <Stats />
+          </>
+        )
+      }
       <hr class="rule" />
       <ScanGrid />
       <hr class="rule" />

@@ -31,7 +31,9 @@ export const coronaryCalciumCt: Scan = {
     'Published self-pay prices at U.S. hospitals and imaging centers cluster between $100 and $200; insurance usually does not cover it. [src:uchealth]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
+    cost: '$100 to $199 at most hospital systems; $113 median across 594 listed prices; rarely covered by insurance [src:uchealth]',
     duration: 'Under 20 minutes; the scan itself takes seconds [src:radiologyinfo]',
     radiation: 'Low: about 1.7 mSv, roughly 6 months of background radiation [src:radiologyinfo-dose]',
     contrast: 'None; no IV [src:cleveland]',

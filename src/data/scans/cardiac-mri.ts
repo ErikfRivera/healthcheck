@@ -25,7 +25,9 @@ export const cardiacMri: Scan = {
     'No radiation. Gadolinium is used in most diagnostic protocols; MRI-conditional pacemakers can usually be scanned with precautions. [src:radiologyinfo]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
+    cost: '$712 to $1,221 self-pay on MDsave, averaging $879; usually insured when ordered for symptoms [src:mdsave]',
     duration: '30 to 90 minutes; about 45 minutes on average [src:scmr-patients]',
     radiation: 'None [src:cleveland]',
     contrast: 'Gadolinium IV contrast in most diagnostic protocols [src:cleveland]',

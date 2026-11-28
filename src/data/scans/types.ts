@@ -12,6 +12,8 @@
  *   each section so passages stand alone when quoted out of context.
  */
 
+import type { ReviewerId } from '../reviewers';
+
 export interface Source {
   /** Short handle referenced by stats, quotes, guidelines and FAQs. */
   id: string;
@@ -95,8 +97,21 @@ export interface Scan {
   /** Key takeaways, four to six short bullets. */
   takeaways: string[];
 
+  /**
+   * Who medically reviewed this page, and when. Set only after the reviewer
+   * has actually read and approved the page; `date` (YYYY-MM-DD) is the day
+   * of that review, not the content `updated` date.
+   */
+  reviewedBy?: { reviewer: ReviewerId; date?: string };
+
   /** Short structured facts, shared by the facts table and the comparison page. */
   facts: {
+    /**
+     * One-line answer to "how much does it cost", condensed from `cost` with
+     * the same sources. Cost is what most searches for a scan ask, so it is
+     * shown under the opening answer and first in the facts table.
+     */
+    cost: string;
     duration: string;
     radiation: string;
     contrast: string;
@@ -138,5 +153,17 @@ export interface Scan {
     usedToDiagnose: string[];
     /** MeSH or Wikidata URL for the test itself, for entity disambiguation. */
     sameAs?: string[];
+  };
+}
+
+/** The inputs to `scanPage.method`, derived from a scan's own data. */
+export function methodFacts(scan: Scan, updated: string) {
+  const bodies = [...new Set(scan.guidelines.map((g) => g.body))];
+  return {
+    sources: scan.sources.length,
+    publishers: new Set(scan.sources.map((s) => s.publisher)).size,
+    guidelines: scan.guidelines.length,
+    bodies: bodies.length > 1 ? [...bodies.slice(0, -1), `and ${bodies.at(-1)}`] : bodies,
+    updated,
   };
 }

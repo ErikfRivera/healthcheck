@@ -12,6 +12,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import ScanStructuredData from '../../components/ScanStructuredData.astro';
 import { scans, site, steps, guarantees, scanPage, scansIndex } from '../../data/site';
 import { citeHtml, sourceIndex, uncitedSources } from '../../utils/cite';
+import { methodFacts } from '../../data/scans/types';
+import { reviewers, reviewCopy } from '../../data/reviewers';
 
 export const getStaticPaths = (() =>
   scans.map((scan) => ({
@@ -35,6 +37,10 @@ const related = scan.related
 const h = scanPage.headings;
 const noun = scan.noun;
 const findHref = `/?scan=${scan.num}#scans`;
+const reviewer = scan.reviewedBy && reviewers[scan.reviewedBy.reviewer];
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const reviewedOn = scan.reviewedBy?.date && fmtDate(scan.reviewedBy.date);
 const updated = new Date(scan.updated).toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
@@ -74,6 +80,19 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
             <span aria-hidden="true"> · </span>
             <a href="#sources">{scan.sources.length} {scanPage.reviewLabel.toLowerCase()}</a>
           </p>
+          {
+            reviewer && (
+              <p class="scan-meta scan-reviewer tnum">
+                {reviewCopy.byline} <a href={reviewer.path}>{reviewer.name}, {reviewer.credential}</a>
+                {reviewedOn && (
+                  <>
+                    {' '}
+                    {reviewCopy.onLabel} <time datetime={scan.reviewedBy?.date}>{reviewedOn}</time>
+                  </>
+                )}
+              </p>
+            )
+          }
 
           {
             site.showPricing && (
@@ -88,6 +107,14 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
           }
 
           <p class="scan-answer">{scan.answer}</p>
+
+          {
+            !site.showPricing && (
+              <p class="scan-published-price tnum">
+                <strong>{scanPage.publishedPriceLabel}</strong> <span set:html={cite(scan.facts.cost)} />
+              </p>
+            )
+          }
 
           <div class="scan-actions">
             <a class="btn btn-primary" href={findHref}>{scanPage.ctaLabel}</a>
@@ -304,6 +331,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
 
         <section class="sec" id="sources">
           <h2>{h.sources}</h2>
+          <p class="method">{scanPage.method(methodFacts(scan, updated))}</p>
           <ol class="sources">
             {
               scan.sources.map((s, i) => (
@@ -416,6 +444,14 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
   .scan-avg {
     font-size: 14px;
     color: var(--ink-64);
+  }
+
+  .scan-published-price {
+    font-size: 15.5px;
+    line-height: 26px;
+    color: var(--ink-78);
+    margin: 18px 0 0;
+    max-width: 68ch;
   }
 
   .scan-answer {
@@ -642,6 +678,14 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
     font-size: 14.5px;
     line-height: 22px;
     color: var(--ink-78);
+  }
+
+  .method {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--ink-78);
+    max-width: 68ch;
+    margin: 0 0 24px;
   }
 
   .sources {

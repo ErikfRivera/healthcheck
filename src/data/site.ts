@@ -13,8 +13,11 @@ export const site = {
   /** Where the CTA points. A booking flow does not exist yet. Root-relative
    *  so it also works from subpages like /scans/<slug>. */
   ctaHref: '/#scans',
-  /** Show per-scan pricing. Prices are placeholders while this is true. */
-  showPricing: true,
+  /** Show per-scan pricing. Off until the PLACEHOLDER prices and averages
+   *  below are replaced with real, sourced network numbers (BRAND.md §6). */
+  showPricing: false,
+  /** Show the four headline statistics. Off until they are real (see `stats`). */
+  showStats: false,
 } as const;
 
 /** Root-relative anchors so the nav works from subpages too. */
@@ -64,6 +67,7 @@ export const scanPage = {
   takeawaysLabel: 'Key takeaways',
   factsLabel: 'At a glance',
   factLabels: {
+    cost: 'Published self-pay price',
     duration: 'Time in the scanner',
     radiation: 'Radiation',
     contrast: 'Contrast',
@@ -89,10 +93,20 @@ export const scanPage = {
     sources: 'Sources',
   },
   guidelineColumns: ['Body', 'Year', 'Position', 'Grade'],
+  /**
+   * How the page was researched, shown above the source list. Built from the
+   * scan's own data so the counts can't go stale. Keep it to what is true of
+   * every page: no claims of testing or review that did not happen.
+   */
+  method: (m: { sources: number; publishers: number; guidelines: number; bodies: string[]; updated: string }) =>
+    `This page draws on ${m.sources} sources from ${m.publishers} publishers, including ${m.guidelines} guideline positions from ${m.bodies.join(', ')}. Every figure is cited to its source, quotes are verbatim, and prices are as published by the cited providers, marketplaces and reports. Content last reviewed ${m.updated}.`,
   /** Line under the cost paragraph, pointing at the network price above it. */
   costNote:
     'HealthCheck prices are "from" prices for the scan and the radiologist read at partner imaging centers, and vary by center and location.',
   ctaLabel: 'Compare prices near you',
+  /** Lead-in for the sourced price line shown under the answer while
+   *  `site.showPricing` is off. */
+  publishedPriceLabel: 'Published self-pay prices:',
   /** Shown when `site.showPricing` is on; the figures are placeholders. */
   avgLabel: 'Est. national average',
 } as const;
@@ -198,11 +212,10 @@ export const why = {
   body: 'The healthcare system is built to react to symptoms. Proactive imaging flips the order: look first, so that if something is growing, you find it while it’s small, treatable, and on your terms.',
   /**
    * Drop a real photo at `public/why.jpg` (or point this at any path under
-   * public/) and the placeholder below is replaced automatically. Set to
-   * null to keep the placeholder.
+   * public/) and set it here: an MRI suite or a patient consult, never stock
+   * (BRAND.md). While null the section shows its text only.
    */
   photo: null as { src: string; alt: string } | null,
-  photoPlaceholder: 'Photo — an MRI suite or a patient consult',
 } as const;
 
 export const guarantees = [
@@ -220,12 +233,12 @@ export const guarantees = [
   },
 ] as const;
 
-/** PLACEHOLDER — replace with a real, consented member story. */
-export const testimonial = {
-  quote:
-    "My calcium score came back high at 44. No symptoms, no warning. Two stents later, I'm here because I looked.",
-  attribution: 'Placeholder testimonial — replace with a real member story',
-} as const;
+/**
+ * A real, consented member story, or null. Null hides the section: BRAND.md §6
+ * says not to ship a placeholder, and a made-up patient story on a medical
+ * site reads as a fabricated review.
+ */
+export const testimonial: { quote: string; attribution: string } | null = null;
 
 export const faqs = [
   {

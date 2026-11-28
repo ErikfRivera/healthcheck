@@ -25,7 +25,9 @@ export const thyroidUltrasound: Scan = {
     'No radiation, no contrast, no prep, no known side effects. [src:radiologyinfo]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
+    cost: '$100 to $1,000 in provider charges, plus any office-visit copay [src:healthline]',
     duration: 'About 30 minutes [src:cleveland]',
     radiation: 'None [src:radiologyinfo]',
     contrast: 'None',

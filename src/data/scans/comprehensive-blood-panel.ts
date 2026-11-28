@@ -25,7 +25,9 @@ export const comprehensiveBloodPanel: Scan = {
     'Results are not diagnoses: "If any of your levels are abnormal, it doesn’t always mean you have a medical condition that needs treatment." Vendor "optimal ranges" are not guideline thresholds. [src:medlineplus-cbc]',
   ],
 
+  reviewedBy: { reviewer: 'angel-rivera' },
   facts: {
+    cost: '$29 to $169 per test at Labcorp OnDemand, bundles from $189; Function Health $365 a year [src:labcorp] [src:function]',
     duration: 'Blood draw under 5 minutes; 1 to 2 tubes [src:medlineplus-cbc]',
     radiation: 'None',
     contrast: 'None',

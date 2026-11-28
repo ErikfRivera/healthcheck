@@ -2,12 +2,16 @@
 import { testimonial } from '../data/site';
 ---
 
-<section class="testimonial">
-  <figure>
-    <blockquote class="quote">&ldquo;{testimonial.quote}&rdquo;</blockquote>
-    <figcaption class="attribution">&mdash; {testimonial.attribution}</figcaption>
-  </figure>
-</section>
+{
+  testimonial && (
+    <section class="testimonial">
+      <figure>
+        <blockquote class="quote">&ldquo;{testimonial.quote}&rdquo;</blockquote>
+        <figcaption class="attribution">&mdash; {testimonial.attribution}</figcaption>
+      </figure>
+    </section>
+  )
+}
 
 <style>
   .testimonial {

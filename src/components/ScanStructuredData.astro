@@ -92,8 +92,8 @@ const graph = {
       mainEntity: { '@id': testId },
       dateModified: scan.updated,
       ...(reviewedBy && { reviewedBy }),
-      ...(scan.reviewedBy?.date && { lastReviewed: scan.reviewedBy.date }),
-      lastReviewed: scan.updated,
+      // The medical review date when there is one; otherwise the content review.
+      lastReviewed: scan.reviewedBy?.date ?? scan.updated,
       audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
       medicalAudience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
       specialty: 'https://schema.org/Radiography',

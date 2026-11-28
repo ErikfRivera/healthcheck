@@ -25,7 +25,7 @@ export const skinCancerScreening: Scan = {
     'No radiation, no needles unless a biopsy is taken. Published self-pay prices run roughly $100 to $350 for the exam, plus $150 to $400 for a biopsy. [src:coloderm]',
   ],
 
-  reviewedBy: { reviewer: 'angel-rivera' },
+  reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
     cost: '$100 to $350 for the exam; a biopsy adds $150 to $400 before insurance [src:coloderm] [src:mira]',
     duration: '10 to 15 minutes if nothing suspicious is found [src:cleveland]',

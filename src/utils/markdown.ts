@@ -39,6 +39,7 @@ import { citeMd, sourceIndex, stripCites } from './cite';
 import { methodFacts } from '../data/scans/types';
 import { reviewers, reviewCopy, type Reviewer } from '../data/reviewers';
 import { statsPages } from '../data/statistics';
+import { publishedCalciumPages, calciumPath } from '../data/calcium';
 import {
   getLegacyEntries,
   legacyHref,
@@ -97,6 +98,12 @@ export const pages: readonly Page[] = [
   ...statsPages.map((p) => ({
     path: `/${p.slug}/`,
     mdPath: `/${p.slug}.md`,
+    title: p.title,
+    blurb: p.metaDescription,
+  })),
+  ...publishedCalciumPages.map((p) => ({
+    path: calciumPath(p),
+    mdPath: `${calciumPath(p).replace(/\/$/, '')}.md`,
     title: p.title,
     blurb: p.metaDescription,
   })),

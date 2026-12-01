@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { scans } from './src/data/scans/index.ts';
 import { cities, floridaUpdated } from './src/data/locations/index.ts';
 import { statsPages } from './src/data/statistics/index.ts';
+import { calciumPages, calciumPath } from './src/data/calcium/index.ts';
 
 const site = 'https://www.healthcheck.org';
 
@@ -25,6 +26,9 @@ lastmod.set(`${site}/fl/mri/`, floridaUpdated);
 for (const c of cities) lastmod.set(`${site}/fl/mri/${c.slug}/`, c.updated);
 // Statistics pages move only when their data is reviewed.
 for (const p of statsPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
+for (const p of calciumPages) lastmod.set(`${site}${calciumPath(p)}`, p.updated);
+// Unreviewed calcium hub drafts are built (so their checks run) but kept out of the sitemap.
+const drafts = new Set(calciumPages.filter((p) => p.status === 'draft').map((p) => `${site}${calciumPath(p)}`));
 
 export default defineConfig({
   site,
@@ -32,6 +36,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
+      filter: (page) => !drafts.has(page),
       serialize(item) {
         const date = lastmod.get(item.url);
         return date ? { ...item, lastmod: date } : item;

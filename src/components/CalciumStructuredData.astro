@@ -1,0 +1,103 @@
+---
+/**
+ * JSON-LD for a calcium score hub page: Organization and WebSite (shared
+ * @ids), MedicalWebPage about coronary artery calcium scoring with its
+ * citations, reviewedBy/lastReviewed only once a reviewer has signed off,
+ * BreadcrumbList, FAQPage, and WebApplication when the page has the
+ * calculator.
+ */
+import type { CalciumPage, Source } from '../data/calcium/types';
+import { site, footer, calciumCopy } from '../data/site';
+import { siteSummary } from '../utils/markdown';
+import { stripCites } from '../utils/cite';
+import { reviewers } from '../data/reviewers';
+import { calciumPath } from '../data/calcium';
+
+interface Props {
+  page: CalciumPage;
+  sources: Source[];
+}
+
+const { page, sources } = Astro.props;
+const origin = Astro.site?.href ?? '/';
+const url = new URL(calciumPath(page), origin).href;
+const hubUrl = new URL(calciumCopy.hubPath, origin).href;
+const orgId = new URL('#organization', origin).href;
+const siteId = new URL('#website', origin).href;
+const reviewer = page.reviewedBy && reviewers[page.reviewedBy.reviewer];
+const hasCalculator = page.sections.some((s) => s.blocks.some((b) => b.type === 'calculator'));
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: site.name,
+      url: origin,
+      logo: new URL('/favicon.svg', origin).href,
+      description: siteSummary,
+      disambiguatingDescription: footer.disclaimer,
+    },
+    { '@type': 'WebSite', '@id': siteId, name: site.name, url: origin, publisher: { '@id': orgId } },
+    {
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: page.title,
+      headline: page.title,
+      description: stripCites(page.answer),
+      isPartOf: { '@id': siteId },
+      inLanguage: 'en-US',
+      dateModified: page.updated,
+      publisher: { '@id': orgId },
+      audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
+      about: {
+        '@type': 'MedicalTest',
+        name: 'Coronary artery calcium score',
+        alternateName: ['Calcium score', 'CAC score', 'Agatston score', 'Heart scan'],
+      },
+      citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, publisher: { '@type': 'Organization', name: s.publisher } })),
+      ...(reviewer && {
+        reviewedBy: { '@type': 'Person', name: reviewer.name, honorificSuffix: reviewer.credential, url: new URL(reviewer.path, origin).href },
+        lastReviewed: page.reviewedBy!.date,
+      }),
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+        { '@type': 'ListItem', position: 2, name: calciumCopy.breadcrumb, item: hubUrl },
+        ...(page.slug ? [{ '@type': 'ListItem', position: 3, name: page.title, item: url }] : []),
+      ],
+    },
+    ...(page.faqs.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${url}#faq`,
+            mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripCites(f.a) } })),
+          },
+        ]
+      : []),
+    ...(hasCalculator
+      ? [
+          {
+            '@type': 'WebApplication',
+            '@id': `${url}#calculator`,
+            name: 'Calcium score percentile calculator',
+            applicationCategory: 'HealthApplication',
+            operatingSystem: 'Any',
+            isAccessibleForFree: true,
+            url: `${url}#calculator`,
+            publisher: { '@id': orgId },
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />

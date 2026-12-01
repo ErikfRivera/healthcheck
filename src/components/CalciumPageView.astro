@@ -1,0 +1,83 @@
+---
+/**
+ * Page shell for a calcium score hub page: runs the hub-wide integrity check,
+ * builds the page's numbered source list and related links, and renders the
+ * layout, JSON-LD and article. Drafts are noindexed.
+ */
+import type { CalciumPage } from '../data/calcium/types';
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import SiteFooter from './SiteFooter.astro';
+import CalciumArticle from './CalciumArticle.astro';
+import CalciumStructuredData from './CalciumStructuredData.astro';
+import { calciumPages, calciumFacts, calciumSources, calciumPath } from '../data/calcium';
+import { checkCalciumHub, pageSources } from '../utils/calciumCheck';
+import { stripCites } from '../utils/cite';
+import { site, calciumCopy } from '../data/site';
+
+interface Props {
+  page: CalciumPage;
+}
+
+const { page } = Astro.props;
+checkCalciumHub(calciumPages, calciumFacts, calciumSources);
+
+const sources = pageSources(page, calciumSources);
+// A draft may link drafts (so the set can be reviewed together); a
+// published page links only published pages.
+const related = page.related
+  .map((slug) => calciumPages.find((p) => p.slug === slug)!)
+  .filter((p) => page.status === 'draft' || p.status === 'published')
+  .map((p) => ({ href: calciumPath(p), title: p.title, answer: stripCites(p.answer).split(/(?<=\.)\s/)[0] }));
+const path = calciumPath(page);
+---
+
+<Base
+  title={`${page.metaTitle} — ${site.name}`}
+  description={page.metaDescription}
+  mdPath={`${path.replace(/\/$/, '')}.md`}
+  modified={page.updated}
+  noindex={page.status === 'draft'}
+>
+  <CalciumStructuredData slot="head" page={page} sources={sources} />
+  <Nav />
+  <main id="main">
+    <div class="page">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {page.slug ? <li><a href={calciumCopy.hubPath}>{calciumCopy.breadcrumb}</a></li> : null}
+          <li aria-current="page">{page.slug ? page.title : calciumCopy.breadcrumb}</li>
+        </ol>
+      </nav>
+      <CalciumArticle page={page} sources={sources} related={related} factCount={calciumFacts.length} />
+      <hr class="rule" />
+      <SiteFooter />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .crumbs {
+    padding: 28px 0 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-70);
+  }
+  .crumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--ink-64);
+  }
+  .crumbs a {
+    color: inherit;
+  }
+</style>

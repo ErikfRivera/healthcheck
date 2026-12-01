@@ -1,0 +1,344 @@
+---
+/**
+ * One calcium score hub page (src/data/calcium/pages/*.ts). The hub-wide
+ * integrity check runs in the route before this renders. Layout: question
+ * H1, direct answer, the page's sections (with its calculator, tables or
+ * charts), FAQ, related pages, how we know, sources and changelog.
+ */
+import type { CalciumPage, Source } from '../data/calcium/types';
+import BarChart from './BarChart.astro';
+import CacCalculator from './CacCalculator.astro';
+import CacPercentileTable from './CacPercentileTable.astro';
+import { citeHtml } from '../utils/cite';
+import { calciumCopy } from '../data/site';
+import { reviewers } from '../data/reviewers';
+
+interface Props {
+  page: CalciumPage;
+  sources: Source[];
+  related: { href: string; title: string; answer: string }[];
+  factCount: number;
+}
+
+const { page, sources, related, factCount } = Astro.props;
+const index = new Map(sources.map((s, i) => [s.id, i + 1]));
+const n = (id: string) => {
+  const v = index.get(id);
+  if (!v) throw new Error(`calcium page "${page.slug}" cites "${id}", which is not in its source list`);
+  return v;
+};
+const cite = (t: string) => citeHtml(t, n);
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const reviewer = page.reviewedBy && reviewers[page.reviewedBy.reviewer];
+const publishers = new Set(sources.map((s) => s.publisher)).size;
+---
+
+<article class="cac-page">
+  <header>
+    <span class="kicker">{calciumCopy.kicker}</span>
+    <h1 class="cac-headline">{page.title}</h1>
+    <p class="cac-meta tnum">
+      <time datetime={page.updated}>{calciumCopy.updatedLabel} {fmt(page.updated)}</time>
+      <span aria-hidden="true"> · </span>
+      <a href="#how-we-know">{sources.length} {calciumCopy.sourcesLabel}</a>
+    </p>
+    <p class="cac-meta">
+      {
+        reviewer ? (
+          <>
+            {calciumCopy.reviewedBy} <a href={reviewer.path}>{reviewer.name}, {reviewer.credential}</a>{' '}
+            {calciumCopy.onLabel} <time datetime={page.reviewedBy!.date}>{fmt(page.reviewedBy!.date)}</time>
+          </>
+        ) : (
+          calciumCopy.notReviewed
+        )
+      }
+    </p>
+    {page.status === 'draft' && <p class="cac-draft">{calciumCopy.draftBanner}</p>}
+    <p class="cac-answer" set:html={cite(page.answer)} />
+  </header>
+
+  {
+    page.sections.map((s) => (
+      <section class="sec" aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.heading}</h2>
+        {s.blocks.map((b) => {
+          if (b.type === 'p') return <p set:html={cite(b.text)} />;
+          if (b.type === 'callout')
+            return (
+              <p class="callout">
+                <strong>{b.label}</strong> <span set:html={cite(b.text)} />
+              </p>
+            );
+          if (b.type === 'list')
+            return b.ordered ? (
+              <ol class="prose-list">{b.items.map((it) => <li set:html={cite(it.text)} />)}</ol>
+            ) : (
+              <ul class="prose-list">{b.items.map((it) => <li set:html={cite(it.text)} />)}</ul>
+            );
+          if (b.type === 'table')
+            return (
+              <div class="table-wrap">
+                <table>
+                  <caption>
+                    {b.caption}{' '}
+                    <a href={`#src-${n(b.sourceId)}`} class="tnum">
+                      [{n(b.sourceId)}]
+                    </a>
+                  </caption>
+                  <thead>
+                    <tr>{b.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {b.rows.map((r) => (
+                      <tr>{r.map((cell, i) => (i === 0 ? <th scope="row" set:html={cite(cell)} /> : <td class="tnum" set:html={cite(cell)} />))}</tr>
+                    ))}
+                  </tbody>
+                </table>
+                {b.note && <p class="table-note" set:html={cite(b.note)} />}
+              </div>
+            );
+          if (b.type === 'chart') return <BarChart chart={b.chart} citeN={n(b.chart.sourceId)} />;
+          if (b.type === 'calculator') return <CacCalculator presetAge={b.presetAge} citeN={n('mesa-pct')} />;
+          if (b.type === 'percentiles') return <CacPercentileTable age={b.age} citeN={n('mesa-pct')} />;
+          return null;
+        })}
+      </section>
+    ))
+  }
+
+  {
+    page.faqs.length > 0 && (
+      <section class="sec" aria-labelledby="faq">
+        <h2 id="faq">{calciumCopy.faqHeading}</h2>
+        <div class="faq-list">
+          {page.faqs.map((f) => (
+            <div>
+              <h3>{f.q}</h3>
+              <p set:html={cite(f.a)} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="sec" aria-labelledby="related">
+        <h2 id="related">{calciumCopy.relatedHeading}</h2>
+        <ul class="related">
+          {related.map((r) => (
+            <li>
+              <a href={r.href}>{r.title}</a>
+              <span>{r.answer}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="sec" aria-labelledby="how-we-know">
+    <h2 id="how-we-know">{calciumCopy.howWeKnowHeading}</h2>
+    <p>{calciumCopy.howWeKnow({ sources: sources.length, publishers, facts: factCount })}</p>
+    <p>{calciumCopy.conflict}</p>
+    <ol class="sources">
+      {
+        sources.map((s, i) => (
+          <li id={`src-${i + 1}`}>
+            <a href={s.url} rel="noopener">{s.title}</a>. {s.publisher}, <span class="tnum">{s.date}</span>.
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="changelog">
+    <h2 id="changelog">{calciumCopy.changelogHeading}</h2>
+    <ul class="changelog">
+      {
+        page.changelog.map((c) => (
+          <li>
+            <time class="tnum" datetime={c.date}>{fmt(c.date)}</time> {c.note}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>
+
+<style>
+  .cac-page {
+    padding: 56px 0 70px;
+    max-width: 72ch;
+  }
+  .cac-headline {
+    font-size: clamp(34px, 4.8vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 12px 0 0 -0.058em;
+  }
+  .cac-meta {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-70);
+    margin: 10px 0 0;
+  }
+  .cac-meta a {
+    color: inherit;
+  }
+  .cac-draft {
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 22px;
+    border: var(--rule) solid var(--color-accent);
+    color: var(--color-accent-700);
+  }
+  .cac-answer {
+    font-size: 19px;
+    line-height: 30px;
+    margin: 24px 0 0;
+    max-width: 62ch;
+  }
+  .sec {
+    padding: 48px 0 0;
+  }
+  .sec h2 {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .sec h3 {
+    font-size: 19px;
+    line-height: 26px;
+    margin: 0 0 8px;
+  }
+  .sec p,
+  .prose-list li {
+    font-size: 15.5px;
+    line-height: 27px;
+    color: var(--ink-78);
+    max-width: 68ch;
+  }
+  .sec p {
+    margin: 0 0 14px;
+  }
+  .prose-list {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    display: grid;
+    gap: 10px;
+    max-width: 68ch;
+  }
+  .callout {
+    padding: 14px 0 14px 18px;
+    border-left: var(--rule) solid var(--color-accent);
+    color: var(--color-text) !important;
+  }
+  .callout strong {
+    font-family: var(--font-heading);
+    font-weight: 800;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 20px 0 14px;
+  }
+  table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    line-height: 22px;
+    border-top: var(--rule) solid var(--color-divider);
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  caption {
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 0 0 10px;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  thead th {
+    font-size: 12.5px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--ink-70);
+  }
+  tbody td {
+    color: var(--ink-78);
+  }
+  .table-note {
+    font-size: 14px !important;
+    line-height: 22px !important;
+    color: var(--ink-70) !important;
+    margin-top: 12px !important;
+  }
+  .faq-list {
+    display: grid;
+    gap: 28px;
+    max-width: 68ch;
+  }
+  .faq-list p {
+    margin: 0;
+  }
+  .related {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    max-width: 68ch;
+  }
+  .related a {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .related span {
+    display: block;
+    font-size: 14.5px;
+    line-height: 22px;
+    color: var(--ink-78);
+  }
+  .sources,
+  .changelog {
+    margin: 0;
+    padding-left: 24px;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-78);
+    overflow-wrap: anywhere;
+  }
+  .changelog time {
+    font-weight: 800;
+    margin-right: 6px;
+  }
+  .sources li:target {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  :global(.cite) {
+    font-size: 0.7em;
+    line-height: 0;
+    margin-left: 2px;
+  }
+  :global(.cite a) {
+    text-decoration: none;
+  }
+</style>

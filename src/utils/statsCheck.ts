@@ -6,27 +6,9 @@
  */
 import type { StatsPage, Fact } from '../data/statistics/types';
 
-const CITE = /\[src:([a-z0-9-]+)\]/g;
+import { CITE, numbersIn, vouched } from './factCheck';
 
-/** Numbers in a string, commas removed: "805,000 in 2021" → ["805000", "2021"]. */
-export function numbersIn(text: string): string[] {
-  const clean = text
-    .replace(CITE, '')
-    .replace(/·/g, '.')
-    // "9.3 million" and "9 300 000" are the same number.
-    .replace(/(\d+(?:\.\d+)?) million\b/g, (_, n: string) => String(Math.round(Number(n) * 1e6)));
-  return [...clean.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => m[0].replace(/,(?=\d{3}\b)/g, '').replace(/,$/, ''));
-}
-
-/**
- * Numbers a source passage contains. Sources print thousands with commas,
- * spaces or thin spaces ("605 000"), so both readings are kept: the digit
- * groups joined and taken apart.
- */
-function numbersInSource(text: string): string[] {
-  const joined = text.replace(/(\d)[ \u00a0\u2009\u202f](?=\d{3}(?!\d))/g, '$1');
-  return [...numbersIn(text), ...numbersIn(joined)];
-}
+export { numbersIn };
 
 /** Every piece of prose on the page, each paired with the facts that back it. */
 export function claims(page: StatsPage): { where: string; text: string; facts: string[] }[] {
@@ -57,20 +39,6 @@ export function claims(page: StatsPage): { where: string; text: string; facts: s
   }
   for (const f of page.faqs) out.push({ where: `faq "${f.q}"`, text: f.a, facts: f.facts });
   return out;
-}
-
-/**
- * Numbers a fact may vouch for: those in its quote and its data year, plus
- * the publication year of its source, so a sentence can name the edition it
- * cites ("the 2026 Statistical Update").
- */
-function vouched(facts: Fact[], pubYear: (sourceId: string) => string): Set<string> {
-  const set = new Set<string>();
-  for (const f of facts) {
-    for (const n of numbersInSource(`${f.quote} ${f.dataYear}`)) set.add(n);
-    set.add(pubYear(f.sourceId));
-  }
-  return set;
 }
 
 /** Throws with every problem found, or returns quietly. */

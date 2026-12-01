@@ -182,6 +182,28 @@ export const statsCopy = {
   nextReviewLine: (date: string, trigger: string) => `Next scheduled review: ${date}. ${trigger}`,
 } as const;
 
+/** Shared copy for the calcium score hub (src/data/calcium/). */
+export const calciumCopy = {
+  kicker: 'Calcium score',
+  hubPath: '/calcium-score/',
+  breadcrumb: 'Calcium score',
+  updatedLabel: 'Updated',
+  sourcesLabel: 'sources',
+  reviewedBy: 'Medically reviewed by',
+  onLabel: 'on',
+  notReviewed: 'Not yet medically reviewed.',
+  draftBanner:
+    'Draft. This page has not been reviewed and is not indexed. Figures are checked against their sources; the wording is not final.',
+  faqHeading: 'Questions people ask',
+  relatedHeading: 'Keep reading',
+  howWeKnowHeading: 'How we know',
+  howWeKnow: (m: { sources: number; publishers: number; facts: number }) =>
+    `Every number on this page is checked, before the page can be published, against a passage we copied from the study, guideline or registry that produced it. This page cites ${m.sources} sources from ${m.publishers} publishers; the calcium score hub draws on ${m.facts} verified source passages in all.`,
+  conflict:
+    'HealthCheck.org lists imaging centers that sell calcium score scans. We report the evidence for and against screening, including trials that found no benefit, and nothing here is medical advice.',
+  changelogHeading: 'Changes to this page',
+} as const;
+
 /**
  * Shared copy for the "MRI in <city>, Florida" pages at /fl/mri/<slug>/.
  * Headings are question-shaped and name the city, so each passage matches

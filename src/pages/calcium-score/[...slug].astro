@@ -1,0 +1,16 @@
+---
+/**
+ * /calcium-score/ (the hub, slug '') and /calcium-score/<slug>/ (spokes).
+ * Rendered by CalciumPageView, which runs the hub-wide integrity check.
+ */
+import type { GetStaticPaths } from 'astro';
+import CalciumPageView from '../../components/CalciumPageView.astro';
+import { calciumPages } from '../../data/calcium';
+
+export const getStaticPaths = (() =>
+  calciumPages.map((page) => ({ params: { slug: page.slug || undefined }, props: { page } }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<CalciumPageView page={page} />

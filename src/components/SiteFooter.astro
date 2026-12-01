@@ -1,9 +1,16 @@
 ---
 import { archive, footer, mriFloridaHub } from '../data/site';
+import { statsPages } from '../data/statistics';
 ---
 
 <footer class="site-footer">
-  {footer.disclaimer} {footer.copyright}{' · '}<a href={mriFloridaHub.path}>{mriFloridaHub.footerLink}</a>{' · '}<a
+  {footer.disclaimer} {footer.copyright}{' · '}<a href={mriFloridaHub.path}>{mriFloridaHub.footerLink}</a>{' · '}{
+    statsPages.map((p) => (
+      <>
+        <a href={`/${p.slug}/`}>{p.footerLink}</a>{' · '}
+      </>
+    ))
+  }<a
     href={archive.index.path}>{archive.footerLink}</a
   >
 </footer>

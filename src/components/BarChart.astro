@@ -1,0 +1,142 @@
+---
+/**
+ * A sorted horizontal bar chart drawn as inline SVG, server-rendered so it is
+ * crawlable and needs no script. Bars start at zero, labels sit on the bars
+ * rather than in a legend, one bar may be highlighted in the brand crimson
+ * and the rest are ink. The source line and data year are drawn into the
+ * image itself, so a screenshot keeps its attribution (stats SOP §5.2).
+ * The same numbers are rendered as an HTML table under the chart.
+ */
+import type { BarChart } from '../data/statistics/types';
+
+interface Props {
+  chart: BarChart;
+  /** Citation number of the chart's source in the page's Sources list. */
+  citeN: number;
+}
+
+const { chart, citeN } = Astro.props;
+
+const W = 500;
+const labelW = 160;
+const valueW = 70;
+const barH = 24;
+const gap = 14;
+const top = 12;
+const plotW = W - labelW - valueW;
+const bottom = 34;
+const H = top + chart.bars.length * (barH + gap) - gap + bottom;
+const scale = (v: number) => Math.max(2, (v / chart.max) * plotW);
+---
+
+<figure class="chart" id={chart.id}>
+  <figcaption class="chart-title">{chart.title}</figcaption>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-labelledby={`${chart.id}-alt`}
+    preserveAspectRatio="xMinYMin meet"
+  >
+    <title id={`${chart.id}-alt`}>{chart.alt}</title>
+    {
+      chart.bars.map((b, i) => {
+        const y = top + i * (barH + gap);
+        return (
+          <g>
+            <text class="c-label" x={labelW - 12} y={y + barH / 2} dominant-baseline="central" text-anchor="end">
+              {b.label}
+            </text>
+            <rect class={b.highlight ? 'c-bar c-bar--hi' : 'c-bar'} x={labelW} y={y} width={scale(b.value)} height={barH} />
+            <text class="c-value" x={labelW + scale(b.value) + 8} y={y + barH / 2} dominant-baseline="central">
+              {b.display}
+            </text>
+          </g>
+        );
+      })
+    }
+    <line class="c-axis" x1={labelW} x2={labelW} y1={top - 6} y2={H - bottom + 6} />
+    <text class="c-source" x="0" y={H - 8}>{chart.sourceLine} · healthcheck.org</text>
+  </svg>
+  <details class="chart-data">
+    <summary>Chart data</summary>
+    <table>
+      <thead>
+        <tr><th scope="col">Group</th><th scope="col">{chart.unit}</th></tr>
+      </thead>
+      <tbody>
+        {chart.bars.map((b) => (
+          <tr><th scope="row">{b.label}</th><td class="tnum">{b.display}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+  <p class="chart-source">
+    Source: {chart.sourceLine}. <a href={`#src-${citeN}`} class="tnum">[{citeN}]</a>
+  </p>
+</figure>
+
+<style>
+  .chart {
+    margin: 28px 0 8px;
+    max-width: 68ch;
+  }
+  .chart-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 24px;
+    margin: 0 0 12px;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-top: var(--rule) solid var(--color-divider);
+    border-bottom: var(--rule) solid var(--color-divider);
+    padding: 12px 0 0;
+  }
+  .c-bar {
+    fill: var(--ink-64);
+  }
+  .c-bar--hi {
+    fill: var(--color-accent);
+  }
+  .c-axis {
+    stroke: var(--color-text);
+    stroke-width: 1;
+  }
+  .c-label,
+  .c-value {
+    font-family: var(--font-body);
+    font-size: 15px;
+    fill: var(--color-text);
+    font-feature-settings: 'tnum' 1;
+  }
+  .c-value {
+    font-weight: 800;
+  }
+  .c-source {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    fill: var(--ink-70);
+  }
+  .chart-data {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--ink-78);
+  }
+  .chart-data summary {
+    cursor: pointer;
+    color: var(--color-accent-700);
+  }
+  .chart-data table {
+    min-width: 0;
+    margin-top: 8px;
+  }
+  .chart-source {
+    font-size: 13.5px !important;
+    line-height: 20px !important;
+    color: var(--ink-70) !important;
+    margin: 8px 0 0 !important;
+  }
+</style>

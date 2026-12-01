@@ -100,6 +100,37 @@ each city in `src/data/locations/cities/<slug>.ts`, the shape and rules in
   only for city medians and hospital-specific ranges, never its body-part
   ranges, which repeat across cities.
 
+## Statistics pages
+
+`/heart-attack-statistics/` is the first "<topic> statistics" page, built to
+be the most carefully sourced page for its query. Its content is in
+`src/data/statistics/heart-attack.ts`; the verified statistics database
+behind it is `src/data/statistics/heart-attack-facts.ts`; the shape and
+rules are in `src/data/statistics/types.ts`. `StatsArticle.astro` renders the
+page, `StatsStructuredData.astro` its JSON-LD (Article, Dataset, FAQPage,
+BreadcrumbList), and `src/utils/statsExport.ts` the Markdown twin
+(`/heart-attack-statistics.md`) and the CSV download
+(`/heart-attack-statistics.csv`, one row per statistic with its source URL,
+verbatim quote, data year and confidence tier).
+
+- **One fact per source passage.** A fact stores the collector's verbatim
+  quote, locator, data year, method, confidence tier (A–D) and the date it
+  was checked. Never add a fact from memory or from an aggregator; open the
+  primary source and copy the passage.
+- **Number-in-quote check.** `src/utils/statsCheck.ts` fails the build if any
+  number in a sentence, chart, table, conflict, myth finding or FAQ is not in
+  the quotes of the facts that sentence names (the source's publication year
+  is allowed). It also fails on unknown or uncited sources and on unused
+  facts. Derived figures ("34% higher" from an odds ratio of 1.34) fail on
+  purpose: report the source's own number.
+- **Disagreements are explained, not hidden** (`conflicts`), and widely
+  repeated numbers are traced to their origin (`myths`).
+- **Refresh.** `nextReview` is shown on the page. Re-check every AHA figure
+  when the AHA publishes its January statistics update, and the CDC and CMS
+  figures on their next release; add a `changelog` entry and change
+  `updated` only when data change. Research notes and open items are in
+  `audits/heart-attack-statistics-2026-12.md`.
+
 ## Crawlers and agents
 
 Each scan in `site.ts` has a stable `slug` and gets its own page at
@@ -115,6 +146,7 @@ Routes for search engines and AI agents, all generated at build time:
 | `/index.md`, `/index.html.md` | Markdown mirror of the homepage |
 | `/scans/`, `/scans/index.md` | Comparison table of all scans, and its Markdown twin |
 | `/scans/<slug>.md` | Markdown mirror of each scan page |
+| `/heart-attack-statistics.md`, `.csv` | Markdown mirror and data download of the statistics page |
 
 Each HTML page links its Markdown twin via
 `<link rel="alternate" type="text/markdown">`. The homepage emits JSON-LD
@@ -166,6 +198,9 @@ Every number on the site is a placeholder, marked `PLACEHOLDER` in
       fetching), every provider's equipment and published price, and the
       statewide referral passage, which rests on the ACR practice standard
       and insurer rules rather than a Florida statute (none was found)
+- [ ] `/heart-attack-statistics/` has no medical reviewer. Credit one (ideally
+      a cardiologist) only after they have read it, and decide a license for
+      the downloadable CSV before promoting it (the Dataset JSON-LD has none)
 - [ ] Re-check every scan page's statistics and guideline positions annually
       and bump each scan's `updated` date when its content changes
 

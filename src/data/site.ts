@@ -126,6 +126,63 @@ export const scansIndex = {
 } as const;
 
 /**
+ * Shared copy for "<topic> statistics" pages (src/data/statistics/). Headings
+ * name the topic so each section stands alone when quoted.
+ */
+export const statsCopy = {
+  kicker: 'Statistics',
+  breadcrumb: { home: 'Home', stats: 'Statistics' },
+  updatedLabel: 'Data updated',
+  nextLabel: 'Next review',
+  statsLabel: 'verified statistics',
+  sourcesLabel: 'primary sources',
+  reviewNote:
+    'Researched and compiled by HealthCheck’s editors from primary sources. This page has not yet been medically reviewed.',
+  keyHeading: (keyword: string) => `Key ${keyword}`,
+  tocLabel: 'On this page',
+  dataYear: 'Data year',
+  tierLabel: 'Tier',
+  linkLabel: 'Link to this statistic',
+  conflictsHeading: (keyword: string) => `Why do ${keyword} disagree?`,
+  mythsHeading: (keyword: string) => `Myths and unsourced ${keyword}`,
+  mythsLead:
+    'These numbers are repeated widely. We traced each one to its origin and report what the primary source actually says.',
+  verdictLabel: 'Verdict',
+  repeatedByLabel: 'Repeated by',
+  methodHeading: 'How we sourced and verified these statistics',
+  methodCounts: (m: { facts: number; stats: number; sources: number; publishers: number; tiers: Record<string, number> }) =>
+    `The ${m.stats} statistics on this page rest on ${m.facts} verified source passages from ${m.sources} primary sources and ${m.publishers} publishers. By confidence tier: ${Object.entries(m.tiers)
+      .sort()
+      .map(([t, c]) => `${c} tier ${t}`)
+      .join(', ')}.`,
+  tiers: {
+    A: 'Official statistics or peer-reviewed research with full methods: CDC and NCHS, peer-reviewed journals, the AHA statistical update.',
+    B: 'Reputable research with disclosed methods: professional-society surveys, registries, large health-system studies.',
+    C: 'Commercial or trade research, or partial methods. The sponsor is named in the sentence.',
+    D: 'Secondary reports. Used only as "as reported by", never as a key statistic.',
+  },
+  citeHeading: 'Cite this page or download the data',
+  citeLead:
+    'Writers and researchers are welcome to quote these statistics. Please cite the original source named in each sentence, and link to this page if our explanation or chart helped.',
+  attributionLabel: 'Attribution',
+  citeLine: (p: { title: string; updated: string; url: string }) =>
+    `Source: HealthCheck.org, “${p.title},” updated ${p.updated}, ${p.url}`,
+  citeApa: (p: { title: string; updated: string; url: string }) => {
+    const d = new Date(p.updated);
+    const month = d.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+    return `HealthCheck.org. (${d.getUTCFullYear()}, ${month} ${d.getUTCDate()}). ${p.title}. ${p.url}`;
+  },
+  downloadLabel: 'Download the data (CSV)',
+  downloadNote:
+    ' Every statistic with its source, URL, verbatim quote, data year and confidence tier.',
+  faqHeading: 'Frequently asked questions',
+  relatedHeading: 'Related HealthCheck guides',
+  sourcesHeading: 'Sources',
+  changelogHeading: 'Changelog and corrections',
+  nextReviewLine: (date: string, trigger: string) => `Next scheduled review: ${date}. ${trigger}`,
+} as const;
+
+/**
  * Shared copy for the "MRI in <city>, Florida" pages at /fl/mri/<slug>/.
  * Headings are question-shaped and name the city, so each passage matches
  * how people ask ("How much does an MRI cost in Tampa?") and stands alone

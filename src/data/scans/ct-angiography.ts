@@ -3,7 +3,7 @@ import type { Scan } from './types';
 export const ctAngiography: Scan = {
   num: '06',
   slug: 'ct-angiography',
-  title: 'CT angiography',
+  title: 'Coronary CT angiography',
   noun: 'a coronary CT angiogram',
   aka: [
     'coronary CT angiography (CCTA)',
@@ -17,7 +17,7 @@ export const ctAngiography: Scan = {
   copy: 'Contrast CT that shows the coronary arteries themselves: soft and calcified plaque and how narrowed each vessel is, graded CAD-RADS 0 to 5. A Class I test for people with chest pain; not a guideline-recommended screen for people without symptoms.',
   metaDescription:
     'Coronary CT angiography: what it shows beyond a calcium score, who the 2021 chest pain guideline recommends it for, CAD-RADS, accuracy, radiation, cost.',
-  updated: '2026-11-06',
+  updated: '2026-12-01',
 
   answer:
     'A coronary CT angiogram is a heart CT performed with an intravenous injection of iodine contrast that shows the coronary arteries themselves, including both soft and calcified plaque and how much each artery is narrowed. The scan takes one to two minutes inside a 20 to 60 minute visit, usually after a medication to slow the heart rate. It detects a significant blockage with about 95% sensitivity compared with invasive catheterization. The 2021 American Heart Association and American College of Cardiology chest pain guideline gives it a Class I recommendation for people with chest pain at intermediate or higher risk, but no guideline recommends it as a screening test for people without symptoms.',
@@ -132,6 +132,7 @@ export const ctAngiography: Scan = {
   ],
   cost: 'A coronary CT angiogram costs several times more than a calcium score and prices vary enormously. Hospital price-transparency files for the combined CT angiography and calcium score code (CPT 75574) across 57 Indiana hospitals showed cash prices from $253 to $3,425, with a median of $838, in November 2026. [src:selfpayrates] San Diego Imaging lists a $700 cash price, MDsave listings run from $252 to $1,447 with an estimated national average of $1,314, and the median U.S. hospital cash price is about $1,183. [src:veevo] Insurers and Medicare cover the test when ordered for symptoms under their coverage policies, not as a screening exam, so an asymptomatic self-pay patient should expect to pay the full price plus any charge for AI plaque analysis, which one practice bills at $850 extra. [src:veevo]',
   faqs: [
+    { q: 'Is a coronary CT angiogram the same as other CT angiograms?', a: 'No. CT angiography can image the arteries of the brain, neck, lungs, abdomen, kidneys, legs and feet, and each is a separate exam ordered for its own reasons. This page covers the coronary scan only, and its prices do not apply to a CT angiogram of another body area. [src:radiologyinfo-cta]' },
     { q: 'What is the difference between a calcium score and a CT angiogram?', a: 'A calcium score is a non-contrast CT that counts hardened plaque and is a screening test for people who feel well. A coronary CT angiogram uses IV contrast to show the arteries themselves, including soft plaque and how narrowed each one is, and is a diagnostic test for people with symptoms. [src:stonybrook]' },
     { q: 'Who should get a coronary CT angiogram?', a: 'People with chest pain or similar symptoms at intermediate or higher risk of coronary disease who have not been diagnosed with it. The 2021 AHA/ACC chest pain guideline makes it a Class I first-line test for them. It is not a recommended screening test for people without symptoms. [src:citoday]' },
     { q: 'How accurate is a coronary CT angiogram?', a: 'About 95% sensitive and 79% specific for a significant blockage compared with invasive angiography, across 5,332 patients. A normal scan very reliably rules out obstructive disease; a positive scan sometimes overstates narrowing in calcified arteries and may need a functional test to confirm. [src:haase2019]' },
@@ -147,6 +148,7 @@ export const ctAngiography: Scan = {
   ],
   related: ['coronary-calcium-ct', 'cardiac-mri', 'comprehensive-blood-panel'],
   sources: [
+    { id: 'radiologyinfo-cta', title: 'Computed Tomography (CT) Angiography (Angiogram)', publisher: 'RadiologyInfo.org, Radiological Society of North America and American College of Radiology', url: 'https://www.radiologyinfo.org/en/info/angioct', date: '2026-06-15' },
     { id: 'radiologyinfo', title: 'Coronary Computed Tomography Angiography (CCTA)', publisher: 'RadiologyInfo.org, Radiological Society of North America and American College of Radiology', url: 'https://www.radiologyinfo.org/en/info/angiocoroct', date: '2026-06-15' },
     { id: 'radiologyinfo-dose', title: 'Radiation Dose', publisher: 'RadiologyInfo.org, Radiological Society of North America and American College of Radiology', url: 'https://www.radiologyinfo.org/en/info/safety-xray', date: '2025-04-15' },
     { id: 'cleveland', title: 'CT Angiogram', publisher: 'Cleveland Clinic', url: 'https://my.clevelandclinic.org/health/diagnostics/ct-angiogram', date: '2025-05-15' },

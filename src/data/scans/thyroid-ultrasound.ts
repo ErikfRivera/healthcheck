@@ -12,7 +12,7 @@ export const thyroidUltrasound: Scan = {
   copy: 'A radiation-free look at the thyroid for nodules, cysts and goiter, graded by the ACR TI-RADS system. Best used to evaluate a known lump or abnormal blood test rather than as routine screening, which the USPSTF advises against.',
   metaDescription:
     'Thyroid ultrasound: what it finds, why the USPSTF advises against screening without symptoms, how TI-RADS sets biopsy thresholds, prep and cost.',
-  updated: '2026-11-06',
+  updated: '2026-12-01',
 
   answer:
     'A thyroid ultrasound is a painless, radiation-free imaging test that uses sound waves to picture the thyroid gland and nearby neck tissue, mainly to find and characterize thyroid nodules. It takes about 30 minutes, needs no preparation, and grades each nodule with the ACR TI-RADS system to decide whether a biopsy is needed. It is a follow-up test for a neck lump, an abnormal thyroid blood test or a nodule spotted on other imaging. The U.S. Preventive Services Task Force recommends against using it to screen adults without symptoms.',
@@ -27,7 +27,7 @@ export const thyroidUltrasound: Scan = {
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$100 to $1,000 in provider charges, plus any office-visit copay [src:healthline]',
+    cost: '$116 to $486 self-pay on MDsave, averaging $220; $100 to $1,000 in provider charges elsewhere [src:mdsave] [src:healthline]',
     duration: 'About 30 minutes [src:cleveland]',
     radiation: 'None [src:radiologyinfo]',
     contrast: 'None',
@@ -116,7 +116,7 @@ export const thyroidUltrasound: Scan = {
     { text: 'A thyroid ultrasound can’t diagnose cancer.', speaker: 'Cleveland Clinic', role: 'medically reviewed May 2025', sourceId: 'cleveland' },
     { text: 'In some age groups, nodules are seen on ultrasound in as many as 70 percent of adults.', speaker: 'RadiologyInfo.org', role: 'Radiological Society of North America and American College of Radiology', sourceId: 'radiologyinfo' },
   ],
-  cost: 'Published self-pay prices for a thyroid ultrasound in the United States run from $116 to $495 on the MDsave marketplace, where it is listed as a head and neck ultrasound, with a $220 average against an estimated $401 national average. [src:mdsave] Healthline reports provider charges from $100 to $1,000 plus an office-visit copay. [src:healthline] Do not confuse these with a "thyroid scan", which is a nuclear medicine test using radioactive iodine and is priced separately. [src:mdsave]',
+  cost: 'Published self-pay prices for a thyroid ultrasound in the United States run from $116 to $486 on the MDsave marketplace, which sells it under a single-body-area ultrasound listing that also covers the abdomen and pelvis, with a $220 average against an estimated $401 national average. [src:mdsave] Healthline reports provider charges from $100 to $1,000 plus an office-visit copay. [src:healthline] Do not confuse these with a "thyroid scan", which is a nuclear medicine test using radioactive iodine and is priced separately. [src:mdsave]',
   faqs: [
     { q: 'Will a thyroid ultrasound show cancer?', a: 'Not directly. Ultrasound shows features that raise or lower the probability of cancer, summarized as a TI-RADS level, and measures size. Cancer is confirmed or excluded by fine-needle aspiration biopsy, which is recommended for TR3 nodules at 2.5 cm, TR4 at 1.5 cm and TR5 at 1 cm. [src:tirads]' },
     { q: 'Should I get a thyroid ultrasound as a routine screening?', a: 'No. The U.S. Preventive Services Task Force recommends against screening adults without symptoms (Grade D) because nodules are found in most people scanned, few are dangerous, and the biopsies and surgeries that follow do more harm than good. See a doctor if you notice a neck lump, hoarseness or trouble swallowing. [src:uspstf]' },
@@ -141,7 +141,7 @@ export const thyroidUltrasound: Scan = {
     { id: 'guth2009', title: 'Very high prevalence of thyroid nodules detected by high frequency (13 MHz) ultrasound examination', publisher: 'Guth S, Theune U, Aberle J, Galach A, Bamberger CM. European Journal of Clinical Investigation 39(8):699', url: 'https://doi.org/10.1111/j.1365-2362.2009.02162.x', date: '2009' },
     { id: 'osullivan2018', title: 'Prevalence and outcomes of incidental imaging findings: umbrella review', publisher: 'O’Sullivan JW, Muntinga T, Grigg S, Ioannidis JPA. BMJ 361:k2387', url: 'https://doi.org/10.1136/bmj.k2387', date: '2018' },
     { id: 'healthline', title: 'Thyroid Ultrasound: Purpose, Procedure, and Results', publisher: 'Healthline', url: 'https://www.healthline.com/health/thyroid-ultrasound', date: '2020-02-27' },
-    { id: 'mdsave', title: 'Ultrasound cost (Thyroid, Head/Neck)', publisher: 'MDsave', url: 'https://www.mdsave.com/procedures/ultrasound/d781f5ca', date: '2026-10' },
+    { id: 'mdsave', title: 'How Much Does an Ultrasound Cost Near Me? (one body area, including thyroid and abdomen)', publisher: 'MDsave', url: 'https://www.mdsave.com/procedures/ultrasound/d781f5ca', date: '2026-12-01' },
   ],
   schema: {
     type: 'ImagingTest',

@@ -8,11 +8,12 @@
 
 export const site = {
   name: 'HealthCheck.org',
-  /** The single call to action, used in the nav and the closing band. */
-  ctaLabel: 'Book a scan',
-  /** Where the CTA points. A booking flow does not exist yet. Root-relative
-   *  so it also works from subpages like /scans/<slug>. */
-  ctaHref: '/#scans',
+  /** The single call to action, used in the nav and the closing band. Says
+   *  "compare", not "book": a booking flow does not exist yet, and the CTA
+   *  must not promise one (content-effort audit, 2026-12-01). */
+  ctaLabel: 'Compare scans',
+  /** Where the CTA points. Root-relative so it also works from subpages. */
+  ctaHref: '/scans/',
   /** Show per-scan pricing. Off until the PLACEHOLDER prices and averages
    *  below are replaced with real, sourced network numbers (BRAND.md §6). */
   showPricing: false,
@@ -30,9 +31,9 @@ export const nav = [
 export const hero = {
   /** Rendered as two stacked lines. */
   headline: ['Find it early.', 'Or rule it out.'],
-  body: 'HealthCheck connects you with trusted imaging centers near you for full-body MRI, heart CT, DEXA and other preventive scans. No referral needed, and a board-certified radiologist walks you through your results within days. Knowing is calmer than wondering.',
-  searchCta: 'Compare prices near you',
-  reassurance: 'Upfront prices. No membership fees. No surprise bills.',
+  body: 'HealthCheck compares twelve preventive scans, from full-body MRI and heart CT to DEXA, by what each one finds, what it misses, which guideline bodies recommend it and for whom, and what it costs at published self-pay prices. Knowing is calmer than wondering.',
+  searchCta: 'Find a scan',
+  reassurance: 'Every price, statistic and quote is cited to its source. No sponsored rankings.',
 } as const;
 
 /** PLACEHOLDER — all four figures need real numbers. */
@@ -116,12 +117,12 @@ export const scansIndex = {
   path: '/scans/',
   title: 'Preventive scans compared',
   metaDescription:
-    'Compare the 12 preventive scans and screening tests on HealthCheck.org: what each one detects, radiation dose, time, preparation, and which guidelines recommend it.',
+    'Compare the 12 preventive scans and screening tests on HealthCheck.org: what each one detects, radiation dose, time, published self-pay price, and which guidelines recommend it.',
   kicker: 'The scans',
   headline: 'Which preventive scan is right for you?',
   answer:
-    'The preventive scan with the strongest evidence depends on your age, sex and risk factors, not on which scan sees the most. Guideline bodies recommend low-dose lung CT for heavy current and former smokers aged 50 to 80, bone density testing for women 65 and older, an abdominal aortic ultrasound for men 65 to 75 who have ever smoked, and a coronary calcium scan when a statin decision is uncertain. Whole-body MRI and multi-cancer blood tests are not recommended by any major guideline body for people without symptoms, although they are sold to them. The table compares all twelve.',
-  columns: ['Scan', 'Looks for', 'Radiation', 'Time', 'Guideline-backed for'],
+    'The preventive scan with the strongest evidence depends on your age, sex and risk factors, not on which scan sees the most. Guideline bodies recommend low-dose lung CT for heavy current and former smokers aged 50 to 80, bone density testing for women 65 and older, an abdominal aortic ultrasound for men 65 to 75 who have ever smoked, and a coronary calcium scan when a statin decision is uncertain. Whole-body MRI and multi-cancer blood tests are not recommended by any major guideline body for people without symptoms, although they are sold to them. The table compares all twelve, with the published self-pay price range each scan page cites.',
+  columns: ['Scan', 'Looks for', 'Radiation', 'Time', 'Published self-pay price', 'Guideline-backed for'],
   updatedLabel: 'Updated',
 } as const;
 
@@ -191,18 +192,22 @@ export const homeMriCities = {
   alsoCovers: 'also covers',
 } as const;
 
+/**
+ * Describes what the site does today. HealthCheck has no booking flow,
+ * partner network or questionnaire yet; do not describe one until it exists.
+ */
 export const steps = [
   {
-    title: '1 — Choose your scan',
-    copy: 'Pick from full-body MRI, heart CT, DEXA and more. A short health questionnaire confirms the scan is right for you — reviewed by a physician, at no charge.',
+    title: '1 — Check who it is for',
+    copy: 'Each scan page leads with what the scan finds and misses, then a table of what USPSTF, ACC/AHA, ACR and other guideline bodies recommend, by age, sex and risk.',
   },
   {
-    title: '2 — Book near you',
-    copy: "Choose a partner imaging center from our network. Transparent, upfront pricing — most scans cost less than a month of the average family's health insurance premium.",
+    title: '2 — See the published price',
+    copy: 'Each page lists self-pay prices published by marketplaces, hospitals and providers, with the source and date. In Florida, city pages name local MRI centers and their cash prices.',
   },
   {
-    title: '3 — Own your results',
-    copy: 'A board-certified radiologist reads your scan within 72 hours. You get the full report and images — yours to keep, share with your doctor, or compare year over year.',
+    title: '3 — Take it to your doctor',
+    copy: 'Bring the guideline table and the questions to your physician. A scan is worth having when its result would change what you do next.',
   },
 ] as const;
 
@@ -218,18 +223,19 @@ export const why = {
   photo: null as { src: string; alt: string } | null,
 } as const;
 
+/** Editorial standards. Each line must be true of every scan and city page. */
 export const guarantees = [
   {
-    title: 'Money-back guarantee.',
-    copy: "Full refund if you don't receive care. No questions, no fees.",
+    title: 'Every figure is sourced.',
+    copy: 'Prices, statistics and quotes link to the page they came from. The build fails on an uncited source.',
   },
   {
-    title: 'The price is the price.',
-    copy: 'One upfront number covers the scan and the radiologist read. No bill arrives later.',
+    title: 'Guidelines, not marketing.',
+    copy: 'Who a scan is for comes from USPSTF, ACC/AHA, ACR and other guideline bodies, including when they say not to screen.',
   },
   {
-    title: 'HSA / FSA eligible.',
-    copy: 'Most scans qualify, and purchases may count toward a high-deductible plan.',
+    title: 'No paid placement.',
+    copy: 'HealthCheck is not affiliated with the centers it lists and does not rank them.',
   },
 ] as const;
 
@@ -242,30 +248,30 @@ export const testimonial: { quote: string; attribution: string } | null = null;
 
 export const faqs = [
   {
-    q: 'Who can use HealthCheck?',
-    a: 'Anyone. You do not need a referral, a diagnosis, or insurance. A short health questionnaire, reviewed by a physician at no charge, confirms each scan is appropriate for you.',
+    q: 'Can I book a scan through HealthCheck?',
+    a: 'Not yet. HealthCheck does not take bookings or payments today. Each scan page lists who publishes a self-pay price for that scan, and the Florida MRI pages name local imaging centers to call directly.',
   },
   {
-    q: 'Does it work with insurance, HSA or FSA?',
-    a: 'Scans are self-pay at transparent prices, and most are HSA/FSA eligible. If you have a high-deductible plan, your purchase may count toward your deductible — we provide the itemized receipt to submit.',
+    q: 'Where do the prices come from?',
+    a: 'From the providers, marketplaces and price-transparency reports cited on each page, with the date the price was published. Prices change, so confirm the current self-pay price with the center before you go.',
   },
   {
-    q: 'What if something is found?',
-    a: 'Your radiologist report flags anything that needs follow-up, in plain language. We help you share images and results with your own doctor — they are yours to keep.',
+    q: 'Do I need a referral?',
+    a: 'It depends on the scan, the center and your insurer. The Florida MRI pages cover the rules there; elsewhere, ask the center when you call for its self-pay price.',
   },
   {
-    q: 'What if I change my mind?',
-    a: 'Full refund if you have not received care. No questions, no fees.',
+    q: 'Who reviews the scan pages?',
+    a: 'Each scan page names its medical reviewer and the date of the last content review, and lists every source it draws on.',
   },
 ] as const;
 
 export const closing = {
-  headline: 'Peace of mind is bookable.',
+  headline: 'Know what a scan can tell you before you pay for it.',
 } as const;
 
 export const footer = {
   disclaimer:
-    'HealthCheck.org is not a medical provider and does not diagnose or treat conditions. Scans are performed by licensed imaging centers and read by board-certified radiologists. Screening is not a substitute for care from your physician.',
+    'HealthCheck.org is not a medical provider and does not diagnose or treat conditions. It does not perform, sell or book scans; scans are performed by licensed imaging centers. Screening is not a substitute for care from your physician.',
   copyright: `© ${new Date().getFullYear()} HealthCheck.org`,
 } as const;
 

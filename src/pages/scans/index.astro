@@ -109,6 +109,7 @@ const graph = {
                     <td>{stripCites(s.copy)}</td>
                     <td>{stripCites(s.facts.radiation)}</td>
                     <td class="tnum">{stripCites(s.facts.duration)}</td>
+                    <td class="tnum">{stripCites(s.facts.cost)}</td>
                     <td>{stripCites(s.facts.bestFor)}</td>
                   </tr>
                 ))
@@ -181,7 +182,7 @@ const graph = {
     line-height: 22px;
     border-top: var(--rule) solid var(--color-divider);
     border-bottom: var(--rule) solid var(--color-divider);
-    min-width: 720px;
+    min-width: 880px;
   }
   th,
   td {

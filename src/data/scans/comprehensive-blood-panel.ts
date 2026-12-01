@@ -12,7 +12,7 @@ export const comprehensiveBloodPanel: Scan = {
   copy: 'Dozens of biomarkers from one draw: lipids with ApoB and Lp(a), HbA1c and fasting insulin, hs-CRP, liver, kidney, thyroid, blood count, ferritin and vitamin D. Screening and tracking, not diagnosis; some markers carry strong guideline support and others none.',
   metaDescription:
     'Comprehensive blood panel: what is included, which markers the USPSTF, ADA and NLA recommend, ApoB, Lp(a), HbA1c and hs-CRP thresholds, fasting, cost.',
-  updated: '2026-11-06',
+  updated: '2026-12-01',
 
   answer:
     'A comprehensive blood panel is a bundle of routine and advanced laboratory tests run on one or two tubes of blood to screen for and track cardiometabolic, liver, kidney, thyroid, blood-count and nutritional problems before symptoms appear. A typical preventive panel includes a lipid panel often extended with apolipoprotein B and lipoprotein(a), hemoglobin A1c and fasting insulin, high-sensitivity C-reactive protein, a comprehensive metabolic panel, a complete blood count, thyroid-stimulating hormone, ferritin, vitamin D and, for men, PSA. The draw takes under five minutes after an 8 to 12 hour fast. It is a screening and monitoring tool, not a diagnosis: abnormal results need confirmation and a clinician, and the guideline support behind each marker ranges from strong to none.',
@@ -95,7 +95,7 @@ export const comprehensiveBloodPanel: Scan = {
   ],
   accuracy: [
     'The question for a blood panel is not whether the lab measures accurately, which it does, but whether a single value means what it appears to mean. The clearest example is ApoB versus LDL. In 13,015 Danish adults on statins followed for a median of eight years, those with ApoB above the median but LDL cholesterol below it had a hazard ratio of 1.49 for heart attack and 1.21 for death, while the reverse pattern of high LDL with low ApoB carried no excess risk; the particle count, not the cholesterol content, predicted events. [src:johannesen2021] Lipoprotein(a) is similarly stable and informative, with 70 to more than 90% of its variation genetically determined. [src:aha-lpa]',
-    'For diabetes, the tests are reliable but the ADA still demands two of them: "For all three tests, risk is continuous", and a single HbA1c of 6.5% is a flag, not a diagnosis. [src:ada] Diabetes screening earns its Grade B because the payoff is proven: statin therapy prompted by lipid testing cut heart attacks by 33% (relative risk 0.67) and death by 8% (relative risk 0.92) across 18 primary-prevention trials of 85,816 people. [src:uspstf-statin]',
+    'For diabetes, the tests are reliable but the ADA still demands two of them: "For all three tests, risk is continuous", and a single HbA1c of 6.5% is a flag, not a diagnosis. [src:ada] Lipid testing matters because what it leads to is proven: in adults without heart disease, statins cut fatal and nonfatal heart attacks by 33% (relative risk 0.67; 12 trials, 76,498 people) and all-cause death by 8% (relative risk 0.92; 18 trials, 85,816 people). [src:uspstf-statin]',
     'The weakest links are the markers screened without strong evidence. PSA-based screening of men 55 to 69 prevents about 1.3 prostate cancer deaths per 1,000 men over 13 years at the cost of more than 15% experiencing a false positive and 20 to 50% of detected cancers being overdiagnosed. [src:uspstf-psa] For vitamin D, 5% of Americans have levels under 12 ng/mL and 18% between 12 and 19, but because no cutoff defines deficiency, "Screening may misclassify persons" in either direction. [src:uspstf-vitd] No peer-reviewed study has measured the overall sensitivity or specificity of a bundled direct-to-consumer panel; accuracy is per analyte and depends on confirmation.',
   ],
   results: {
@@ -119,7 +119,7 @@ export const comprehensiveBloodPanel: Scan = {
     { value: '1 in 5', label: 'adults have elevated lipoprotein(a), which is 70 to more than 90% genetically determined', sourceId: 'nla' },
     { value: '34.5%', label: 'of U.S. adults meet criteria for prediabetes, and only 15.3% of them have been told; 13% have diabetes', sourceId: 'uspstf-diabetes' },
     { value: '1.49', label: 'hazard ratio for heart attack with high ApoB but low LDL cholesterol in 13,015 statin-treated adults', sourceId: 'johannesen2021' },
-    { value: '33%', label: 'fewer heart attacks (relative risk 0.67) with statins in 12 primary-prevention trials of 76,498 people; all-cause mortality down 8%', sourceId: 'uspstf-statin' },
+    { value: '33%', label: 'fewer heart attacks (relative risk 0.67) with statins in 12 primary-prevention trials of 76,498 people; all-cause mortality down 8% across 18 trials of 85,816', sourceId: 'uspstf-statin' },
     { value: '1.3 per 1,000', label: 'prostate cancer deaths prevented by PSA screening men 55 to 69 over about 13 years, with more than 15% experiencing a false positive', sourceId: 'uspstf-psa' },
     { value: '20 to 50%', label: 'of prostate cancers found by PSA screening may be overdiagnosed', sourceId: 'uspstf-psa' },
     { value: '5%', label: 'of Americans have vitamin D below 12 ng/mL and 18% between 12 and 19, with no agreed cutoff for deficiency', sourceId: 'uspstf-vitd' },

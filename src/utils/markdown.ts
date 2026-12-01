@@ -49,7 +49,7 @@ import {
 
 /** One-sentence summary of the site, reused by llms.txt and page intros. */
 export const siteSummary =
-  'HealthCheck.org connects people with trusted imaging centers for preventive scans — full-body MRI, coronary calcium CT, DEXA and more — at upfront, comparable prices. No referral needed; results are read by board-certified radiologists.';
+  'HealthCheck.org compares preventive scans — full-body MRI, coronary calcium CT, DEXA and nine more — by what each finds, which guidelines recommend it and for whom, and published self-pay prices, with every figure cited. It also publishes MRI price guides for twelve Florida cities.';
 
 interface Page {
   path: string;
@@ -67,7 +67,7 @@ export const pages: readonly Page[] = [
     path: '/',
     mdPath: '/index.md',
     title: 'Home',
-    blurb: 'Scans offered, pricing model, how it works, guarantees, and FAQ.',
+    blurb: 'Scans compared, how to use the guides, editorial standards, and FAQ.',
   },
   {
     path: scansIndex.path,
@@ -173,7 +173,7 @@ export function renderHomeMarkdown(): string {
     '',
     `**${why.headline}** ${why.body}`,
     '',
-    '## Guarantees',
+    '## Editorial standards',
     '',
     guarantees.map((g) => `- **${g.title}** ${g.copy}`).join('\n'),
     '',
@@ -321,6 +321,7 @@ export function renderScansIndexMarkdown(): string {
         stripCites(s.copy),
         stripCites(s.facts.radiation),
         stripCites(s.facts.duration),
+        stripCites(s.facts.cost),
         stripCites(s.facts.bestFor),
       ]),
     ),

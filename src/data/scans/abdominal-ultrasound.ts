@@ -18,7 +18,7 @@ export const abdominalUltrasound: Scan = {
   copy: 'Radiation-free imaging of the liver, gallbladder, pancreas, spleen, kidneys and aorta. Includes the one-time abdominal aortic aneurysm check guidelines recommend for older men who have smoked.',
   metaDescription:
     'Abdominal ultrasound: organs it images, what it finds, who the USPSTF says to screen for aortic aneurysm, fasting rules, accuracy and cost.',
-  updated: '2026-11-06',
+  updated: '2026-12-01',
 
   answer:
     'An abdominal ultrasound uses high-frequency sound waves, with no radiation, to make real-time images of the liver, gallbladder, bile ducts, pancreas, spleen, kidneys and abdominal aorta. It takes about 30 minutes, usually after an 8-hour fast, and is the preferred test for finding gallstones, fatty liver and abdominal aortic aneurysms. The one screening use with a formal guideline is a one-time aortic aneurysm check in men aged 65 to 75 who have ever smoked.',
@@ -33,7 +33,7 @@ export const abdominalUltrasound: Scan = {
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$116 to $495 self-pay on MDsave, averaging $220; a $600 median hospital cash price [src:mdsave] [src:medicalpricecheck]',
+    cost: '$116 to $486 self-pay on MDsave, averaging $220; a $600 median hospital cash price [src:mdsave] [src:medicalpricecheck]',
     duration: 'About 30 minutes [src:cleveland]',
     radiation: 'None [src:radiologyinfo]',
     contrast: 'None for a standard exam',
@@ -128,7 +128,7 @@ export const abdominalUltrasound: Scan = {
     { text: 'Standard diagnostic ultrasound has no known harmful effects on humans.', speaker: 'RadiologyInfo.org', role: 'Radiological Society of North America and American College of Radiology', sourceId: 'radiologyinfo' },
     { text: 'Large patients are more difficult to image by ultrasound because greater amounts of tissue weaken the sound waves.', speaker: 'RadiologyInfo.org', role: 'Radiological Society of North America and American College of Radiology', sourceId: 'radiologyinfo' },
   ],
-  cost: 'Published self-pay prices for a complete abdominal ultrasound run from $116 to $495 on the MDsave marketplace, with a $220 average against an estimated $401 national average. [src:mdsave] Hospital cash prices are far wider: an analysis of price-transparency files from 296 U.S. hospitals in May 2026 found a median of $600 for a complete abdominal ultrasound (CPT 76700), with a range from $53 to $6,256. [src:medicalpricecheck] Medicare covers a one-time aortic aneurysm screening ultrasound for men 65 to 75 who have smoked and for people with a family history. [src:uspstf]',
+  cost: 'Published self-pay prices for a complete abdominal ultrasound run from $116 to $486 on the MDsave marketplace, with a $220 average against an estimated $401 national average. [src:mdsave] Hospital cash prices are far wider: an analysis of price-transparency files from 296 U.S. hospitals in May 2026 found a median of $600 for a complete abdominal ultrasound (CPT 76700), with a range from $53 to $6,256. [src:medicalpricecheck] Medicare covers a one-time aortic aneurysm screening ultrasound for men 65 to 75 who have smoked and for people with a family history. [src:uspstf]',
   faqs: [
     { q: 'Do you have to fast before an abdominal ultrasound?', a: 'Usually yes, for about 8 hours. Fasting empties the stomach, reduces bowel gas and lets the gallbladder fill so stones show clearly. Small sips of water with medication are fine. One randomized trial found routine fasting made little difference, so some centers skip it; follow your center’s instruction. [src:cleveland]' },
     { q: 'What organs does an abdominal ultrasound look at?', a: 'The liver, gallbladder, bile ducts, pancreas, spleen, kidneys and abdominal aorta, plus other large abdominal vessels. A complete exam may also include the inferior vena cava and bladder. [src:radiologyinfo]' },
@@ -159,7 +159,7 @@ export const abdominalUltrasound: Scan = {
     { id: 'ucsf', title: 'Abdominal Ultrasound', publisher: 'UCSF Health', url: 'https://www.ucsfhealth.org/care/medical-tests/abdominal-ultrasound', date: '2024-07-15' },
     { id: 'healthline', title: 'Abdominal Ultrasound: Purpose, Risks, and Procedure', publisher: 'Healthline', url: 'https://www.healthline.com/health/abdominal-ultrasound', date: '2018-09-17' },
     { id: 'pockethealth', title: 'Abdominal Ultrasound Preparation: What to Expect', publisher: 'PocketHealth', url: 'https://www.pockethealth.com/2024/07/04/abdominal-ultrasound-preparation/', date: '2024-07-04' },
-    { id: 'mdsave', title: 'Ultrasound cost (Abdomen Complete)', publisher: 'MDsave', url: 'https://www.mdsave.com/procedures/ultrasound/d781f5ca', date: '2026-10' },
+    { id: 'mdsave', title: 'How Much Does an Ultrasound Cost Near Me? (one body area, including abdomen and thyroid)', publisher: 'MDsave', url: 'https://www.mdsave.com/procedures/ultrasound/d781f5ca', date: '2026-12-01' },
     { id: 'medicalpricecheck', title: 'How Much Does an Ultrasound Cost? Hospital cash prices for CPT 76700', publisher: 'MedicalPriceCheck', url: 'https://medicalpricecheck.com/research/ultrasound-cost/', date: '2026-05' },
   ],
   schema: {

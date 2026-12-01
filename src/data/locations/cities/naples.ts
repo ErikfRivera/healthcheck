@@ -5,7 +5,7 @@ export const naples: CityMri = {
   city: 'Naples',
   county: 'Collier County',
   nearby: [],
-  updated: '2026-11-11',
+  updated: '2026-12-01',
   metaDescription:
     'MRI in Naples, FL: bundled cash prices from $492, ProScan NCH at $496, 3T wide-bore MRI at Radiology Regional, and hospital brain MRI prices.',
   population: '20,114 residents (2025 Census estimate) [src:citypop-naples]',
@@ -15,14 +15,14 @@ export const naples: CityMri = {
   takeaways: [
     'Bundled cash prices for an MRI without contrast in the Naples Region run $492 to $823 on MDsave, averaging $614; with and without contrast they run $596 to $1,271, averaging $841. [src:mdsave-naples-no-contrast] [src:mdsave-naples-with-without]',
     'ProScan NCH’s Tamiami North and Crosspointe Drive centers in Naples each list an MRI without contrast at $496 on MDsave; Coastline Imaging on Vanderbilt Beach Road lists $546. [src:mdsave-proscan-tamiami-no-contrast] [src:mdsave-naples-no-contrast] [src:mdsave-coastline-no-contrast]',
-    'Across 9 Naples providers, hospitals included, New Choice Health puts the median MRI at $1,084 and the median brain MRI at $1,115. [src:nch-naples-mri] [src:nch-naples-brain]',
+    'Fold in the hospitals and the typical Naples price climbs well above the $614 MDsave average: New Choice Health’s median across 9 Naples providers is $1,084 for an MRI and $1,115 for a brain MRI. [src:mdsave-naples-no-contrast] [src:nch-naples-mri] [src:nch-naples-brain]',
     'NCH’s Naples Community Hospital lists a brain MRI at $1,450 to $3,200 and Physicians Regional Medical Center – Pine Ridge at $1,400 to $3,000, against $496 for an MRI without contrast at ProScan NCH Tamiami North. [src:nch-naples-brain] [src:mdsave-proscan-tamiami-no-contrast]',
     'Radiology Regional offers 3T wide-bore MRI at 700 Goodlette Road and at 1875 Veterans Park Drive in North Naples. [src:radnet-rr-locations]',
   ],
 
   priceRange: '$492 to $823 without contrast; $596 to $1,271 with and without contrast [src:mdsave-naples-no-contrast] [src:mdsave-naples-with-without]',
   priceSummary:
-    'MRI prices in Naples split by setting. Freestanding centers that sell bundled cash prices on MDsave charge $492 to $823 for an MRI without contrast in the Naples Region, and those bundles include the radiologist’s interpretation fee. [src:mdsave-naples-no-contrast] New Choice Health’s Naples medians, which take in hospital prices, sit higher: $1,084 for an MRI and $1,115 for a brain MRI. [src:nch-naples-mri] [src:nch-naples-brain] An MRI with and without contrast, the two-pass scan often ordered for the brain, runs $596 to $1,271 on MDsave in the Naples Region. [src:mdsave-naples-with-without]',
+    'Where you are scanned in Naples sets the price more than which scan you get. In the MDsave Naples Region, an MRI without contrast at a freestanding center costs $492 to $823 as a bundle, with the radiologist’s read already in it. [src:mdsave-naples-no-contrast] Once hospital prices are counted, New Choice Health’s Naples medians climb to $1,084 for an MRI and $1,115 for a brain MRI. [src:nch-naples-mri] [src:nch-naples-brain] An MRI with and without contrast, the two-pass scan often ordered for the brain, runs $596 to $1,271 on MDsave in the Naples Region. [src:mdsave-naples-with-without]',
   prices: [
     { what: 'MRI without contrast, one body part, MDsave Naples Region', value: '$614 average; $492 to $823 range', sourceId: 'mdsave-naples-no-contrast' },
     { what: 'MRI with and without contrast, one body part, MDsave Naples Region', value: '$841 average; $596 to $1,271 range', sourceId: 'mdsave-naples-with-without' },
@@ -51,15 +51,15 @@ export const naples: CityMri = {
   openMri:
     'For an MRI in Naples with more room than a standard closed scanner, Radiology Regional’s 3T scanners at 700 Goodlette Road and 1875 Veterans Park Drive are wide-bore, a closed design with a larger opening. [src:radnet-rr-locations] None of the other Naples centers listed here states an open, upright or wide-bore scanner.',
   fullBody:
-    'None of the Naples imaging centers listed here publishes a full-body MRI, and we found no full-body MRI clinic with a published Naples location; the nearest we found is SimonMed’s Sarasota Springs center, covered on the Sarasota page. Radiology Regional’s two Naples sites do list prostate MRI, a targeted scan. [src:radnet-rr-locations]',
+    'None of the Naples imaging centers listed here publishes a full-body MRI, and we found no full-body MRI clinic with a published Naples location; the nearest we found is SimonMed’s Sarasota Springs center, covered on the Sarasota page. The closest thing on offer locally is targeted: both Radiology Regional sites in Naples, on Goodlette Road and Veterans Park Drive, list prostate MRI. [src:radnet-rr-locations]',
 
   quotes: [],
   faqs: [
-    { q: 'How much does an MRI cost in Naples without insurance?', a: 'Bundled cash prices in the Naples Region run $492 to $823 for an MRI without contrast, averaging $614, and $596 to $1,271 with and without contrast. ProScan NCH Tamiami North lists $496 without contrast, including the radiologist’s read. [src:mdsave-naples-no-contrast] [src:mdsave-naples-with-without] [src:mdsave-proscan-tamiami-no-contrast]' },
+    { q: 'How much does an MRI cost in Naples without insurance?', a: 'On MDsave’s Naples Region listings, a self-pay MRI without contrast averages $614 within a $492 to $823 range; the two-pass scan with and without contrast runs $596 to $1,271. The lowest-priced named center, ProScan NCH Tamiami North, charges $496 with the read included. [src:mdsave-naples-no-contrast] [src:mdsave-naples-with-without] [src:mdsave-proscan-tamiami-no-contrast]' },
     { q: 'Where can I get a 3T or wide-bore MRI in Naples?', a: 'Radiology Regional has 3T wide-bore MRI at 700 Goodlette Road and at 1875 Veterans Park Drive in North Naples. [src:radnet-rr-locations]' },
-    { q: 'Is a hospital MRI in Naples more expensive?', a: 'Yes, by a wide margin. NCH’s Naples Community Hospital lists a brain MRI at $1,450 to $3,200 and Physicians Regional – Pine Ridge at $1,400 to $3,000, while freestanding centers sell an MRI without contrast for $492 to $823. [src:nch-naples-brain] [src:mdsave-naples-no-contrast]' },
+    { q: 'Is a hospital MRI in Naples more expensive?', a: 'Yes. The low end of either hospital’s brain MRI range is close to three times the cheapest freestanding price: $1,450 to $3,200 at NCH’s Naples Community Hospital and $1,400 to $3,000 at Physicians Regional – Pine Ridge, against $492 to $823 for an MRI without contrast at a freestanding center. [src:nch-naples-brain] [src:mdsave-naples-no-contrast]' },
     { q: 'What is ProScan NCH in Naples?', a: 'It is the outpatient imaging partnership NCH Healthcare System and ProScan Imaging announced in 2021, with the outpatient sites managed by ProScan. [src:nchmd-proscan-release] Its Tamiami North and Crosspointe Drive centers in Naples each list an MRI without contrast at $496 on MDsave. [src:mdsave-proscan-tamiami-no-contrast] [src:mdsave-naples-no-contrast]' },
-    { q: 'Can I get a full-body MRI in Naples?', a: 'No full-body MRI clinic publishes a Naples location. The nearest listed is SimonMed in Sarasota. Radiology Regional’s Naples sites offer prostate MRI. [src:radnet-rr-locations]' },
+    { q: 'Can I get a full-body MRI in Naples?', a: 'Not that we found. No full-body MRI clinic lists a Naples address; SimonMed’s Sarasota center, covered on the Sarasota page, is the closest. For a targeted scan, both Radiology Regional sites in Naples list prostate MRI. [src:radnet-rr-locations]' },
   ],
   sources: [
     { id: 'citypop-naples', title: 'Naples (City, USA): Population Statistics', publisher: 'City Population, from U.S. Census Bureau estimates', url: 'https://www.citypopulation.de/en/usa/florida/collier/1247625__naples', date: '2025' },

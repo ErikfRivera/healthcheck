@@ -10,8 +10,22 @@ const CITE = /\[src:([a-z0-9-]+)\]/g;
 
 /** Numbers in a string, commas removed: "805,000 in 2021" → ["805000", "2021"]. */
 export function numbersIn(text: string): string[] {
-  const clean = text.replace(CITE, '');
+  const clean = text
+    .replace(CITE, '')
+    .replace(/·/g, '.')
+    // "9.3 million" and "9 300 000" are the same number.
+    .replace(/(\d+(?:\.\d+)?) million\b/g, (_, n: string) => String(Math.round(Number(n) * 1e6)));
   return [...clean.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => m[0].replace(/,(?=\d{3}\b)/g, '').replace(/,$/, ''));
+}
+
+/**
+ * Numbers a source passage contains. Sources print thousands with commas,
+ * spaces or thin spaces ("605 000"), so both readings are kept: the digit
+ * groups joined and taken apart.
+ */
+function numbersInSource(text: string): string[] {
+  const joined = text.replace(/(\d)[ \u00a0\u2009\u202f](?=\d{3}(?!\d))/g, '$1');
+  return [...numbersIn(text), ...numbersIn(joined)];
 }
 
 /** Every piece of prose on the page, each paired with the facts that back it. */
@@ -39,17 +53,23 @@ export function claims(page: StatsPage): { where: string; text: string; facts: s
   }
   for (const c of page.conflicts) c.body.forEach((p) => out.push({ where: c.id, text: p, facts: c.facts }));
   for (const m of page.myths) {
-    out.push({ where: `${m.id} claim`, text: m.claim, facts: m.facts });
     out.push({ where: m.id, text: m.finding, facts: m.facts });
   }
   for (const f of page.faqs) out.push({ where: `faq "${f.q}"`, text: f.a, facts: f.facts });
   return out;
 }
 
-/** Numbers a fact may vouch for: those in its quote and its data year. */
-function vouched(facts: Fact[]): Set<string> {
+/**
+ * Numbers a fact may vouch for: those in its quote and its data year, plus
+ * the publication year of its source, so a sentence can name the edition it
+ * cites ("the 2026 Statistical Update").
+ */
+function vouched(facts: Fact[], pubYear: (sourceId: string) => string): Set<string> {
   const set = new Set<string>();
-  for (const f of facts) for (const n of numbersIn(`${f.quote} ${f.dataYear}`)) set.add(n);
+  for (const f of facts) {
+    for (const n of numbersInSource(`${f.quote} ${f.dataYear}`)) set.add(n);
+    set.add(pubYear(f.sourceId));
+  }
   return set;
 }
 
@@ -57,6 +77,7 @@ function vouched(facts: Fact[]): Set<string> {
 export function checkStatsPage(page: StatsPage): void {
   const errors: string[] = [];
   const sourceIds = new Set(page.sources.map((s) => s.id));
+  const pubYear = (id: string) => page.sources.find((s) => s.id === id)?.date.slice(0, 4) ?? '';
   const factById = new Map(page.facts.map((f) => [f.id, f]));
   const usedFacts = new Set<string>();
   const citedSources = new Set<string>();
@@ -90,7 +111,7 @@ export function checkStatsPage(page: StatsPage): void {
       else usedFacts.add(id);
       return f;
     }).filter((f): f is Fact => Boolean(f));
-    const ok = vouched(facts);
+    const ok = vouched(facts, pubYear);
     const missing = numbersIn(c.text).filter((n) => !ok.has(n));
     if (missing.length) {
       errors.push(`${c.where}: ${missing.join(', ')} not found in the quotes of [${c.facts.join(', ')}]`);
@@ -101,6 +122,9 @@ export function checkStatsPage(page: StatsPage): void {
     if (t.table) citedSources.add(t.table.sourceId);
   }
   page.methodology.forEach((p, i) => scanCites(p, `methodology ${i + 1}`));
+  // A myth's claim is the text under test, so its numbers are not held to
+  // the facts; the finding beneath it is.
+  page.myths.forEach((m) => scanCites(m.claim, `${m.id} claim`));
   // A fact's own source counts as cited only through a sentence that uses it.
   for (const id of usedFacts) {
     const f = factById.get(id)!;

@@ -40,6 +40,7 @@ export type Method =
   | 'model'
   | 'meta-analysis'
   | 'trial'
+  | 'case-control'
   | 'guideline'
   | 'case-crossover';
 

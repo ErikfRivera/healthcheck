@@ -7,8 +7,6 @@
  */
 import type { CalciumPage, Source } from '../data/calcium/types';
 import BarChart from './BarChart.astro';
-import CacCalculator from './CacCalculator.astro';
-import CacPercentileTable from './CacPercentileTable.astro';
 import { citeHtml } from '../utils/cite';
 import { calciumCopy } from '../data/site';
 import { reviewers } from '../data/reviewers';
@@ -100,8 +98,6 @@ const publishers = new Set(sources.map((s) => s.publisher)).size;
               </div>
             );
           if (b.type === 'chart') return <BarChart chart={b.chart} citeN={n(b.chart.sourceId)} />;
-          if (b.type === 'calculator') return <CacCalculator presetAge={b.presetAge} citeN={n('mesa-pct')} />;
-          if (b.type === 'percentiles') return <CacPercentileTable age={b.age} citeN={n('mesa-pct')} />;
           return null;
         })}
       </section>

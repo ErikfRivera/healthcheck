@@ -55,21 +55,12 @@ export interface Chart {
   chart: BarChart;
 }
 
-/** The percentile calculator (src/components/CacCalculator.astro). */
-export interface Calculator {
-  type: 'calculator';
-  /** Pre-fill the age field, e.g. 60 on the age-60 page. */
-  presetAge?: number;
-}
-
-/** Server-rendered percentile table for one age, or for every age. */
-export interface PercentileTable {
-  type: 'percentiles';
-  /** One age (e.g. 60), or omit for the full age-by-age table. */
-  age?: number;
-}
-
-export type Block = Para | List | Table | Callout | Chart | Calculator | PercentileTable;
+/*
+ * A percentile calculator block is planned (plan §3B) but waits for the
+ * MESA reference model: its percentiles are not published as tables or
+ * equations, so they cannot be built without the data or permission.
+ */
+export type Block = Para | List | Table | Callout | Chart;
 
 export interface Section {
   id: string;

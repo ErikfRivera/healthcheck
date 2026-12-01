@@ -4,9 +4,17 @@
  */
 import type { CalciumPage } from './types';
 import { facts, sources } from './facts';
+import { hub } from './pages/hub';
+import { zero } from './pages/zero';
+import { high } from './pages/high';
+import { lifeExpectancy } from './pages/life-expectancy';
+import { treatment } from './pages/treatment';
 
-// Phase 1 pages are added here as they are written (plan §4).
-export const calciumPages: CalciumPage[] = [];
+/*
+ * Phase 1 (plan §4). The by-age, average-60 and average-70 pages wait for the
+ * MESA percentile data: it is not published as tables or equations.
+ */
+export const calciumPages: CalciumPage[] = [hub, zero, high, lifeExpectancy, treatment];
 
 export { facts as calciumFacts, sources as calciumSources };
 

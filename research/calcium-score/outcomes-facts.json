@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "cac-zero-001",
+    "sentence": "In MESA, 10-year rates of heart attack, stroke and other ASCVD events among people with a calcium score of 0 ranged from 1.3% to 5.6% across age, sex and racial subgroups, versus 13.1% to 25.6% for scores above 300 (Budoff et al., European Heart Journal).",
+    "quote": "Event rates in those with CAC = 0 Agatston units ranged from 1.3% to 5.6%, while for those with CAC > 300, the 10-year event rates ranged from 13.1% to 25.6% across different age, gender, and racial subgroups.",
+    "locator": "Abstract, Methods and results",
+    "data_year": "MESA baseline 2000-2002; median follow-up 11.1 years",
+    "population": "6,814 adults aged 45-84 free of clinical CVD at baseline (51% women)",
+    "geography": "United States (6 communities)",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Ranges span subgroups; full-text tables not reachable (abstract only).",
+    "source": {
+      "title": "Ten-year association of coronary artery calcium with atherosclerotic cardiovascular disease (ASCVD) events: the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "European Heart Journal (Budoff et al.)",
+      "date": "2018-07-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030975/"
+    }
+  },
+  {
+    "id": "cac-zero-002",
+    "sentence": "MESA investigators found 10-year ASCVD event rates with a score of 0 were almost exclusively below 5%, while those with a score of 100 or more were consistently above 7.5% (Budoff et al.).",
+    "quote": "While 10-year event rates in those with CAC = 0 were almost exclusively below 5%, those with CAC ≥ 100 were consistently above 7.5%, making these potentially valuable cutpoints for the consideration of preventive therapies.",
+    "locator": "Abstract, Conclusions",
+    "data_year": "MESA baseline 2000-2002; median follow-up 11.1 years",
+    "population": "6,814 adults aged 45-84 free of clinical CVD",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Ten-year association of coronary artery calcium with atherosclerotic cardiovascular disease (ASCVD) events: the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "European Heart Journal (Budoff et al.)",
+      "date": "2018-07-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030975/"
+    }
+  },
+  {
+    "id": "cac-zero-003",
+    "sentence": "Each doubling of the calcium score was associated with a 14% relative increase in ASCVD risk in MESA, holding other risk factors constant (Budoff et al.).",
+    "quote": "For each doubling of CAC, we estimated a 14% relative increment in ASCVD risk, holding all other risk factors constant.",
+    "locator": "Abstract, Methods and results",
+    "data_year": "MESA baseline 2000-2002; median follow-up 11.1 years",
+    "population": "6,814 adults aged 45-84",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Ten-year association of coronary artery calcium with atherosclerotic cardiovascular disease (ASCVD) events: the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "European Heart Journal (Budoff et al.)",
+      "date": "2018-07-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030975/"
+    }
+  },
+  {
+    "id": "cac-zero-004",
+    "sentence": "Among 44,052 asymptomatic patients referred for calcium scanning, 45% had a score of 0, and their all-cause death rate was 0.87 per 1,000 person-years, versus 1.92 for scores of 1-10 and 7.48 for scores above 10 (Blaha et al., JACC: Cardiovascular Imaging).",
+    "quote": "Annualized all-cause mortality rates were assessed in 44,052 consecutive asymptomatic patients referred for CAC testing. ... A total of 19,898 patients (45%) had no CAC on screening electron beam tomography ... Annualized all-cause mortality rates for CAC = 0, CAC 1 to 10, and CAC >10 were 0.87, 1.92, and 7.48 deaths/1,000 person-years, respectively.",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "Referral cohort; mean follow-up 5.6 years (range 1 to 13)",
+    "population": "44,052 consecutive asymptomatic patients referred for CAC testing",
+    "geography": "United States (referral centers)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Physician-referred clinical cohort, not a population sample; all-cause death only.",
+    "source": {
+      "title": "Absence of coronary artery calcification and all-cause mortality",
+      "publisher": "JACC: Cardiovascular Imaging (Blaha et al.)",
+      "date": "2009-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19520338/"
+    }
+  },
+  {
+    "id": "cac-zero-005",
+    "sentence": "In the same referral cohort, smoking (hazard ratio 3.97) and diabetes (3.36) were associated with the few deaths seen among people with a score of 0 (Blaha et al.).",
+    "quote": "Smoking (HR: 3.97, 95% CI: 2.75 to 5.41) and diabetes mellitus (HR: 3.36, 95% CI: 2.09 to 5.41) were associated with few events observed in CAC = 0 group.",
+    "locator": "Abstract, Results",
+    "data_year": "Mean follow-up 5.6 years",
+    "population": "44,052 asymptomatic referred patients",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "Absence of coronary artery calcification and all-cause mortality",
+      "publisher": "JACC: Cardiovascular Imaging (Blaha et al.)",
+      "date": "2009-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19520338/"
+    }
+  },
+  {
+    "id": "cac-zero-006",
+    "sentence": "The authors concluded that a score of 0 predicts 10-year event rates of approximately 1% in appropriately selected asymptomatic patients (Blaha et al.).",
+    "quote": "In appropriately selected asymptomatic patients, the absence of CAC predicts excellent survival with 10-year event rates of approximately 1%.",
+    "locator": "Abstract, Conclusions",
+    "data_year": "Mean follow-up 5.6 years",
+    "population": "44,052 asymptomatic referred patients",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "The 10-year figure is the authors' extrapolation from mean 5.6-year follow-up.",
+    "source": {
+      "title": "Absence of coronary artery calcification and all-cause mortality",
+      "publisher": "JACC: Cardiovascular Imaging (Blaha et al.)",
+      "date": "2009-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19520338/"
+    }
+  },
+  {
+    "id": "cac-zero-007",
+    "sentence": "In 9,715 asymptomatic people followed for a mean of 14.6 years, 15-year survival was 95.1% with a calcium score of 0 versus 83.7% with any calcium (Valenti et al., JACC: Cardiovascular Imaging).",
+    "quote": "Of 9715 individuals (mean age 53.4±10.5, 59.3% male) undergoing CAC screening, 4864 (mean age 52.1±10.8 years; 57.9% male) had a CAC = 0. At a follow-up mean of 14.6 (12.9–16.8) years ... Survival was higher for CAC = 0 (95.1% vs. 83.7%, P<0.001).",
+    "locator": "Results para 1; Table 1 ('15 year survival')",
+    "data_year": "Mean follow-up 14.6 years",
+    "population": "9,715 consecutive asymptomatic physician-referred adults scanned with EBCT at a single site",
+    "geography": "United States (single center)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Single-center referral cohort; all-cause mortality only.",
+    "source": {
+      "title": "A 15-Year Warranty Period for Asymptomatic Individuals Without Coronary Artery Calcium: A Prospective Follow-Up of 9,715 Individuals",
+      "publisher": "JACC: Cardiovascular Imaging (Valenti et al.)",
+      "date": "2015-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4537357/"
+    }
+  },
+  {
+    "id": "cac-zero-008",
+    "sentence": "A score of 0 was associated with a warranty period of almost 15 years, defined as annual mortality staying below 1%, for people at low and intermediate clinical risk (Valenti et al.).",
+    "quote": "A warranty period was pre-defined as <1% annual mortality rate. ... The warranty period of CAC=0 was almost 15 years for individuals at low and intermediate risk with no significant differences regarding age and gender.",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "Mean follow-up 14.6 years",
+    "population": "4,864 asymptomatic adults with CAC=0",
+    "geography": "United States (single center)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Warranty here means all-cause mortality <1%/year, not 'no new calcium' (contrast Dzaye 2021).",
+    "source": {
+      "title": "A 15-Year Warranty Period for Asymptomatic Individuals Without Coronary Artery Calcium: A Prospective Follow-Up of 9,715 Individuals",
+      "publisher": "JACC: Cardiovascular Imaging (Valenti et al.)",
+      "date": "2015-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4537357/"
+    }
+  },
+  {
+    "id": "cac-zero-009",
+    "sentence": "For people with a score of 0 but high risk by clinical scores, the warranty period was significantly shorter, at 5 to 6 years (Valenti et al.).",
+    "quote": "Despite CAC = 0, individuals considered at high cardiovascular risk by clinical risk, experienced a significantly shorter warranty period (5–6 years) than individuals at low-to-intermediate risk.",
+    "locator": "Results, 'Warranty period of CAC = 0'",
+    "data_year": "Mean follow-up 14.6 years",
+    "population": "Adults with CAC=0 at high Framingham/ATP III risk",
+    "geography": "United States (single center)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "A 15-Year Warranty Period for Asymptomatic Individuals Without Coronary Artery Calcium: A Prospective Follow-Up of 9,715 Individuals",
+      "publisher": "JACC: Cardiovascular Imaging (Valenti et al.)",
+      "date": "2015-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4537357/"
+    }
+  },
+  {
+    "id": "cac-zero-010",
+    "sentence": "Among people with a score of 0, diabetes (hazard ratio 2.53), active smoking (1.95) and hypertension (1.58) were associated with higher mortality (Valenti et al.).",
+    "quote": "The presence of diabetes (HR 2.53, 95% CI 1.74–3.69), active smoking (HR 1.95, 95% CI 1.50–2.53), and hypertension (HR 1.58, 95% CI 1.21– 2.06) were associated with increased risk of mortality among individuals with CAC = 0.",
+    "locator": "Results para 2",
+    "data_year": "Mean follow-up 14.6 years",
+    "population": "4,864 adults with CAC=0",
+    "geography": "United States (single center)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "A 15-Year Warranty Period for Asymptomatic Individuals Without Coronary Artery Calcium: A Prospective Follow-Up of 9,715 Individuals",
+      "publisher": "JACC: Cardiovascular Imaging (Valenti et al.)",
+      "date": "2015-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4537357/"
+    }
+  },
+  {
+    "id": "cac-zero-011",
+    "sentence": "In MESA, about half of adults whose first scan showed a score of 0 had developed some calcium 10 years later: 53% had a score above 0, 36% above 10 and 8% above 100 (Dzaye et al., JACC: Cardiovascular Imaging).",
+    "quote": "Mean age was 58 ± 9 years, with 63% women, and mean 10-year cardiovascular risk of 14%. Prevalence of CAC>0, CAC>10, and CAC>100 was 53%, 36%, and 8% respectively at 10 years.",
+    "locator": "Abstract, Results",
+    "data_year": "MESA baseline 2000-2002; rescans to ~10 years; events over 12.6 years",
+    "population": "3,116 MESA participants with baseline CAC=0 and at least one follow-up scan",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Paper is internally inconsistent: abstract says 53% CAC>0 at 10 years; Results text says 52% (and 46% in the 0-10 year rescan window).",
+    "source": {
+      "title": "Warranty Period of a Calcium Score of Zero: Comprehensive Analysis From MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Dzaye et al.)",
+      "date": "2021-05",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8076346/"
+    }
+  },
+  {
+    "id": "cac-zero-012",
+    "sentence": "MESA's warranty-period analysis suggests considering a rescan 3 to 7 years after a zero score, depending on demographics and risk profile (Dzaye et al.).",
+    "quote": "We suggest that evidence-based guidance would be to consider rescanning in 3 to 7 years depending on individual demographics and risk profile.",
+    "locator": "Abstract, Conclusions",
+    "data_year": "MESA 2000-2002 baseline; ~10-year rescans",
+    "population": "3,116 MESA participants with baseline CAC=0",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Warranty here is time until new calcium appears in 25% (NNS=4), not a mortality threshold.",
+    "source": {
+      "title": "Warranty Period of a Calcium Score of Zero: Comprehensive Analysis From MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Dzaye et al.)",
+      "date": "2021-05",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8076346/"
+    }
+  },
+  {
+    "id": "cac-zero-013",
+    "sentence": "Assuming a 25% chance a rescan finds new calcium, the warranty period of a zero score ran 3.5 years for White men and 6.7 years for Chinese men, and 6.0 years for White women versus 7.4 years for Chinese women in MESA (Dzaye et al.).",
+    "quote": "Using 25% conversion (NNS=4) to CAC>0, it would take an average of 7.4 years for Chinese women but only 6.0 years for White women to reach this threshold. ... Assuming the same testing yield of 25%, it would take 6.7 years for Chinese men but only 3.5 years for White men to reach CAC>0.",
+    "locator": "Results, 'Warranty period of CAC=0 overall and by key clinical characteristics' (Figure 2)",
+    "data_year": "MESA 2000-2002 baseline",
+    "population": "3,116 MESA participants with baseline CAC=0",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Warranty Period of a Calcium Score of Zero: Comprehensive Analysis From MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Dzaye et al.)",
+      "date": "2021-05",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8076346/"
+    }
+  },
+  {
+    "id": "cac-zero-014",
+    "sentence": "Diabetes shortened the warranty period of a zero score most: 4.3 versus 6.9 years in women and 3.1 versus 4.8 years in men, while smoking and family history had only minor effects (Dzaye et al., MESA).",
+    "quote": "Of these three key risk factors, diabetes had the greatest impact on the warranty period, associated with a 38% shorter warranty in women (4.3 years for diabetes vs. 6.9 years for no-diabetes) and a 35% shorter period for men (3.1 years for diabetes vs 4.8 years for no-diabetes). Subgrouping by smoking and family history of CHD had only minor impact on the warranty period.",
+    "locator": "Results para (Figure 3)",
+    "data_year": "MESA 2000-2002 baseline",
+    "population": "3,116 MESA participants with baseline CAC=0",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Authors note smoking (13%) and family history (37%) were relatively uncommon, limiting power.",
+    "source": {
+      "title": "Warranty Period of a Calcium Score of Zero: Comprehensive Analysis From MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Dzaye et al.)",
+      "date": "2021-05",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8076346/"
+    }
+  },
+  {
+    "id": "cac-zero-015",
+    "sentence": "In MESA, 19% of all 10-year coronary events among people with a baseline score of 0 occurred before a rescan at 3 to 5 years would have been done (Dzaye et al.).",
+    "quote": "19% of all 10-year coronary events occurred in CAC=0 prior to performance of a subsequent scan at 3–5 years, while new detection of CAC>0 preceded 55% of future events and identified individuals at 3-fold higher risk of coronary events.",
+    "locator": "Abstract, Results",
+    "data_year": "MESA 2000-2002 baseline; follow-up 12.6 years",
+    "population": "3,116 MESA participants with baseline CAC=0",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Small absolute event counts.",
+    "source": {
+      "title": "Warranty Period of a Calcium Score of Zero: Comprehensive Analysis From MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Dzaye et al.)",
+      "date": "2021-05",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8076346/"
+    }
+  },
+  {
+    "id": "cac-zero-016",
+    "sentence": "The ACC/AHA primary-prevention guideline says that if the score is zero in an intermediate-risk adult, it is reasonable to withhold statins and reassess in 5 to 10 years, as long as diabetes, family history of premature heart disease or cigarette smoking are absent.",
+    "quote": "If the coronary artery calcium score is zero, it is reasonable to withhold statin therapy and reassess in 5 to 10 years, as long as higher-risk conditions are absent (e.g., diabetes, family history of premature CHD, cigarette smoking);",
+    "locator": "Section 4.3 recommendation 7 (Class IIa, B-NR)",
+    "data_year": "Guideline evidence through 2018",
+    "population": "Intermediate-risk (≥7.5% to <20% 10-year ASCVD risk) or selected borderline-risk adults",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "A",
+    "caveat": "Superseded for cholesterol management by the 2026 ACC/AHA dyslipidemia guideline (full text not reached).",
+    "source": {
+      "title": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: Executive Summary",
+      "publisher": "Circulation (Arnett et al., ACC/AHA)",
+      "date": "2019-09-10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8351755/"
+    }
+  },
+  {
+    "id": "cac-zero-017",
+    "sentence": "The AHA/ACC cholesterol guideline states that statins may be withheld or delayed with a zero score, except in cigarette smokers, people with diabetes and those with a strong family history of premature ASCVD.",
+    "quote": "If CAC is zero, treatment with statin therapy may be withheld or delayed, except in cigarette smokers, those with diabetes mellitus, and those with a strong family history of premature ASCVD.",
+    "locator": "Top 10 Take-Home Messages, No. 9",
+    "data_year": "Evidence review May 1980 to July 2017",
+    "population": "Adults 40-75 without diabetes, LDL-C 70-189 mg/dL, 10-year ASCVD risk 7.5%-19.9%",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "A",
+    "caveat": "Replaced by the 2026 ACC/AHA dyslipidemia guideline.",
+    "source": {
+      "title": "2018 AHA/ACC/AACVPR/AAPA/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Blood Cholesterol: Executive Summary",
+      "publisher": "Circulation (Grundy et al., AHA/ACC)",
+      "date": "2019-06-18",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403606/"
+    }
+  },
+  {
+    "id": "cac-zero-018",
+    "sentence": "Among symptomatic patients with a calcium score of 0 in the CONFIRM registry, 84% had no coronary disease on CT angiography, 13% had nonobstructive narrowing and 3.5% had at least 50% stenosis (Villines et al., JACC).",
+    "quote": "Among patients with a CAC score of 0, 84% had no CAD, 13% had nonobstructive stenosis, and 3.5% had ≥50% stenosis (1.4% had ≥70% stenosis) on CCTA.",
+    "locator": "Abstract, Results",
+    "data_year": "International registry; median follow-up 2.1 years",
+    "population": "10,037 symptomatic patients without known CAD undergoing CCTA and CAC scoring; mean age 57, 51% CAC=0",
+    "geography": "Multinational (CONFIRM registry)",
+    "method": "registry",
+    "tier": "B",
+    "caveat": "Symptomatic patients, not screening population.",
+    "source": {
+      "title": "Prevalence and severity of coronary artery disease and adverse events among symptomatic patients with coronary artery calcification scores of zero undergoing coronary computed tomography angiography: results from the CONFIRM registry",
+      "publisher": "Journal of the American College of Cardiology (Villines et al.)",
+      "date": "2011-12-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22079127/"
+    }
+  },
+  {
+    "id": "cac-zero-019",
+    "sentence": "In CONFIRM, 3.9% of symptomatic patients with a zero score and at least 50% stenosis had a death, heart attack or late revascularization, versus 0.8% with a zero score and no obstructive disease (Villines et al.).",
+    "quote": "Among 8,907 patients with follow-up for the composite endpoint, 3.9% with a CAC score of 0 and ≥50% stenosis experienced an event (hazard ratio: 5.7; 95% confidence interval: 2.5 to 13.1; p < 0.001) compared with 0.8% of patients with a CAC score of 0 and no obstructive CAD.",
+    "locator": "Abstract, Results",
+    "data_year": "Median follow-up 2.1 years",
+    "population": "8,907 symptomatic patients with follow-up",
+    "geography": "Multinational",
+    "method": "registry",
+    "tier": "B",
+    "caveat": "Short follow-up; symptomatic population.",
+    "source": {
+      "title": "Prevalence and severity of coronary artery disease and adverse events among symptomatic patients with coronary artery calcification scores of zero undergoing coronary computed tomography angiography: results from the CONFIRM registry",
+      "publisher": "Journal of the American College of Cardiology (Villines et al.)",
+      "date": "2011-12-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22079127/"
+    }
+  },
+  {
+    "id": "cac-zero-020",
+    "sentence": "A meta-analysis of over 92,000 chest-pain patients found 13% of stable patients with a zero score still had nonobstructive plaque, and the annual event rate with a zero score was 0.5% (Agha et al., JACC: Cardiovascular Imaging).",
+    "quote": "Additionally, the prevalence of nonobstructive CAD among those with CAC = 0 was 13% (95% CI: 10%-16%) among those with stable CP and 9% (95% CI: 5%-13%) among those with acute CP. A CAC score of zero predicted a low incidence of major adverse cardiac events among patients with stable CP (0.5% annual event rate) ... Among over 92,000 patients with stable or acute CP",
+    "locator": "Abstract, Results and Conclusions",
+    "data_year": "Studies published 2005-2021",
+    "population": "79,903 stable and 12,376 acute chest-pain patients undergoing CAC and coronary CTA",
+    "geography": "International",
+    "method": "meta-analysis",
+    "tier": "A",
+    "caveat": "Symptomatic patients.",
+    "source": {
+      "title": "The Prognostic Value of CAC Zero Among Individuals Presenting With Chest Pain: A Meta-Analysis",
+      "publisher": "JACC: Cardiovascular Imaging (Agha et al.)",
+      "date": "2022-10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36202453/"
+    }
+  },
+  {
+    "id": "cac-zero-021",
+    "sentence": "In a Bronx stable-angina registry, 89 of 1,237 patients with a zero score (7%) had plaque on CT angiography (Fattouh et al., Circulation: Cardiovascular Imaging).",
+    "quote": "Among patients without CAC (n=1237), 89 patients (7%) had evidence of plaque on their coronary computed tomography angiography",
+    "locator": "Abstract, Results",
+    "data_year": "Median follow-up 5.5 years",
+    "population": "2,249 stable angina patients (66% female, 58% Hispanic) undergoing CCTA at Montefiore",
+    "geography": "Bronx, New York, US",
+    "method": "registry",
+    "tier": "B",
+    "caveat": "Symptomatic patients; single health system.",
+    "source": {
+      "title": "Interplay Between Zero CAC, Quantitative Plaque Analysis, and Adverse Events in a Diverse Patient Cohort",
+      "publisher": "Circulation: Cardiovascular Imaging (Fattouh et al.)",
+      "date": "2023-08",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37582155/"
+    }
+  },
+  {
+    "id": "cac-zero-022",
+    "sentence": "In MESA, a minimal score of 1-10 was associated with about 3-fold higher risk of a hard coronary event than a score of 0 (hazard ratio 3.23), and current smoking (4.93) and diabetes (3.09) were risk factors for events among those with 0 (Budoff et al., American Heart Journal).",
+    "quote": "minimal CAC (1-10) was associated with an estimated 3-fold greater risk of a hard CHD event (HR: 3.23, 95% CI: 1.17-8.95), or of all CHD event (HR: 3.66, 95% CI 1.71-7.85) compared to those with CAC=0. Former smoking (HR=3.57; 1.08-11.77), current smoking (HR=4.93; 1.20-20.30), and diabetes (HR=3.09; 1.07-8.93) were significant risk factors for events in those with CAC=0.",
+    "locator": "Abstract, Results",
+    "data_year": "MESA baseline 2000-2002; median follow-up 4.1 years",
+    "population": "3,923 MESA participants with CAC 0-10 (3,415 with CAC=0)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Few events (16 hard CHD); wide confidence intervals.",
+    "source": {
+      "title": "Cardiovascular events with absent or minimal coronary calcification: the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "American Heart Journal (Budoff et al.)",
+      "date": "2009-10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2766514/"
+    }
+  },
+  {
+    "id": "cac-high-001",
+    "sentence": "Among MESA adults eligible for statins under trial criteria, ASCVD event rates were 3.85 per 1,000 person-years with a score of 0, 9.44 with 1-100 and 18.86 above 100 (Mortensen et al., JACC: Cardiovascular Imaging).",
+    "quote": " CAC = 0 | 1798 (44) | 64 (3.6%) | 3.85 (3.02– 4.93) | 1 (reference) | 28 (1.6%) | 1.67 (1.16– 2.43) | 1 (reference) | ... CAC 1- 100 | 1185 (29) | 98 (8.3%) | 9.44 (7.74– 11.50) | 2.53 (1.84– 3.46) | 63 (5.3%) | 5.99 (4.68– 7.70) | 3.69 (2.36–5.76) | ... CAC >100 | 1102 (27) | 170 (15.4%) | 18.86 (16.22– 21.91) | 5.19 (3.88– 6.94) | 117 (10.6%) | 12.68 (10.58– 15.20) | 8.01 (5.29– 12.13) | ... Subclinical atherosclerosis | N (%) | N (%) | Event rate per 1000 person-years |",
+    "locator": "Table 4, 'All' rows (ASCVD event rate per 1000 person-years)",
+    "data_year": "MESA baseline 2000-2002; 10-year follow-up",
+    "population": "4,085 MESA participants meeting enrollment criteria of 7 statin RCTs, not on lipid-lowering drugs",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Columns: N(%), ASCVD events, ASCVD rate, HR, CHD events, CHD rate, HR.",
+    "source": {
+      "title": "Statin Trials, Cardiovascular Events, and Coronary Artery Calcification: Implications for a Trial-Based Approach to Statin Therapy in MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Mortensen et al.)",
+      "date": "2018-02",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5723240/"
+    }
+  },
+  {
+    "id": "cac-high-002",
+    "sentence": "Among MESA adults at borderline risk by the new PREVENT equations, 10-year ASCVD occurred in 1.9% with a score of 0, 3.9% with a score above 0 but under 100, 7.4% with 100 to under 300, and 14.3% with 300 or more (Huang et al., JAMA).",
+    "quote": "Among those at borderline risk, incident ASCVD occurred in 1.9% of those with CAC score of 0, 3.9% with CAC greater than 0 and less than 100, 7.4% with CAC 100 or greater and less than 300, and 14.3% with CAC 300 or greater.",
+    "locator": "Abstract, Results",
+    "data_year": "MESA baseline 2000-2002; 10-year follow-up",
+    "population": "6,098 MESA adults aged 45-79 without ASCVD; borderline = PREVENT 10-year risk 3% to <5%",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Predictive Utility of Coronary Artery Calcium Score Added to the PREVENT Atherosclerotic Cardiovascular Disease Equations",
+      "publisher": "JAMA (Huang et al.)",
+      "date": "2026-10-06",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13643583/"
+    }
+  },
+  {
+    "id": "cac-high-003",
+    "sentence": "In the CAC Consortium, people with scores of 1,000 or more had 2.89 times the all-cause death risk and 6.79 times the coronary death risk of people with a score of 0, after adjustment (Peng et al., JACC: Cardiovascular Imaging).",
+    "quote": "After full adjustment, those with CAC≥1000 had 5.04 (3.92–6.48), 6.79 (4.74–9.73), 1.55 (1.23–1.95), and 2.89-fold (2.53–3.31) risk of CVD, CHD, cancer, and all-cause mortality, respectively, compared to those with CAC=0.",
+    "locator": "Abstract, Results; Table 3A",
+    "data_year": "Scans 1991-2010; follow-up to June 2014; mean 12.3 years",
+    "population": "66,636 asymptomatic adults (2,869 with CAC≥1000, mean age 66.3, 86.3% male)",
+    "geography": "United States (4 centers in California, Ohio, Minnesota)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Physician-referred clinical cohort.",
+    "source": {
+      "title": "Long-Term All-Cause and Cause-Specific Mortality in Asymptomatic Patients With CAC >=1,000: Results From the CAC Consortium",
+      "publisher": "JACC: Cardiovascular Imaging (Peng et al.)",
+      "date": "2020-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6745300/"
+    }
+  },
+  {
+    "id": "cac-high-004",
+    "sentence": "Compared with scores of 400-999, scores of 1,000 or more were associated with 1.71 times the cardiovascular death risk and 1.51 times the all-cause death risk, with no clear plateau (Peng et al., CAC Consortium).",
+    "quote": "The CAC≥1000 group had a 1.71- (1.41–2.08), 1.84- (1.43–2.36), 1.36- (1.07–1.73), and 1.51-fold (1.33–1.70) increased CVD, CHD, cancer, and all-cause mortality compared to CAC 400–999. Graphical analysis of CAC≥1000 revealed continued logarithmic increase in risk, with no clear evidence of a risk plateau.",
+    "locator": "Abstract, Results; Table 3B",
+    "data_year": "Mean follow-up 12.3 years",
+    "population": "CAC Consortium, CAC ≥400 subset",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "Long-Term All-Cause and Cause-Specific Mortality in Asymptomatic Patients With CAC >=1,000: Results From the CAC Consortium",
+      "publisher": "JACC: Cardiovascular Imaging (Peng et al.)",
+      "date": "2020-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6745300/"
+    }
+  },
+  {
+    "id": "cac-high-005",
+    "sentence": "All-cause mortality was 18.8 per 1,000 person-years with scores of 1,000 or more versus 9.8 with 400-999 in the CAC Consortium (Peng et al.).",
+    "quote": "In particular, those with CAC ≥ 1000 had a 5.1, 8.0, 4.6, and 18.8 mortality rate per 1000 person-years for CHD, CVD, cancer, and all-cause mortality, respectively. In contrast, those with CAC 400–99 had a 2.1, 3.6, 2.7, and 9.8 mortality rate per 1000 person-years for CHD, CVD, cancer, and all-cause mortality, respectively. ... For CVD mortality, the mortality rate per 1000 person-years was 8.0 for those with CAC ≥ 1000 vs. 3.6 for those with CAC 400–999.",
+    "locator": "Figure 1 legend",
+    "data_year": "Mean follow-up 12.3 years",
+    "population": "CAC Consortium, 66,636 asymptomatic adults",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Legend says '400–99', an evident typo for 400–999 (Results text confirms 3.6 and 2.1 for CAC 400–999).",
+    "source": {
+      "title": "Long-Term All-Cause and Cause-Specific Mortality in Asymptomatic Patients With CAC >=1,000: Results From the CAC Consortium",
+      "publisher": "JACC: Cardiovascular Imaging (Peng et al.)",
+      "date": "2020-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6745300/"
+    }
+  },
+  {
+    "id": "cac-high-006",
+    "sentence": "In people with scores of 1,000 or more, cardiovascular disease caused 42.6% of deaths and cancer 24.3% (Peng et al., CAC Consortium).",
+    "quote": "In those with CAC ≥ 1000, the most common cause of death was CVD (42.6%) followed by cancer (24.3%)",
+    "locator": "Results, 'All-cause and cause-specific mortality by CAC group'",
+    "data_year": "Mean follow-up 12.3 years",
+    "population": "2,869 CAC Consortium patients with CAC≥1000",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "Long-Term All-Cause and Cause-Specific Mortality in Asymptomatic Patients With CAC >=1,000: Results From the CAC Consortium",
+      "publisher": "JACC: Cardiovascular Imaging (Peng et al.)",
+      "date": "2020-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6745300/"
+    }
+  },
+  {
+    "id": "cac-high-007",
+    "sentence": "Most people with scores of 1,000 or more (52.4%) had calcium in all 4 main coronary arteries (Peng et al., CAC Consortium).",
+    "quote": "In those with CAC ≥ 1000, the majority had 4-vessel CAC (52.4%) (Table 2).",
+    "locator": "Results, 'Imaging characteristics'",
+    "data_year": "Scans 1991-2010",
+    "population": "CAC Consortium patients with vessel data",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "Long-Term All-Cause and Cause-Specific Mortality in Asymptomatic Patients With CAC >=1,000: Results From the CAC Consortium",
+      "publisher": "JACC: Cardiovascular Imaging (Peng et al.)",
+      "date": "2020-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6745300/"
+    }
+  },
+  {
+    "id": "cac-high-008",
+    "sentence": "In MESA, a score of 1,000 or more was associated with 7.57 times the risk of any coronary event and 1.94 times the risk of death from any cause compared with a score of 0, after adjustment (Peng et al., Circulation).",
+    "quote": "After full-adjustment, CAC≥1000 demonstrated a 4.71-(3.63–6.11), 7.57-(5.50–10.42), 4.86-(3.32–7.11), and 1.94-fold (1.57–2.41) increased risk for all CVD events, all CHD events, hard CHD events, and all-cause mortality, respectively, compared to CAC=0",
+    "locator": "Abstract, Results; Table 3",
+    "data_year": "MESA baseline 2000-2002; follow-up to Dec 2017, mean 13.6 years",
+    "population": "6,814 MESA adults aged 45-84 (257 with CAC≥1000)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Very High Coronary Artery Calcium (>=1000) and Association With Cardiovascular Disease Events, Non-Cardiovascular Disease Outcomes, and Mortality: Results From MESA",
+      "publisher": "Circulation (Peng et al.)",
+      "date": "2021-04-20",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058297/"
+    }
+  },
+  {
+    "id": "cac-high-009",
+    "sentence": "In MESA's model, a score of 1,000 corresponded to an annual rate of 3.4 heart attacks, strokes or cardiovascular deaths per 100 person-years, similar to 3.3 in the FOURIER trial's population of patients who already had cardiovascular disease (Peng et al.).",
+    "quote": "CAC=1000 corresponded to an annualized 3-point MACE rate of 3.4 per 100 person-years, similar to that of the total FOURIER population (3.3), and higher than lower risk FOURIER subgroups.",
+    "locator": "Abstract, Results; Figure 2",
+    "data_year": "MESA follow-up to 2017",
+    "population": "MESA adults; FOURIER placebo arm for comparison",
+    "geography": "United States / international trial",
+    "method": "model",
+    "tier": "A",
+    "caveat": "Sex-adjusted logarithmic model, cross-study comparison.",
+    "source": {
+      "title": "Very High Coronary Artery Calcium (>=1000) and Association With Cardiovascular Disease Events, Non-Cardiovascular Disease Outcomes, and Mortality: Results From MESA",
+      "publisher": "Circulation (Peng et al.)",
+      "date": "2021-04-20",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058297/"
+    }
+  },
+  {
+    "id": "cac-high-010",
+    "sentence": "Only 3.8% of MESA participants (257 people) had a score of 1,000 or more, and they averaged 71.7 years old (Peng et al.).",
+    "quote": "Participants with CAC ≥1000 comprised 3.8% (257 participants) of the total MESA study population. These CAC ≥ 1000 participants were older (mean 71.7 ± 7.5 years)",
+    "locator": "Results para 1",
+    "data_year": "MESA baseline 2000-2002",
+    "population": "6,814 MESA adults aged 45-84",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Very High Coronary Artery Calcium (>=1000) and Association With Cardiovascular Disease Events, Non-Cardiovascular Disease Outcomes, and Mortality: Results From MESA",
+      "publisher": "Circulation (Peng et al.)",
+      "date": "2021-04-20",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058297/"
+    }
+  },
+  {
+    "id": "cac-high-011",
+    "sentence": "Scores of 1,000 or more in MESA were also associated with 1.95 times the risk of a first non-cardiovascular event such as cancer, kidney disease, pneumonia, COPD, dementia or hip fracture (Peng et al.).",
+    "quote": "When adjusting for traditional cardiovascular risk factors, those with CAC ≥ 1000 had almost double the risk (HR 1.95, 95% CI: 1.57 – 2.41) for a first non-CVD event compared to participants in the CAC = 0 group. Specific events driving this association included cancer, CKD, pneumonia, COPD, dementia, and hip fracture",
+    "locator": "Results, non-CVD events; Table 4",
+    "data_year": "Mean follow-up 13.6 years",
+    "population": "6,814 MESA adults",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Very High Coronary Artery Calcium (>=1000) and Association With Cardiovascular Disease Events, Non-Cardiovascular Disease Outcomes, and Mortality: Results From MESA",
+      "publisher": "Circulation (Peng et al.)",
+      "date": "2021-04-20",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058297/"
+    }
+  },
+  {
+    "id": "cac-high-012",
+    "sentence": "In the CAC Consortium, a score of 781 matched the annual ASCVD death rate (0.766 per 100 person-years) of FOURIER trial patients with established heart disease, and a score of 255 matched its lowest-risk subgroup (Dzaye et al., Atherosclerosis).",
+    "quote": "The annualized ASCVD mortality rate in FOURIER participants (0.766 per 100 person-years) corresponded to a CAC score of 781 (418–1467). A CAC score of 255 (162–394) corresponded to an ASCVD mortality rate equivalent to the lowest risk FOURIER subgroup",
+    "locator": "Abstract, Results",
+    "data_year": "CAC Consortium scans 1991-2010",
+    "population": "20,207 CAC Consortium patients ≥50 with 10-year ASCVD risk ≥7.5%",
+    "geography": "United States",
+    "method": "model",
+    "tier": "B",
+    "caveat": "Wide confidence interval (418-1467).",
+    "source": {
+      "title": "Coronary Artery Calcium Scores Indicating Secondary Prevention Level Risk: Findings from the CAC Consortium and FOURIER Trial",
+      "publisher": "Atherosclerosis (Dzaye et al.)",
+      "date": "2022-04",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9030020/"
+    }
+  },
+  {
+    "id": "cac-high-013",
+    "sentence": "In 23,058 referred patients, calcium in more arteries was associated with higher mortality independent of the total score (4-vessel vs 1-vessel hazard ratio 2.22), and left main calcium was associated with increased mortality risk (Tota-Maharaj et al., American Journal of Cardiology).",
+    "quote": "increasing number of vessels with CAC was associated with higher mortality risk compared with single-vessel CAC (2-vessel: HR 1.61 [95% CI 1.14 to 2.25], 3-vessel: 1.99 [1.44 to 2.77], and 4-vessel: 2.22 [1.53 to 3.23]). ... Left main CAC was associated with increased mortality risk. ... We retrospectively studied 23,058 patients referred for Agatston CAC scoring",
+    "locator": "Abstract",
+    "data_year": "Mean follow-up 6.6 years",
+    "population": "23,058 patients referred for CAC scoring; mean age 55, 69% men",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "All-cause mortality; abstract gives no left main HR.",
+    "source": {
+      "title": "Usefulness of regional distribution of coronary artery calcium to improve the prediction of all-cause mortality",
+      "publisher": "American Journal of Cardiology (Tota-Maharaj et al.)",
+      "date": "2015-05-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25743208/"
+    }
+  },
+  {
+    "id": "cac-high-014",
+    "sentence": "In MESA, calcium in 4 vessels versus 1 was associated with 1.9 to 3.5 times the risk of coronary and cardiovascular events, but after accounting for total score, left main calcium did not reach statistical significance while right coronary calcium did (Blaha et al., JACC: Cardiovascular Imaging).",
+    "quote": "Addition of number of vessels with CAC significantly improved capacity to predict CHD and CVD events in survival analysis (HR 1.9-3.5 for 4-vessel vs. 1-vessel CAC) ... only presence of CAC in the right coronary artery remained a significant predictor of CHD and CVD (HR 2.10 [CI 1.51 – 2.90] for CHD and HR 1.62 [CI 1.24 – 2.14] for CVD). For the left main coronary artery, the point estimate signaled an increase in events, however this did not reach statistical significance.",
+    "locator": "Abstract Results; Results para on Table 5",
+    "data_year": "MESA baseline 2000-2002; median follow-up 10.0 years",
+    "population": "3,262 MESA participants with CAC>0",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Conflicts with Tota-Maharaj 2015 (referral cohort) on left main; no study reached supports a specific 'widowmaker' calcium score.",
+    "source": {
+      "title": "Improving the CAC Score by Addition of Regional Measures of Calcium Distribution: Multi-Ethnic Study of Atherosclerosis",
+      "publisher": "JACC: Cardiovascular Imaging (Blaha et al.)",
+      "date": "2016-12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5055410/"
+    }
+  },
+  {
+    "id": "cac-high-015",
+    "sentence": "In MESA, at any given calcium volume, denser calcium was associated with lower risk: each standard-deviation increase in density carried a hazard ratio of 0.73 for coronary events, while volume carried 1.81 (Criqui et al., JAMA).",
+    "quote": "the lnCAC volume score showed an independent association with incident CHD, with a hazard ratio (HR) of 1.81 (95% CI, 1.47-2.23) per standard deviation (SD = 1.6) increase ... Conversely, the CAC density score showed an independent inverse association, with an HR of 0.73 (95% CI, 0.58-0.91) per SD (SD = 0.7) increase for CHD",
+    "locator": "Abstract, Results",
+    "data_year": "MESA baseline 2000-2002; median follow-up 7.6 years",
+    "population": "3,398 MESA participants with CAC>0",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "The Agatston score weights density upward, so the standard score can overstate risk of dense plaque.",
+    "source": {
+      "title": "Calcium density of coronary artery plaque and risk of incident cardiovascular events",
+      "publisher": "JAMA (Criqui et al.)",
+      "date": "2014-01-15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24247483/"
+    }
+  },
+  {
+    "id": "cac-high-016",
+    "sentence": "In CARDIA, adults aged 32 to 46 with a score of 100 or more had 22.4 deaths per 100 participants over 12.5 years, and any calcium was associated with 5 times the risk of coronary events (Carr et al., JAMA Cardiology).",
+    "quote": "After adjusting for demographics, risk factors, and treatments, those with any CAC experienced a 5-fold increase in CHD events (hazard ratio [HR], 5.0; 95% CI, 2.8-8.7) ... A CAC score of 100 or more had an incidence of 22.4 deaths per 100 participants (HR, 3.7; 95% CI, 1.5-10.0) ... Participants were followed up for 12.5 years ... The presence of CAC among individuals aged between 32 and 46 years was associated with increased risk of fatal and nonfatal CHD during 12.5 years of follow-up.",
+    "locator": "Abstract, Results",
+    "data_year": "CARDIA year 15 scan (2000-2001); 12.5 years follow-up",
+    "population": "3,043 Black and White adults aged 32-46 (mean 40.3)",
+    "geography": "United States (4 cities)",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Only 13 deaths in the CAC ≥100 group.",
+    "source": {
+      "title": "Association of Coronary Artery Calcium in Adults Aged 32 to 46 Years With Incident Coronary Heart Disease and Death",
+      "publisher": "JAMA Cardiology (Carr et al.)",
+      "date": "2017-04-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5397328/"
+    }
+  },
+  {
+    "id": "cac-mort-001",
+    "sentence": "In a registry of 25,253 asymptomatic patients, risk-adjusted 10-year survival was 99.4% with a score of 0 and 87.8% with a score above 1,000 (Budoff et al., JACC).",
+    "quote": "Ten-year survival (after adjustment for risk factors, including age) was 99.4% for a CAC score of 0 and worsened to 87.8% for a score of >1,000 (p < 0.0001). ... We used an observational outcome study of a cohort of 25,253 consecutive, asymptomatic individuals referred by their primary physician for CAC scanning to assess cardiovascular risk.",
+    "locator": "Abstract, Results",
+    "data_year": "Mean follow-up 6.8 years",
+    "population": "25,253 consecutive asymptomatic physician-referred patients",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Referral cohort; 10-year survival is model-estimated from 6.8-year mean follow-up.",
+    "source": {
+      "title": "Long-term prognosis associated with coronary calcification: observations from a registry of 25,253 patients",
+      "publisher": "Journal of the American College of Cardiology (Budoff et al.)",
+      "date": "2007-05-08",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17481445/"
+    }
+  },
+  {
+    "id": "cac-mort-002",
+    "sentence": "Compared with a score of 0, risk-adjusted all-cause death risk was 2.2-fold for 11-100, 4.5-fold for 101-299, 9.2-fold for 400-699 and 12.5-fold above 1,000 (Budoff et al.).",
+    "quote": "Risk-adjusted relative risk ratios for CAC were 2.2-, 4.5-, 6.4-, 9.2-, 10.4-, and 12.5-fold for scores of 11 to 100, 101 to 299, 300 to 399, 400 to 699, 700 to 999, and >1,000, respectively (p < 0.0001), when compared with a score of 0.",
+    "locator": "Abstract, Results",
+    "data_year": "Mean follow-up 6.8 years",
+    "population": "25,253 asymptomatic referred patients",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "Long-term prognosis associated with coronary calcification: observations from a registry of 25,253 patients",
+      "publisher": "Journal of the American College of Cardiology (Budoff et al.)",
+      "date": "2007-05-08",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17481445/"
+    }
+  },
+  {
+    "id": "cac-mort-003",
+    "sentence": "In the 25,253-patient registry, 44% had a score of 0 and 4% had a score above 1,000 (Budoff et al.).",
+    "quote": "The frequency of CAC scores was 44%, 14%, 20%, 13%, 6%, and 4% for scores of 0, 1 to 10, 11 to 100, 101 to 400, 401 to 1,000, and >1,000, respectively. ... We used an observational outcome study of a cohort of 25,253 consecutive, asymptomatic individuals referred by their primary physician for CAC scanning to assess cardiovascular risk.",
+    "locator": "Abstract, Results",
+    "data_year": "Mean follow-up 6.8 years",
+    "population": "25,253 asymptomatic referred patients",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Referral population, not general population prevalence.",
+    "source": {
+      "title": "Long-term prognosis associated with coronary calcification: observations from a registry of 25,253 patients",
+      "publisher": "Journal of the American College of Cardiology (Budoff et al.)",
+      "date": "2007-05-08",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17481445/"
+    }
+  },
+  {
+    "id": "cac-mort-004",
+    "sentence": "In a clinical cohort followed a median of 11 years, mortality hazard ratios versus a score of 0 were 1.5 for 1-99, 1.8 for 100-399 and 2.6 for 400 or more (Nakanishi et al., European Heart Journal - Cardiovascular Imaging).",
+    "quote": "Compared with CAC = 0, increasing CAC was associated with higher mortality rate: 1–99 [HR: 1.5, 95% confidence interval (95% CI): 1.1–2.1]; 100–399 (HR: 1.8, 95% CI: 1.3–2.5); ≥400 (HR: 2.6, 95% CI: 1.9–3.6). ... During a median follow-up of 11.0 ± 3.2 years, there were 522 deaths (4.0%).",
+    "locator": "Abstract, Methods and results",
+    "data_year": "Median follow-up 11.0 years",
+    "population": "13,092 asymptomatic patients with clinically indicated CAC scans; mean age 58, 67% men",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Abstract only reached.",
+    "source": {
+      "title": "All-cause mortality by age and gender based on coronary artery calcium scores",
+      "publisher": "European Heart Journal - Cardiovascular Imaging (Nakanishi et al.)",
+      "date": "2016-11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6392424/"
+    }
+  },
+  {
+    "id": "cac-mort-005",
+    "sentence": "Even older patients with a score of 0 had a mortality rate far lower than the general US population (Nakanishi et al.).",
+    "quote": "Nonetheless, the mortality rate of the older patients with CAC = 0 was far lower than that of the general US population.",
+    "locator": "Abstract, Methods and results",
+    "data_year": "Median follow-up 11.0 years",
+    "population": "13,092 asymptomatic patients",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "No numbers in abstract.",
+    "source": {
+      "title": "All-cause mortality by age and gender based on coronary artery calcium scores",
+      "publisher": "European Heart Journal - Cardiovascular Imaging (Nakanishi et al.)",
+      "date": "2016-11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6392424/"
+    }
+  },
+  {
+    "id": "cac-mort-006",
+    "sentence": "In MESA, unadjusted all-cause death risk was 2.41 times higher with scores of 1-399, 4.23 with 400-999 and 6.65 with 1,000 or more versus 0; after adjustment the ratios were 1.20, 1.48 and 1.94 (Peng et al., Circulation).",
+    "quote": "1-399 | 3.31 (2.84 - 3.85) | 3.00 (2.52 - 3.57) | 4.18 (3.41 - 5.11) | 3.70 (2.94 - 4.65) | 2.41 (2.15 - 2.71) | ... 400-999 | 6.88 (5.59 - 8.48) | 5.68 (4.45 - 7.24) | 9.76 (7.55 - 12.62) | 7.69 (5.68 - 10.41) | 4.23 (3.56 - 5.02) | ... ≥ 1000 | 10.95 (8.76 - 13.68) | 7.78 (5.92 - 10.21) | 15.53 (11.83 - 20.37) | 11.72 (8.48 - 16.21) | 6.65 (5.53 - 7.99) | ... 1-399 | 2.06 (1.74 - 2.43) | 1.80 (1.49 - 2.19) | 2.77 (2.22 - 3.45) | 2.24 (1.74 - 2.88) | 1.20 (1.05 - 1.37) | ... 400-999 | 3.12 (2.46 - 3.97) | 2.51 (1.90 - 3.32) | 4.92 (3.66 - 6.61) | 3.42 (2.41 - 4.85) | 1.48 (1.22 - 1.80) | ... ≥ 1000 | 4.71 (3.63 - 6.11) | 3.18 (2.31 - 4.36) | 7.57 (5.50 - 10.42) | 4.86 (3.32 - 7.11) | 1.94 (1.57 - 2.41) |",
+    "locator": "Table 3, CAC 0 reference; Model 1 (unadjusted) and Model 2 (fully adjusted); last column = all-cause mortality",
+    "data_year": "MESA baseline 2000-2002; mean follow-up 13.6 years",
+    "population": "6,814 MESA adults aged 45-84",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Adjusted ≥1000 value (1.94) is in cac-high-008. Gap between unadjusted and adjusted shows much of the mortality signal reflects age and risk factors.",
+    "source": {
+      "title": "Very High Coronary Artery Calcium (>=1000) and Association With Cardiovascular Disease Events, Non-Cardiovascular Disease Outcomes, and Mortality: Results From MESA",
+      "publisher": "Circulation (Peng et al.)",
+      "date": "2021-04-20",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058297/"
+    }
+  },
+  {
+    "id": "cac-mort-007",
+    "sentence": "A score of 0 was associated with a vascular age 1, 10, 20 and 30 years below actual age for people in their 50s, 60s, 70s and 80 or older (Valenti et al.).",
+    "quote": "CAC=0 was associated with a vascular age of 1, 10, 20, and 30 years below chronologic age for individuals between 50–59, 60–69, 70–79, and ≥80 years, respectively.",
+    "locator": "Abstract, Results",
+    "data_year": "Mean follow-up 14.6 years",
+    "population": "4,864 adults with CAC=0",
+    "geography": "United States (single center)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Vascular age is a mortality-equivalence estimate, not life expectancy.",
+    "source": {
+      "title": "A 15-Year Warranty Period for Asymptomatic Individuals Without Coronary Artery Calcium: A Prospective Follow-Up of 9,715 Individuals",
+      "publisher": "JACC: Cardiovascular Imaging (Valenti et al.)",
+      "date": "2015-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4537357/"
+    }
+  },
+  {
+    "id": "cac-mort-008",
+    "sentence": "MESA's arterial-age method assigns the age with the same expected coronary risk as a given score: about 39 for a score of 0, 56 for 10, 73 for 100, 83 for 400 and 89 for 1,000 (McClelland et al., American Journal of Cardiology).",
+    "quote": "0 | 39 (32–46) | 100 | 73 (71–74) | 10 | 56 (53–60) | 200 | 78 (75–80) | ... 400 | 83 (79–86) | ... 1000 | 89 (84–94) |",
+    "locator": "Table 1 (Estimated Arterial Age and 95% CI by CAC score)",
+    "data_year": "MESA baseline 2000-2002; average 4 years follow-up",
+    "population": "6,814 MESA adults aged 45-84",
+    "geography": "United States",
+    "method": "model",
+    "tier": "A",
+    "caveat": "Short-term CHD risk equivalence only; not a life-expectancy estimate. Table rows reproduced as printed (two column pairs per row).",
+    "source": {
+      "title": "Arterial Age as a Function of Coronary Artery Calcium (From the Multi-Ethnic Study of Atherosclerosis [MESA])",
+      "publisher": "American Journal of Cardiology (McClelland et al.)",
+      "date": "2009-01-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2621006/"
+    }
+  },
+  {
+    "id": "cac-mort-009",
+    "sentence": "MESA's arterial-age formula is 39.1 + 7.25 × ln(CAC+1), derived by equating CHD hazard modelled on age with hazard modelled on the calcium score (McClelland et al.).",
+    "quote": "We model the risk of incident CHD (all CHD including angina) first as a function of age, then as a function of log(CAC+1) using an exponential survival model (log refers to the natural logarithm). ... Equating the hazards and solving for age yields the following estimate of arterial age ... Estimated arterial age is given by, ... A^=39.1+7.25log(cac+1)",
+    "locator": "Methods; Results para 1",
+    "data_year": "MESA; average 4 years follow-up",
+    "population": "6,814 MESA adults",
+    "geography": "United States",
+    "method": "model",
+    "tier": "A",
+    "caveat": "Authors note follow-up was limited to an average of 4 years, so equivalence is short-term.",
+    "source": {
+      "title": "Arterial Age as a Function of Coronary Artery Calcium (From the Multi-Ethnic Study of Atherosclerosis [MESA])",
+      "publisher": "American Journal of Cardiology (McClelland et al.)",
+      "date": "2009-01-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2621006/"
+    }
+  },
+  {
+    "id": "cac-mort-010",
+    "sentence": "In MESA, arterial age predicted coronary events better than actual age (ROC area 0.83 vs 0.76), and replacing age with arterial age moved 28% of participants into a different Framingham risk category (McClelland et al.).",
+    "quote": "the predicted risk associated with the vascular age model was a much stronger predictor of incident CHD than the predictions based on observed age (area under the ROC curve 0.83 versus 0.76, p<0.0001). ... 28% of participants would be reclassified into a different risk set using arterial age in place of observed age",
+    "locator": "Results paras 3-4",
+    "data_year": "MESA; average 4 years follow-up",
+    "population": "MESA adults excluding diabetics for Framingham comparison",
+    "geography": "United States",
+    "method": "model",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Arterial Age as a Function of Coronary Artery Calcium (From the Multi-Ethnic Study of Atherosclerosis [MESA])",
+      "publisher": "American Journal of Cardiology (McClelland et al.)",
+      "date": "2009-01-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2621006/"
+    }
+  },
+  {
+    "id": "cac-mort-011",
+    "sentence": "In MESA, scores above 400 versus 0 were associated with higher risk of cancer (hazard ratio 1.53), chronic kidney disease (1.70), COPD (2.71) and hip fracture (4.29) (Handy et al., JACC: Cardiovascular Imaging).",
+    "quote": "Compared with those with CAC = 0, those with CAC >400 had an increased hazard of cancer (hazard ratio [HR]: 1.53; 95% confidence interval [CI]: 1.18 to 1.99), CKD (HR: 1.70; 95% CI: 1.21 to 2.39), pneumonia (HR: 1.97; 95% CI: 1.37 to 2.82), COPD (HR: 2.71; 95% CI: 1.60 to 4.57), and hip fracture (HR: 4.29; 95% CI: 1.47 to 12.50).",
+    "locator": "Abstract, Results",
+    "data_year": "MESA baseline 2000-2002; median follow-up 10.2 years",
+    "population": "6,814 MESA participants",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "The Association of Coronary Artery Calcium With Noncardiovascular Disease: The Multi-Ethnic Study of Atherosclerosis",
+      "publisher": "JACC: Cardiovascular Imaging (Handy et al.)",
+      "date": "2016-05",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26970999/"
+    }
+  },
+  {
+    "id": "cac-tx-001",
+    "sentence": "In 13,644 Walter Reed patients followed a median 9.4 years, the 10-year number needed to treat with a statin to prevent one heart attack, stroke or cardiovascular death was 100 with a score of 1-100 and 12 above 100, with no benefit seen at 0 (Mitchell et al., JACC).",
+    "quote": "0 | No Statin | 5618 | 114 | 0.0295 | (0.03%) | (3571) | 1.01 | 0.94 | ... 1–100 | No Statin | 944 | 32 | 0.0401 | 1.00% | 100 | 0.75 | 0.095 | ... 101+ | No Statin | 196 | 32 | 0.1409 | 8.53% | 12 | 0.38 | <0.0001 | ... 13,644 patients (mean age 50 years; 71% men) were followed for a median of 9.4 years.",
+    "locator": "Table 3 (NNT to prevent first MACE through 10 years); Abstract",
+    "data_year": "Scans April 2002 to August 2009; median follow-up 9.4 years",
+    "population": "13,644 consecutive patients without ASCVD scanned at Walter Reed; mean age 50, 71% men",
+    "geography": "United States (military health system)",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Observational, propensity-weighted; CAC 1-100 benefit not significant (p=0.095). Differs from Mortensen MESA model (NNT 87 at CAC 0, 19 at >100) because Mitchell uses observed treatment effects and Mortensen assumes a fixed 30% relative risk reduction.",
+    "source": {
+      "title": "Impact of Statins on Cardiovascular Outcomes Following Coronary Artery Calcium Scoring",
+      "publisher": "Journal of the American College of Cardiology (Mitchell et al.)",
+      "date": "2018-12-25",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309473/"
+    }
+  },
+  {
+    "id": "cac-tx-002",
+    "sentence": "Statin use was associated with a 24% lower risk of major cardiovascular events in patients with any calcium (subhazard ratio 0.76) but not in those with a score of 0 (1.00) (Mitchell et al.).",
+    "quote": "statin therapy was associated with reduced risk of MACE in patients with CAC (adjusted subhazard ratio [aSHR] 0.76, 95% CI 0.60–0.95, p=0.015) but not in patients without CAC (aSHR 1.00, 95% CI 0.79–1.27, p=0.99). ... patients with any CAC had an associated 24% reduction in MACE",
+    "locator": "Abstract, Results; Discussion para 3",
+    "data_year": "Median follow-up 9.4 years",
+    "population": "13,644 Walter Reed patients",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "In an exploratory analysis, zero-CAC patients with otherwise high (>20%) estimated risk did benefit (aSHR 0.26).",
+    "source": {
+      "title": "Impact of Statins on Cardiovascular Outcomes Following Coronary Artery Calcium Scoring",
+      "publisher": "Journal of the American College of Cardiology (Mitchell et al.)",
+      "date": "2018-12-25",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309473/"
+    }
+  },
+  {
+    "id": "cac-tx-003",
+    "sentence": "In MESA adults eligible for statins under trial criteria, assuming a 30% risk reduction, the estimated 10-year number needed to treat to prevent one ASCVD event was 87 with a score of 0 versus 19 above 100 (Mortensen et al.).",
+    "quote": "For ASCVD events, the NNT was 87 for CAC=0 and 19 for CAC>100. For CHD events, the NNT was 197 for CAC=0 and 28 for CAC>100. ... we calculated a 10-year number needed to treat (NNT10) to prevent 1 ASCVD or CHD event by assuming a 30% relative risk reduction with statin therapy",
+    "locator": "Abstract, Results; Methods (statistics)",
+    "data_year": "MESA baseline 2000-2002; 10-year follow-up",
+    "population": "4,085 MESA participants eligible for statins by enrollment criteria of 7 RCTs",
+    "geography": "United States",
+    "method": "model",
+    "tier": "A",
+    "caveat": "Assumed (not observed) treatment effect; conflicts with Mitchell 2018, which observed no statin benefit at CAC 0.",
+    "source": {
+      "title": "Statin Trials, Cardiovascular Events, and Coronary Artery Calcification: Implications for a Trial-Based Approach to Statin Therapy in MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Mortensen et al.)",
+      "date": "2018-02",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5723240/"
+    }
+  },
+  {
+    "id": "cac-tx-004",
+    "sentence": "Among women with a score of 0, the estimated 5-year number needed to treat to prevent one coronary event exceeded 1,000 (Mortensen et al., MESA).",
+    "quote": "Notably, among women with CAC=0 (54% of all women), the estimated NNT5 to prevent 1 CHD event was >1000.",
+    "locator": "Results, 'NNT stratified by CAC group'",
+    "data_year": "MESA baseline 2000-2002",
+    "population": "Statin-trial-eligible MESA women",
+    "geography": "United States",
+    "method": "model",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Statin Trials, Cardiovascular Events, and Coronary Artery Calcification: Implications for a Trial-Based Approach to Statin Therapy in MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Mortensen et al.)",
+      "date": "2018-02",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5723240/"
+    }
+  },
+  {
+    "id": "cac-tx-005",
+    "sentence": "In MESA, with a score of 100 or more the estimated 5-year number needed to treat with aspirin to prevent one cardiovascular event (140) was lower than the number needed to harm by causing a major bleed (518); with a score of 0 it was the reverse (1,190 vs 567) (Cainzos-Achirica et al., Circulation).",
+    "quote": "Conversely, CAC≥100 and CAC≥400 identified subgroups in which NNT5 was lower than NNH5. This was true both overall (for CAC≥100, NNT5=140 vs NNH5=518) as well as within ASCVD risk strata. Also, CAC=0 identified subgroups in which the NNT was much higher than the NNH5 (overall, NNT5=1,190 vs NNH5=567).",
+    "locator": "Abstract, Results",
+    "data_year": "MESA baseline 2000-2002",
+    "population": "3,540 aspirin-naive MESA participants <70 years not at high bleeding risk (of 6,470)",
+    "geography": "United States",
+    "method": "model",
+    "tier": "A",
+    "caveat": "Assumes 12% relative risk reduction in CVD events and 42% relative increase in major bleeding.",
+    "source": {
+      "title": "Coronary Artery Calcium for Personalized Allocation of Aspirin in Primary Prevention of Cardiovascular Disease in 2019: The Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (Cainzos-Achirica et al.)",
+      "date": "2020-05-12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7217722/"
+    }
+  },
+  {
+    "id": "cac-tx-006",
+    "sentence": "The ACC/AHA primary-prevention guideline says that for intermediate-risk adults, a score of 1-99 makes it reasonable to start a statin at 55 or older, and a score of 100 or higher or at or above the 75th percentile makes it reasonable to start one.",
+    "quote": "If coronary artery calcium score is 1 to 99, it is reasonable to initiate statin therapy for patients ≥55 years of age; • If coronary artery calcium score is 100 or higher or in the 75th percentile or higher, it is reasonable to initiate statin therapy",
+    "locator": "Section 4.3 recommendation 7 (Class IIa, B-NR)",
+    "data_year": "Guideline 2019",
+    "population": "Intermediate-risk (≥7.5% to <20%) or selected borderline-risk (5% to <7.5%) adults",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "A",
+    "caveat": "Superseded for cholesterol decisions by 2026 ACC/AHA dyslipidemia guideline.",
+    "source": {
+      "title": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: Executive Summary",
+      "publisher": "Circulation (Arnett et al., ACC/AHA)",
+      "date": "2019-09-10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8351755/"
+    }
+  },
+  {
+    "id": "cac-tx-007",
+    "sentence": "The same guideline rates calcium scoring as reasonable (Class IIa) for adults at intermediate 10-year risk (7.5% to under 20%), or selected borderline-risk adults (5% to under 7.5%), when statin decisions remain uncertain.",
+    "quote": "In adults at intermediate risk (≥7.5% to <20% 10-year ASCVD risk) or selected adults at borderline risk (5% to <7.5% 10-year ASCVD risk), if risk-based decisions for preventive interventions (e.g., statin therapy) remain uncertain, it is reasonable to measure a coronary artery calcium score to guide clinician–patient risk discussion",
+    "locator": "Section 2.2 recommendation 4 (Class IIa, B-NR)",
+    "data_year": "Guideline 2019",
+    "population": "Adults 40-75 in primary prevention",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: Executive Summary",
+      "publisher": "Circulation (Arnett et al., ACC/AHA)",
+      "date": "2019-09-10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8351755/"
+    }
+  },
+  {
+    "id": "cac-tx-008",
+    "sentence": "The AHA/ACC cholesterol guideline said that with a score of 100 or more, or at or above the 75th percentile, statin therapy is indicated unless deferred after a clinician-patient discussion.",
+    "quote": "For any patient, if the CAC score is ≥100 Agatston units or ≥75th percentile, statin therapy is indicated unless otherwise deferred by the outcome of clinician–patient risk discussion.",
+    "locator": "Top 10 Take-Home Messages, No. 9",
+    "data_year": "Evidence review to July 2017",
+    "population": "Adults 40-75 without diabetes, LDL-C 70-189 mg/dL, 10-year risk 7.5%-19.9%",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "A",
+    "caveat": "Replaced by 2026 guideline. In the PMC text the 1-99 sentence reads '=55 years' (encoding loss of ≥), so it is not quoted here.",
+    "source": {
+      "title": "2018 AHA/ACC/AACVPR/AAPA/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Blood Cholesterol: Executive Summary",
+      "publisher": "Circulation (Grundy et al., AHA/ACC)",
+      "date": "2019-06-18",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403606/"
+    }
+  },
+  {
+    "id": "cac-tx-009",
+    "sentence": "According to a MESA analysis in JAMA, the new ACC/AHA dyslipidemia guideline recommends selective calcium scoring for people with an estimated 10-year PREVENT risk of 3% to less than 10% (Huang et al.).",
+    "quote": "The 2026 American College of Cardiology/American Heart Association/Multisociety Dyslipidemia Guideline newly recommends selective use of coronary artery calcium (CAC) scoring based on a 10-year risk of 3% to less than 10% estimated with the Predicting Risk of Cardiovascular Disease EVENTS (PREVENT) atherosclerotic cardiovascular disease (ASCVD) equations.",
+    "locator": "Key Points / Importance",
+    "data_year": "Guideline published 2026",
+    "population": "US adults in primary prevention",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "C",
+    "caveat": "Secondary description: the 2026 guideline full text (Circulation 2026;153:e1154, PMID 41824552) was not reachable (abstract has no CAC text). Verify against the guideline before publishing.",
+    "source": {
+      "title": "Predictive Utility of Coronary Artery Calcium Score Added to the PREVENT Atherosclerotic Cardiovascular Disease Equations",
+      "publisher": "JAMA (Huang et al.)",
+      "date": "2026-10-06",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13643583/"
+    }
+  },
+  {
+    "id": "cac-tx-010",
+    "sentence": "According to a JAMA analysis by one of its writing-committee members, the new ACC/AHA dyslipidemia guideline treats a score of 0 as an indication to delay or avoid statins, unlike risk enhancers (Anderson et al.).",
+    "quote": "Additionally, the guideline recommends the use of coronary artery calcium testing in these same groups when statin decisions are uncertain, and unlike risk enhancers a coronary artery calcium score of 0 is considered an indication to delay or avoid statin therapy.",
+    "locator": "Discussion",
+    "data_year": "Guideline 2026; NHANES 2017-2023 analysis",
+    "population": "US adults 30-79 without ASCVD",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "C",
+    "caveat": "Secondary description of the guideline (Anderson is a writing-committee member). Guideline text not reached.",
+    "source": {
+      "title": "Primary Prevention Statin Implications of the 2026 Dyslipidemia Guideline",
+      "publisher": "JAMA (Anderson et al.)",
+      "date": "2026-08-18",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13386295/"
+    }
+  },
+  {
+    "id": "cac-tx-011",
+    "sentence": "A commentary summarizing the new ACC/AHA dyslipidemia guideline reports that it supports deferring lipid-lowering therapy for 3 to 7 years with a score of 0, an LDL-C goal below 100 mg/dL with any calcium, and below 70 mg/dL with 100 or more or at or above the 75th percentile.",
+    "quote": "CAC = 0 supports deferral of LLT with a focus on lifestyle optimization over the next 3 to 7 years; a low 10-year CVD event rate is maintained even in the presence of multiple lipid abnormalities when CAC is zero [19] CAC ≥1 supports statin initiation with an LDL-C goal of <100 mg/dL; CAC ≥100 or at or above the 75th percentile for age, sex, and race supports a goal of <70 mg/dL.",
+    "locator": "Section on CAC scoring",
+    "data_year": "Guideline 2026",
+    "population": "Adults with borderline/intermediate PREVENT risk (men ≥40, women ≥45)",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "D",
+    "caveat": "Third-party commentary, not the guideline; use only to direct verification of the guideline text. Same paper says the guideline restricts selective CAC to men ≥40 and women ≥45.",
+    "source": {
+      "title": "Dyslipidemia management in athletes: A comparative commentary on the 2026 ACC/AHA/Multisociety Guideline and contemporary sports cardiology",
+      "publisher": "American Journal of Preventive Cardiology",
+      "date": "2026-12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13740857/"
+    }
+  },
+  {
+    "id": "cac-tx-012",
+    "sentence": "In a pooled analysis of 8 intravascular-ultrasound trials, coronary calcium increased in all groups including high-intensity statin users, and the authors concluded statins promote atheroma calcification independent of plaque regression (Puri et al., JACC).",
+    "quote": "Significant increases in CaI from baseline were noted across all groups (median [interquartile range] HIST, +0.044 [0.0-0.12]; LIST, +0.038 [0.0-0.11]; no-statin, +0.020 [0.0-0.10]; p < 0.001 for all) ... Independent of their plaque-regressive effects, statins promote coronary atheroma calcification. ... In a post-hoc patient-level analysis of 8 prospective randomized trials using serial coronary intravascular ultrasound",
+    "locator": "Abstract",
+    "data_year": "Post-hoc analysis of 8 RCTs",
+    "population": "Patients with coronary artery disease: 1,545 high-intensity statin, 1,726 low-intensity statin, 224 no statin",
+    "geography": "International trials",
+    "method": "meta-analysis",
+    "tier": "B",
+    "caveat": "IVUS calcium index, not CT Agatston score; patients had established CAD.",
+    "source": {
+      "title": "Impact of statins on serial coronary calcification during atheroma progression and regression",
+      "publisher": "Journal of the American College of Cardiology (Puri et al.)",
+      "date": "2015-04-07",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25835438/"
+    }
+  },
+  {
+    "id": "cac-tx-013",
+    "sentence": "CAC Consortium authors argue that people with scores of 1,000 or more may warrant the most aggressive therapies, and that truly asymptomatic patients should be managed with preventive medications only, not further testing (Peng et al.).",
+    "quote": "Based on our data, we argue that many patients with CAC ≥ 1000 are at extreme risk and can potentially be considered for the most aggressive therapies, including non-statin lipid lowering therapies such as ezetimibe or PCSK9 inhibitors. ... In addition, prior data suggests a high risk of ischemia in these patients,41 arguing for a more thorough history-taking to ensure that they are truly asymptomatic. Patients who are truly asymptomatic should be managed with preventative risk-reducing medications only.",
+    "locator": "Discussion",
+    "data_year": "Mean follow-up 12.3 years",
+    "population": "CAC Consortium",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "C",
+    "caveat": "Author opinion, not guideline. Guideline/SCCT text on stress testing for high CAC in asymptomatic people was not reachable. 'not further testing' is an inference from 'medications only'; soften wording if needed.",
+    "source": {
+      "title": "Long-Term All-Cause and Cause-Specific Mortality in Asymptomatic Patients With CAC >=1,000: Results From the CAC Consortium",
+      "publisher": "JACC: Cardiovascular Imaging (Peng et al.)",
+      "date": "2020-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6745300/"
+    }
+  },
+  {
+    "id": "cac-prev-001",
+    "sentence": "About half of MESA's 6,814 adults aged 45-84 had a score of 0 at baseline (3,416 people), averaging 58 years old (Peng et al.).",
+    "quote": "Demographic Characteristics | CAC 0 (n = 3416) | CAC 1-399 (n = 2721) | CAC 400-999 (n = 420) | CAC ≥ 1000 (n = 257) | Age, yr, mean (SD) | 58.0 (9.1) | 65.3 (9.6) | 69.8 (7.9) | 71.7 (7.5) | ... Our study population consisted of 6814 ethnically diverse individuals age 45-84 years",
+    "locator": "Table 1; Abstract Methods",
+    "data_year": "MESA baseline 2000-2002",
+    "population": "6,814 MESA adults aged 45-84 free of CVD",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "'About half' is derived (3,416/6,814 = 50.1%).",
+    "source": {
+      "title": "Very High Coronary Artery Calcium (>=1000) and Association With Cardiovascular Disease Events, Non-Cardiovascular Disease Outcomes, and Mortality: Results From MESA",
+      "publisher": "Circulation (Peng et al.)",
+      "date": "2021-04-20",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058297/"
+    }
+  },
+  {
+    "id": "cac-prev-002",
+    "sentence": "Among 19,725 US adults aged 30-45, 21% had any calcium: 26% of White men, 16% of Black men, 10% of White women and 7% of Black women (Javaid et al., JACC).",
+    "quote": "The overall prevalence of any CAC was 21% with 8%, 9%, and 3% having scores of 1–10, 11–100, and >100 AU, respectively. ... the prevalence of CAC >0 was 26% among White males, 16% among Black males, 10% among White females, and 7% among Black females. ... to study CAC in 19,725 asymptomatic Black and White individuals aged 30–45 without known atherosclerotic cardiovascular disease (ASCVD).",
+    "locator": "Results para 2",
+    "data_year": "Harmonized CARDIA, CAC Consortium and Walter Reed cohorts",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 (73% male)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Two of three cohorts are clinical referral populations; weighted equally with CARDIA.",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    }
+  },
+  {
+    "id": "cac-prev-003",
+    "sentence": "At age 45, MESA found any calcium in 25% of White men, 19% of Black men, 8% of Black women and 7% of White women (Javaid et al., comparing with MESA).",
+    "quote": "At age 45, where the present percentile estimates end and MESA estimates begin, our prevalence estimates of CAC >0 (9% for Black females, 9% for White females, 23% for Black males, 32% for White males) were similar to MESA (8% for Black females, 7% for White females, 19% for Black males, 25% for White males).",
+    "locator": "Discussion para 2",
+    "data_year": "MESA 2000-2002; young-adult cohorts",
+    "population": "Adults at age 45",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "MESA figures are as reported secondhand in Javaid; the young-adult study estimated 32% and 23% for White and Black men at 45.",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    }
+  },
+  {
+    "id": "cac-prev-004",
+    "sentence": "In adults aged 30-45, any calcium placed every woman above the 90th percentile for her age (Javaid et al.).",
+    "quote": "CAC >0 automatically placed all females at >90th percentile. CAC >0 placed White males at the 90th percentile at age 34 compared to Black males at age 37. ... We studied CAC in 19,725 Black and White individuals aged 30–45 without symptomatic cardiovascular disease",
+    "locator": "Abstract, Results",
+    "data_year": "Harmonized cohorts",
+    "population": "19,725 adults aged 30-45",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    }
+  },
+  {
+    "id": "cac-prev-005",
+    "sentence": "In the community-based CARDIA study, 10.2% of adults with a mean age of 40.3 had coronary calcium (Carr et al., JAMA Cardiology).",
+    "quote": "At year 15 of the study among 3043 participants (mean [SD] age, 40.3 [3.6] years; 1383 men and 1660 women), 309 individuals (10.2%) had CAC",
+    "locator": "Abstract, Results",
+    "data_year": "CARDIA year 15 exam (2000-2001)",
+    "population": "3,043 Black and White adults aged 32-46",
+    "geography": "United States (Birmingham, Chicago, Minneapolis, Oakland)",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Exam year not stated in fetched text; CARDIA enrolled 1985-86 so year 15 is approximately 2000-01.",
+    "source": {
+      "title": "Association of Coronary Artery Calcium in Adults Aged 32 to 46 Years With Incident Coronary Heart Disease and Death",
+      "publisher": "JAMA Cardiology (Carr et al.)",
+      "date": "2017-04-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5397328/"
+    }
+  },
+  {
+    "id": "cac-prev-006",
+    "sentence": "Among 1,865 ARIC participants averaging 80.6 years old, 189 had a score of 0 and 364 had 1,000 or more; the median score was 246 (Dzaye et al., Circulation: Cardiovascular Imaging).",
+    "quote": "There were 1,865 ARIC participants who underwent genetic testing at Visit 1(1987–1989) and CAC scans at Visit 7(2018–2019). ... the average age was 80.6 years old, 61.6% were women, and the median CAC score was 246(189 participants with CAC=0, 364 participants with CAC≥1000).",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "CAC scans 2018-2019 (ARIC Visit 7)",
+    "population": "1,865 ARIC participants aged ≥75 with genetic data",
+    "geography": "United States (4 communities)",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "Restricted to those with genetic testing; about 10% with CAC=0 and 20% with ≥1000 (derived).",
+    "source": {
+      "title": "Polygenic Risk Scores and Extreme Coronary Artery Calcium Phenotypes (CAC=0 and CAC>=1000) in Adults >=75 Years Old: The ARIC Study",
+      "publisher": "Circulation: Cardiovascular Imaging (Dzaye et al.)",
+      "date": "2024-11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576240/"
+    }
+  },
+  {
+    "id": "cac-prev-007",
+    "sentence": "In the Walter Reed cohort of 13,644 patients with a mean age of 49.6, 69% had no detectable calcium (Mitchell et al.).",
+    "quote": "there were 13,644 consecutive patients (mean age 49.6 ± 8.4 years, 71% male) who underwent CAC screening from April 2002 to August 2009. They had a low burden of traditional ASCVD risk factors and 9,360 (69%) had no detectable CAC",
+    "locator": "Results para 1",
+    "data_year": "April 2002 to August 2009",
+    "population": "13,644 Walter Reed patients without ASCVD",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "caveat": "Military health system, lower-risk population.",
+    "source": {
+      "title": "Impact of Statins on Cardiovascular Outcomes Following Coronary Artery Calcium Scoring",
+      "publisher": "Journal of the American College of Cardiology (Mitchell et al.)",
+      "date": "2018-12-25",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309473/"
+    }
+  },
+  {
+    "id": "cac-prev-008",
+    "sentence": "Among MESA participants with a score of 0, any new calcium appeared at about 2-3% per year in the first 2 years, rising to about 4-5% per year from years 4 to 10 (Dzaye et al.).",
+    "quote": "The cumulative yearly incidence of CAC>0 increased over time, from between 2–3% per year over the first 2 years after baseline scan to about 4–5% per year in the 4 to 10 years after baseline scan (Figure 1A).",
+    "locator": "Results para 2",
+    "data_year": "MESA 2000-2002 baseline; rescans to ~10 years",
+    "population": "3,116 MESA participants with baseline CAC=0",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "caveat": "",
+    "source": {
+      "title": "Warranty Period of a Calcium Score of Zero: Comprehensive Analysis From MESA",
+      "publisher": "JACC: Cardiovascular Imaging (Dzaye et al.)",
+      "date": "2021-05",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8076346/"
+    }
+  }
+]

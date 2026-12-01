@@ -1,0 +1,675 @@
+{
+  "_about": "What is PUBLISHED (and reachable as raw text on 2026-12-01) for building a CAC percentile calculator. Values are copied as printed; nothing interpolated, digitized from figures, or scraped from online calculators. 'raw' fields are the parsed source text.",
+  "generated": "2026-12-01",
+  "sources": {
+    "mesa_site": {
+      "url": "https://mesa-nhlbi.org/node/51",
+      "title": "CAC Score Reference Values",
+      "publisher": "MESA Coordinating Center, University of Washington",
+      "accessed": "2026-12-01"
+    },
+    "mesa_tool": {
+      "url": "https://tools.mesa-nhlbi.org/Calcium/input.aspx",
+      "note": "redirect target of https://mesa-nhlbi.org/Calcium/input.aspx; HTML form only, inputs age 45-84, sex, race (black/chinese/hispanic/white), optional Agatston score"
+    },
+    "mcclelland2006": {
+      "doi": "10.1161/CIRCULATIONAHA.105.580696",
+      "pmid": "16365194",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.105.580696",
+      "citation": "McClelland RL, Chung H, Detrano R, Post W, Kronmal RA. Circulation. 2006;113(1):30-37"
+    },
+    "javaid2022": {
+      "doi": "10.1016/j.jacc.2022.02.051",
+      "pmid": "35550683",
+      "pmcid": "PMC9179003",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/",
+      "fetched_via": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9179003",
+      "version": "NIH author manuscript (accepted, unedited); final version J Am Coll Cardiol. 2022;79(19):1873-1886",
+      "citation": "Javaid A, Dardari ZA, Mitchell JD, et al."
+    },
+    "wang2023": {
+      "doi": "10.1161/CIRCIMAGING.122.015145",
+      "pmid": "37655462",
+      "pmcid": "PMC10721116",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/",
+      "fetched_via": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10721116 (also identical author manuscript at https://escholarship.org/uc/item/1vt5h0t0)",
+      "version": "NIH author manuscript; final version Circ Cardiovasc Imaging. 2023;16(9):e015145",
+      "citation": "Wang FM, Cainzos-Achirica M, Ballew SH, et al."
+    }
+  },
+  "shared_method": {
+    "summary": "All three reference sets use the same nonparametric method (McClelland 2006): LOWESS model of P(CAC>0) by age within sex-race; LOWESS of mean log(CAC) among CAC>0 by age; pooled residuals ranked to get k-th percentiles of positive CAC; overall percentile = 100*(p + (1-p)*k/100), p = proportion with CAC=0 at that age. There are NO regression coefficients to publish: the model is the smoothed curves plus the residual distribution, which live only in the investigators' data/tools.",
+    "raw": [
+      {
+        "source": "javaid2022",
+        "locator": "Methods, Statistical Analysis para 4",
+        "text": "Following the methods described by McClelland et al., we modeled the mean of the log CAC distribution nonparametrically as a function of age for males and females using LOWESS regression.(15) We subtracted the corresponding estimated value from each observation in the positive log-transformed CAC distribution. The pooled residuals from the model were ranked and each kth percentile (k=1…100) was calculated. Adding these to the fitted value for a particular age, sex, and race yielded an estimated percentile for the log-transformed positive CAC variable. Taking the exponential of this percentile yielded the kth percentile of the positive portion of the CAC distribution. If a certain proportion (p) had zero calcium, the kth percentile calculated above is the 100×{p+((1−p)k)/100} percentile of the overall distribution. We modeled p as a nonparametric function of age by fitting a LOWESS regression within each sex and race. Thus, the percentiles of the whole distribution are estimated as a function of the percentiles of the positive calcium scores, and the process does not involve any parametric assumptions.(6)"
+      },
+      {
+        "source": "wang2023",
+        "locator": "Methods, Statistical Analysis para 2",
+        "text": "For estimating demographic-specific percentiles of CAC scores, we followed the same non-parametric methods used by McClelland et al. to generate percentiles derived from MESA visit 1 and used in current clinical practice."
+      },
+      {
+        "source": "mcclelland2006",
+        "locator": "Abstract",
+        "text": "The percentiles of the CAC distribution were estimated with nonparametric techniques."
+      }
+    ]
+  },
+  "bands": {
+    "45-84_MESA": {
+      "source": "mcclelland2006 + mesa_site",
+      "population": "MESA visit 1 (2000-2002), n=6110, free of clinical CVD and treated diabetes; White, Black (African-American), Hispanic, Chinese; ages 45-84",
+      "published_numbers_reachable": "NONE as tables. Full text of McClelland 2006 is paywalled at ahajournals.org (not in PMC; Unpaywall is_oa=false; Europe PMC 'Subscription required'); only the abstract was read. Whether the paper prints percentile tables could not be verified. The MESA page publishes no table, model or coefficients; it links only to the interactive tool.",
+      "model_coefficients_published": false,
+      "secondary_values_printed_elsewhere": [
+        {
+          "what": "MESA P(CAC>0) at age 45",
+          "values": {
+            "Black female": "8%",
+            "White female": "7%",
+            "Black male": "19%",
+            "White male": "25%"
+          },
+          "source": "javaid2022",
+          "locator": "Discussion, Generalizability para 2",
+          "raw": "similar to MESA (8% for Black females, 7% for White females, 19% for Black males, 25% for White males)"
+        },
+        {
+          "what": "MESA 90th percentile at age 45",
+          "values": {
+            "Black male": 16,
+            "White male": 36
+          },
+          "source": "javaid2022",
+          "locator": "Discussion, Generalizability para 2",
+          "raw": "The 90th percentile value for CAC at age 45 in MESA vs. the present study was 16 vs. 38 AU for Black males and 36 vs. 55 AU for White males, respectively."
+        },
+        {
+          "what": "MESA 75th percentile at age 45",
+          "values": {
+            "all groups": 0
+          },
+          "source": "javaid2022",
+          "locator": "Discussion, Generalizability para 2",
+          "raw": "MESA also found the 75th percentile at age 45 was CAC = 0 for all groups"
+        },
+        {
+          "what": "MESA 75th percentile, Black female age 75",
+          "values": {
+            "Black female": 138
+          },
+          "source": "wang2023",
+          "locator": "Results, ARIC-MESA vs MESA 2000-2002",
+          "raw": "the 75th percentile for Black females age 75 years was 180 in ARIC-MESA versus 138 in MESA visit 1."
+        }
+      ],
+      "test_cases_printed": [
+        {
+          "age": 45,
+          "sex": "male",
+          "race": "White",
+          "cac": 40,
+          "mesa_percentile": 90,
+          "source": "javaid2022",
+          "raw": "For a 45-year old White male with a CAC score of 40, our percentile calculator places him at the 87th percentile while MESA places him at the 90th percentile."
+        },
+        {
+          "age": 80,
+          "sex": "male",
+          "race": "White",
+          "cac": 2000,
+          "mesa_percentile": 83,
+          "source": "wang2023",
+          "raw": "for an 80-year-old White male, a CAC of 2000 would place him at an 83th percentile according to MESA visit 1 data"
+        },
+        {
+          "age": 80,
+          "sex": "male",
+          "race": "White",
+          "cac": 400,
+          "mesa_percentile": 50,
+          "source": "wang2023",
+          "raw": "an 80-year-old White male with CAC 400 would move down from a MESA visit 1 50th percentile to a 39th percentile from our updated study."
+        }
+      ],
+      "sample_sizes_75_84": {
+        "raw": "current CAC percentiles for adults aged 75–84 years are based on data from only 208 Black and 368 White MESA participants.",
+        "source": "wang2023"
+      },
+      "implementable_from_published_numbers": false,
+      "missing": "P(CAC>0) and 25/50/75/90th percentiles by single year of age, sex and the 4 race groups. Options: obtain the McClelland 2006 full text via library access (check its tables), or request the fitted curves / written permission from the MESA Coordinating Center (University of Washington)."
+    },
+    "30-45_Javaid": {
+      "source": "javaid2022",
+      "population": "19,725 asymptomatic adults 30-45 without known ASCVD: Walter Reed Cohort n=8,840 (1997-2009), CAC Consortium n=7,507 (1992-2011), CARDIA n=3,378 (exams from 1995-2001); each cohort weighted to 1/3; percentiles for Black and White only",
+      "population_raw": "We investigated CAC in 19,725 predominantly Black and White individuals aged 30–45 at the time of their CAC exam without symptomatic CVD from three studies: (1) the Walter Reed Cohort (n=8,840)",
+      "table3": {
+        "locator": "Table 3: CAC Values Corresponding to Estimated Weighted Percentiles across Age, by Sex and Race Groups (author manuscript, PMC9179003)",
+        "units": "Agatston units",
+        "ages": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        "percentiles_printed": [
+          "75th",
+          "90th",
+          "95th",
+          "97.5th"
+        ],
+        "values": {
+          "White Female": {
+            "75th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0
+            },
+            "90th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0
+            },
+            "95th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 1,
+              "35": 1,
+              "36": 2,
+              "37": 2,
+              "38": 2,
+              "39": 3,
+              "40": 4,
+              "41": 5,
+              "42": 8,
+              "43": 10,
+              "44": 12,
+              "45": 12
+            },
+            "97.5th": {
+              "30": 4,
+              "31": 5,
+              "32": 7,
+              "33": 7,
+              "34": 8,
+              "35": 10,
+              "36": 10,
+              "37": 11,
+              "38": 12,
+              "39": 15,
+              "40": 21,
+              "41": 27,
+              "42": 37,
+              "43": 47,
+              "44": 64,
+              "45": 76
+            }
+          },
+          "White Male": {
+            "75th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 1,
+              "44": 3,
+              "45": 5
+            },
+            "90th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 1,
+              "35": 3,
+              "36": 5,
+              "37": 8,
+              "38": 11,
+              "39": 15,
+              "40": 18,
+              "41": 21,
+              "42": 26,
+              "43": 32,
+              "44": 43,
+              "45": 55
+            },
+            "95th": {
+              "30": 0,
+              "31": 1,
+              "32": 4,
+              "33": 9,
+              "34": 15,
+              "35": 21,
+              "36": 29,
+              "37": 35,
+              "38": 41,
+              "39": 47,
+              "40": 53,
+              "41": 59,
+              "42": 72,
+              "43": 83,
+              "44": 105,
+              "45": 131
+            },
+            "97.5th": {
+              "30": 2,
+              "31": 9,
+              "32": 18,
+              "33": 29,
+              "34": 40,
+              "35": 55,
+              "36": 68,
+              "37": 80,
+              "38": 96,
+              "39": 100,
+              "40": 111,
+              "41": 125,
+              "42": 146,
+              "43": 166,
+              "44": 190,
+              "45": 249
+            }
+          },
+          "Black Female": {
+            "75th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0
+            },
+            "90th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0
+            },
+            "95th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 1,
+              "38": 1,
+              "39": 2,
+              "40": 5,
+              "41": 8,
+              "42": 9,
+              "43": 11,
+              "44": 13,
+              "45": 12
+            },
+            "97.5th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 1,
+              "35": 2,
+              "36": 3,
+              "37": 7,
+              "38": 10,
+              "39": 16,
+              "40": 23,
+              "41": 30,
+              "42": 36,
+              "43": 41,
+              "44": 40,
+              "45": 37
+            }
+          },
+          "Black Male": {
+            "75th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0
+            },
+            "90th": {
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 1,
+              "38": 2,
+              "39": 3,
+              "40": 5,
+              "41": 7,
+              "42": 9,
+              "43": 12,
+              "44": 22,
+              "45": 36
+            },
+            "95th": {
+              "30": 0,
+              "31": 0,
+              "32": 1,
+              "33": 2,
+              "34": 3,
+              "35": 4,
+              "36": 6,
+              "37": 10,
+              "38": 14,
+              "39": 17,
+              "40": 26,
+              "41": 33,
+              "42": 42,
+              "43": 54,
+              "44": 85,
+              "45": 138
+            },
+            "97.5th": {
+              "30": 5,
+              "31": 9,
+              "32": 5,
+              "33": 8,
+              "34": 12,
+              "35": 16,
+              "36": 24,
+              "37": 35,
+              "38": 42,
+              "39": 47,
+              "40": 64,
+              "41": 82,
+              "42": 96,
+              "43": 119,
+              "44": 175,
+              "45": 277
+            }
+          }
+        },
+        "raw_rows": [
+          "| Age | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45",
+          "White Female 75th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0",
+          "White Female 90th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0",
+          "White Female 95th | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 3 | 4 | 5 | 8 | 10 | 12 | 12",
+          "White Female 97.5th | 4 | 5 | 7 | 7 | 8 | 10 | 10 | 11 | 12 | 15 | 21 | 27 | 37 | 47 | 64 | 76",
+          "White Male 75th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 5",
+          "White Male 90th | 0 | 0 | 0 | 0 | 1 | 3 | 5 | 8 | 11 | 15 | 18 | 21 | 26 | 32 | 43 | 55",
+          "White Male 95th | 0 | 1 | 4 | 9 | 15 | 21 | 29 | 35 | 41 | 47 | 53 | 59 | 72 | 83 | 105 | 131",
+          "White Male 97.5th | 2 | 9 | 18 | 29 | 40 | 55 | 68 | 80 | 96 | 100 | 111 | 125 | 146 | 166 | 190 | 249",
+          "Black Female 75th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0",
+          "Black Female 90th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0",
+          "Black Female 95th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 5 | 8 | 9 | 11 | 13 | 12",
+          "Black Female 97.5th | 0 | 0 | 0 | 0 | 1 | 2 | 3 | 7 | 10 | 16 | 23 | 30 | 36 | 41 | 40 | 37",
+          "Black Male 75th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0",
+          "Black Male 90th | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 3 | 5 | 7 | 9 | 12 | 22 | 36",
+          "Black Male 95th | 0 | 0 | 1 | 2 | 3 | 4 | 6 | 10 | 14 | 17 | 26 | 33 | 42 | 54 | 85 | 138",
+          "Black Male 97.5th | 5 | 9 | 5 | 8 | 12 | 16 | 24 | 35 | 42 | 47 | 64 | 82 | 96 | 119 | 175 | 277"
+        ],
+        "quirks_as_printed": [
+          "Black Male 97.5th is non-monotone at ages 30-32 (5, 9, 5).",
+          "Black Female 97.5th declines at ages 43-45 (41, 40, 37); Black Female 95th 13 at 44 then 12 at 45; White Female 95th 12 at 44 and 45.",
+          "25th and 50th percentiles are not printed (75th is 0 in most cells, which implies 25th/50th = 0 there, but that is an inference, not a printed value).",
+          "Values come from the author manuscript; check against the final JACC version before shipping."
+        ]
+      },
+      "p_cac_gt_0_by_age": "NOT tabulated. Shown only as a curve (Figure 1). Printed point values: overall by group (WM 26%, BM 16%, WF 10%, BF 7%) and at age 45 (BF 9%, WF 9%, BM 23%, WM 32%).",
+      "p_cac_gt_0_raw": [
+        "the prevalence of CAC >0 was 26% among White males, 16% among Black males, 10% among White females, and 7% among Black females.",
+        "our prevalence estimates of CAC >0 (9% for Black females, 9% for White females, 23% for Black males, 32% for White males)"
+      ],
+      "test_cases_printed": [
+        {
+          "age": 36,
+          "sex": "male",
+          "race": "White",
+          "cac": 8,
+          "percentile": 91,
+          "raw": "Online CAC Percentile Calculator with example 36-year-old White male patient Despite having a low absolute CAC score of 8, he is at the 91st percentile compared to his age-sex-race matched peers."
+        },
+        {
+          "age": 45,
+          "sex": "male",
+          "race": "White",
+          "cac": 40,
+          "percentile": 87,
+          "raw": "our percentile calculator places him at the 87th percentile"
+        }
+      ],
+      "online_tool": "https://www.cac-tools.com (calculator embedded via a third-party calconic.com widget; values not scraped)",
+      "implementable_from_published_numbers": "PARTIAL",
+      "what_can_be_built": "For White/Black men and women aged 30-45 (integer ages): show the printed 75th/90th/95th/97.5th percentile scores and place a score into a band (e.g. 'above the 95th, below the 97.5th'). Cannot output an exact percentile, cannot output P(CAC>0) by age, no 25th/50th printed, no Hispanic/Asian/other groups.",
+      "missing": "Age-specific P(CAC>0) curve values and the pooled residual distribution (or a full k=1..100 table). Ask the authors (corresponding author: Michael J. Blaha, Johns Hopkins Ciccarone Center)."
+    },
+    "75plus_ARIC_MESA": {
+      "source": "wang2023",
+      "population": "2,886 Black and White adults >=75 without clinical CHD; ARIC visit 7 2018-2019 (n=2,217) + MESA visit 5 2010-2011 (n=669); Black n=741 (59% from Jackson, MS)",
+      "published_numbers_reachable": {
+        "percentile_curves": "Figure 2 only (graph; 10th/25th/50th/75th/90th curves by age). Not tabulated in main text. Supplement Table S3 (empirical percentiles) exists but the supplement file could not be fetched (PMC bot check; Europe PMC supplementaryFiles returned 503; journal site blocked).",
+        "75th_percentile_at_ages_75_and_85": {
+          "Black female": {
+            "75": 180,
+            "85": 636
+          },
+          "White female": {
+            "75": 320,
+            "85": 592
+          },
+          "Black male": {
+            "75": 373,
+            "85": 874
+          },
+          "White male": {
+            "75": 789,
+            "85": 1575
+          },
+          "raw": "The respective 75th percentile CAC scores at ages 75 and 85 were 180 and 636 in Black females, 320 and 592 in White females, 373 and 874 in Black males, and 789 and 1,575 in White males",
+          "locator": "Results, CAC Percentiles para 1"
+        },
+        "10th_percentile_range": {
+          "raw": "The CAC score corresponding to the 10th percentile (purple line in Figure 2) ranged from 19 to 101 in White males but was <17 in the other three race-sex categories.",
+          "locator": "Results, CAC Percentiles para 2"
+        },
+        "zero_cac_prevalence": {
+          "overall": "11.4%",
+          "White male": "4%",
+          "Black male": "13%",
+          "White female": "14%",
+          "Black female": "18%",
+          "raw": "The overall prevalence of zero CAC was 11.4%, and the prevalence of zero CAC was lowest in White males (4%), followed by Black males (13%), White females (14%), and highest in Black females (18%).",
+          "locator": "Results, Absolute CAC Scores"
+        },
+        "table2_cac_categories": {
+          "locator": "Table 2. Distribution of absolute coronary artery calcium (CAC) score categories overall and by sex-race groups. Values are counts (%).",
+          "columns": [
+            "Overall",
+            "Female Black",
+            "Female White",
+            "Male Black",
+            "Male White"
+          ],
+          "n": [
+            2886,
+            481,
+            1242,
+            260,
+            903
+          ],
+          "rows": {
+            "0": [
+              "328 (11.4)",
+              "86 (17.9)",
+              "176 (14.2)",
+              "33 (12.7)",
+              "33 (3.7)"
+            ],
+            "1-9": [
+              "178 (6.2)",
+              "44 (9.1)",
+              "97 (7.8)",
+              "17 (6.5)",
+              "20 (2.2)"
+            ],
+            "10-99": [
+              "576 (20.0)",
+              "118 (24.5)",
+              "288 (23.2)",
+              "60 (23.1)",
+              "110 (12.2)"
+            ],
+            "100-399": [
+              "707 (24.5)",
+              "107 (22.2)",
+              "338 (27.2)",
+              "61 (23.5)",
+              "201 (22.3)"
+            ],
+            "400-999": [
+              "591 (20.5)",
+              "64 (13.3)",
+              "229 (18.4)",
+              "49 (18.8)",
+              "249 (27.6)"
+            ],
+            ">=1000": [
+              "506 (17.5)",
+              "62 (12.9)",
+              "114 (9.2)",
+              "40 (15.4)",
+              "290 (32.1)"
+            ]
+          },
+          "note": "Pooled over all ages >=75; not age-specific."
+        },
+        "test_cases_printed": [
+          {
+            "age": 80,
+            "sex": "male",
+            "race": "White",
+            "cac": 2000,
+            "percentile": 90,
+            "raw": "but he would now be at the 90th percentile."
+          },
+          {
+            "age": 80,
+            "sex": "male",
+            "race": "White",
+            "cac": 400,
+            "percentile": 39,
+            "raw": "to a 39th percentile from our updated study."
+          }
+        ]
+      },
+      "implementable_from_published_numbers": false,
+      "missing": "Age-specific P(CAC>0) and percentile values (only 2 ages x 75th percentile printed). Need Supplement Table S3 (empirical) and/or the modeled curve values from the authors (corresponding/senior author Kunihiro Matsushita, Johns Hopkins). Digitizing Figure 2 would violate the 'never interpolate' rule."
+    }
+  },
+  "licensing": {
+    "mesa_site": "No terms of use, copyright or licence statement found on https://mesa-nhlbi.org/node/51 or the tool page (checked HTML for terms/copyright/policy links on 2026-12-01). Plan already says: ask the MESA Coordinating Center for written permission.",
+    "javaid2022_pmc": {
+      "raw": "This file is available for text mining. It may also be used consistent with the principles of fair use under the copyright law.",
+      "note": "NIH author manuscript, not CC-licensed. Final article copyright notice in PubMed abstract: 'Copyright © 2022 American College of Cardiology Foundation. Published by Elsevier Inc. All rights reserved.'"
+    },
+    "wang2023_pmc": {
+      "raw": "This file is available for text mining. It may also be used consistent with the principles of fair use under the copyright law.",
+      "note": "NIH author manuscript, not CC-licensed."
+    },
+    "aha_guidelines_pmc": {
+      "raw": "Permissions: Multiple copies, modification, alteration, enhancement, and/ or distribution of this document are not permitted without the express permission of the American Heart Association.",
+      "note": "Same notice on the 2019 guideline records (PMC7734661, PMC8351755)."
+    },
+    "ahajournals_site": {
+      "raw": "Unauthorized copying, scraping, harvesting, or extraction of any content, data, text, or images from this website for the purpose of training artificial intelligence (AI) models, machine learning systems, or large language models (LLMs) is strictly prohibited.",
+      "note": "Footer of ahajournals.org article pages (McClelland 2006 abstract page)."
+    },
+    "reuse_view": "Facts (numbers) are not copyrightable in the US, but tables reproduced wholesale from author manuscripts are best treated as needing permission or attribution under fair use; reproducing a full table such as Javaid Table 3 as a site asset should be cleared with the authors/publisher. Not legal advice."
+  },
+  "verdict": {
+    "30-45": "PARTIAL: printed 75/90/95/97.5th percentile scores for every integer age 30-45, White/Black men and women. No exact-percentile computation, no P(CAC>0) by age.",
+    "45-84": "NOT POSSIBLE from reachable published numbers: McClelland 2006 full text paywalled; MESA site publishes only the interactive tool. Only scattered second-hand values (age 45, Black female age 75, three test cases).",
+    "75+": "NOT POSSIBLE: modeled percentiles appear only as a figure; text prints 75th percentile at ages 75 and 85 per group plus zero-CAC prevalence; supplement (Table S3 empirical percentiles) unreachable."
+  }
+}

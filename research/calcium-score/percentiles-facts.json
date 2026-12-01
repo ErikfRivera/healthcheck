@@ -1,0 +1,560 @@
+[
+  {
+    "id": "cac-pct-001",
+    "sentence": "MESA's CAC reference tool gives, for a given age, sex and race, the estimated probability of any calcium plus the 25th, 50th, 75th and 90th percentile scores, and an estimated percentile for an entered score (MESA Coordinating Center).",
+    "quote": "Coronary Artery Calcium (CAC) Score Reference Values web tool will provide the estimated probability of non-zero calcium, and the 25th, 50th, 75th, and 90th percentiles of the calcium score distribution for a particular age, gender and race. Additionally, if an observed calcium score is entered the program will provide the estimated percentile for this particular score.",
+    "locator": "mesa-nhlbi.org/node/51, para 1",
+    "data_year": "MESA visit 1, 2000-2002; published 2006",
+    "population": "MESA baseline participants aged 45-84 free of clinical CVD and treated diabetes (n=6,110), self-identified White, Black, Hispanic or Chinese",
+    "geography": "United States (6 MESA field centers)",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "CAC Score Reference Values",
+      "publisher": "MESA Coordinating Center, University of Washington (Multi-Ethnic Study of Atherosclerosis)",
+      "date": "accessed 2026-12-01",
+      "url": "https://mesa-nhlbi.org/node/51"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-002",
+    "sentence": "MESA's reference values apply only to adults aged 45 to 84 who identify as White, African-American, Hispanic or Chinese, and come from participants free of clinical cardiovascular disease and treated diabetes (MESA Coordinating Center).",
+    "quote": "These reference values are based on participants in the MESA study who were free of clinical cardiovascular disease and treated diabetes at baseline. These participants were between 45-84 years of age, and identified themselves as White, African-American, Hispanic, or Chinese. The current tool is thus applicable only for these four race/ethnicity categories and within this age range.",
+    "locator": "mesa-nhlbi.org/node/51, para 2",
+    "data_year": "MESA visit 1, 2000-2002; published 2006",
+    "population": "MESA baseline participants aged 45-84 free of clinical CVD and treated diabetes (n=6,110), self-identified White, Black, Hispanic or Chinese",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "CAC Score Reference Values",
+      "publisher": "MESA Coordinating Center, University of Washington (Multi-Ethnic Study of Atherosclerosis)",
+      "date": "accessed 2026-12-01",
+      "url": "https://mesa-nhlbi.org/node/51"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-003",
+    "sentence": "MESA states that a percentile shows whether a score is high relative to people of the same age, sex and race, and cannot by itself be used to conclude that a patient is high risk (MESA Coordinating Center).",
+    "quote": "At this time, the risk associated with a particular calcium score is unknown. Thus, the information in this tool cannot necessarily be used to conclude that a patient is \"high risk\", but can indicate whether they have a high calcium score relative to others with the same age, gender, and race/ethnicity.",
+    "locator": "mesa-nhlbi.org/node/51, para 3",
+    "data_year": "MESA visit 1, 2000-2002; published 2006",
+    "population": "MESA baseline participants aged 45-84 free of clinical CVD and treated diabetes (n=6,110), self-identified White, Black, Hispanic or Chinese",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "CAC Score Reference Values",
+      "publisher": "MESA Coordinating Center, University of Washington (Multi-Ethnic Study of Atherosclerosis)",
+      "date": "accessed 2026-12-01",
+      "url": "https://mesa-nhlbi.org/node/51"
+    },
+    "caveat": "Page wording predates later MESA outcome papers; quote as MESA's own stated limit of the tool."
+  },
+  {
+    "id": "cac-pct-004",
+    "sentence": "The MESA percentiles were built from 6,110 participants (53% women, average age 62), with treated diabetics excluded, using nonparametric techniques (McClelland et al., Circulation 2006).",
+    "quote": "The percentiles of the CAC distribution were estimated with nonparametric techniques. Treated diabetics were excluded from analysis. There were 6110 included in the analysis, with 53% female and an average age of 62 years.",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "MESA visit 1, 2000-2002; published 2006",
+    "population": "MESA baseline participants aged 45-84 free of clinical CVD and treated diabetes (n=6,110), self-identified White, Black, Hispanic or Chinese",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of coronary artery calcium by race, gender, and age: results from the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (McClelland RL et al.)",
+      "date": "2006-01-03",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.105.580696"
+    },
+    "caveat": "Full text paywalled; abstract only was read."
+  },
+  {
+    "id": "cac-pct-005",
+    "sentence": "In MESA, men had more calcium than women, and both the amount and the prevalence of calcium rose steadily with age (McClelland et al., Circulation 2006).",
+    "quote": "Men had greater calcium levels than women, and calcium amount and prevalence were steadily higher with increasing age.",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "MESA visit 1, 2000-2002; published 2006",
+    "population": "MESA baseline participants aged 45-84 free of clinical CVD and treated diabetes (n=6,110), self-identified White, Black, Hispanic or Chinese",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of coronary artery calcium by race, gender, and age: results from the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (McClelland RL et al.)",
+      "date": "2006-01-03",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.105.580696"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-006",
+    "sentence": "Among MESA women, White women had the highest percentiles and Hispanic women generally the lowest; among men, White men were consistently highest, Hispanic men second, Black men lowest at younger ages and Chinese men lowest at older ages (McClelland et al., Circulation 2006).",
+    "quote": "For women, whites had the highest percentiles and Hispanics generally had the lowest; in the oldest age group, however, Chinese women had the lowest values. Overall, Chinese and black women were intermediate, with their order dependent on age. For men, whites consistently had the highest percentiles, and Hispanics had the second highest. Blacks were lowest at the younger ages, and Chinese were lowest at the older ages.",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "MESA visit 1, 2000-2002; published 2006",
+    "population": "MESA baseline participants aged 45-84 free of clinical CVD and treated diabetes (n=6,110), self-identified White, Black, Hispanic or Chinese",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of coronary artery calcium by race, gender, and age: results from the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (McClelland RL et al.)",
+      "date": "2006-01-03",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.105.580696"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-007",
+    "sentence": "The MESA authors say their percentiles show whether a patient's score is high relative to others of the same age, sex and race/ethnicity without clinical cardiovascular disease or treated diabetes (McClelland et al., Circulation 2006).",
+    "quote": "The information provided here can be used to examine whether a patient has a high CAC score relative to others with the same age, gender, and race/ethnicity who do not have clinical cardiovascular disease or treated diabetes.",
+    "locator": "Abstract, Conclusions",
+    "data_year": "MESA visit 1, 2000-2002; published 2006",
+    "population": "MESA baseline participants aged 45-84 free of clinical CVD and treated diabetes (n=6,110), self-identified White, Black, Hispanic or Chinese",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of coronary artery calcium by race, gender, and age: results from the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (McClelland RL et al.)",
+      "date": "2006-01-03",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.105.580696"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-008",
+    "sentence": "In the full MESA baseline cohort of 6,814 adults aged 45 to 84, the share of men with any coronary calcium (Agatston score above 0) was 70.4% in White, 52.1% in Black, 56.5% in Hispanic and 59.2% in Chinese men (Bild et al., Circulation 2005).",
+    "quote": "we measured coronary calcification in 6814 white, black, Hispanic, and Chinese men and women aged 45 to 84 years with no clinical cardiovascular disease who participated in the Multi-Ethnic Study of Atherosclerosis (MESA). The prevalence of coronary calcification (Agatston score >0) in these 4 ethnic groups was 70.4%, 52.1%, 56.5%, and 59.2%, respectively, in men",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "MESA visit 1, 2000-2002; published 2005",
+    "population": "6,814 MESA participants aged 45-84 without clinical CVD (diabetics included)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Ethnic differences in coronary calcification: the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (Bild DE et al.)",
+      "date": "2005-03-15",
+      "url": "https://doi.org/10.1161/01.CIR.0000157730.94423.4B"
+    },
+    "caveat": "Full cohort incl. diabetics, so not identical to the 6,110 used for the percentiles. Source reports CAC>0, not CAC=0."
+  },
+  {
+    "id": "cac-pct-009",
+    "sentence": "Among MESA women aged 45 to 84, the share with any coronary calcium was 44.6% in White, 36.5% in Black, 34.9% in Hispanic and 41.9% in Chinese women (Bild et al., Circulation 2005).",
+    "quote": "The prevalence of coronary calcification (Agatston score >0) in these 4 ethnic groups was 70.4%, 52.1%, 56.5%, and 59.2%, respectively, in men (P<0.001) and 44.6%, 36.5%, 34.9%, and 41.9%, respectively, (P<0.001) in women.",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "MESA visit 1, 2000-2002; published 2005",
+    "population": "6,814 MESA participants aged 45-84 without clinical CVD (diabetics included)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Ethnic differences in coronary calcification: the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (Bild DE et al.)",
+      "date": "2005-03-15",
+      "url": "https://doi.org/10.1161/01.CIR.0000157730.94423.4B"
+    },
+    "caveat": "Group order in source: white, black, Hispanic, Chinese."
+  },
+  {
+    "id": "cac-pct-010",
+    "sentence": "After adjusting for risk factors, Black adults in MESA were 0.78 times as likely as White adults to have any coronary calcium, Hispanic adults 0.85 times and Chinese adults 0.92 times (Bild et al., Circulation 2005).",
+    "quote": "compared with whites, the relative risks for having coronary calcification were 0.78 (95% CI 0.74 to 0.82) in blacks, 0.85 (95% CI 0.79 to 0.91) in Hispanics, and 0.92 (95% CI 0.85 to 0.99) in Chinese.",
+    "locator": "Abstract, Methods and Results",
+    "data_year": "MESA visit 1, 2000-2002; published 2005",
+    "population": "6,814 MESA participants aged 45-84",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Ethnic differences in coronary calcification: the Multi-Ethnic Study of Atherosclerosis (MESA)",
+      "publisher": "Circulation (Bild DE et al.)",
+      "date": "2005-03-15",
+      "url": "https://doi.org/10.1161/01.CIR.0000157730.94423.4B"
+    },
+    "caveat": "Adjusted for age, education, lipids, BMI, smoking, diabetes, hypertension, cholesterol treatment, gender and scanning center."
+  },
+  {
+    "id": "cac-pct-011",
+    "sentence": "Among 19,725 Black and White adults aged 30 to 45 without known heart disease, 26% of White men, 16% of Black men, 10% of White women and 7% of Black women had any coronary calcium (Javaid et al., JACC 2022).",
+    "quote": "The prevalence of CAC >0 was 26% among White males, 16% among Black males, 10% among White females, and 7% among Black females.",
+    "locator": "Abstract, Results",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": "Pooled cohort includes referral-based clinical populations (CAC Consortium, Walter Reed)."
+  },
+  {
+    "id": "cac-pct-012",
+    "sentence": "In adults aged 30 to 45, any coronary calcium placed every woman above the 90th percentile for her age, sex and race; for men, any calcium reached the 90th percentile at age 34 in White men and at age 37 in Black men (Javaid et al., JACC 2022).",
+    "quote": "CAC >0 automatically placed all females at >90th percentile. CAC >0 placed White males at the 90th percentile at age 34 years compared with Black males at age 37 years.",
+    "locator": "Abstract, Results",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-013",
+    "sentence": "Overall, 21% of the 30-to-45-year-olds had any coronary calcium: 8% scored 1-10, 9% scored 11-100 and 3% scored above 100 (Javaid et al., JACC 2022).",
+    "quote": "The overall prevalence of any CAC was 21% with 8%, 9%, and 3% having scores of 1–10, 11–100, and >100 AU, respectively.",
+    "locator": "Results para 2",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": "Author manuscript wording (PMC)."
+  },
+  {
+    "id": "cac-pct-014",
+    "sentence": "In the 30-to-45 study, the 75th percentile score was 0 in every sex and race group except White men approaching their mid-40s (Javaid et al., JACC 2022).",
+    "quote": "the 75th percentile for all subjects in our study was 0 except for White males approaching their mid 40s",
+    "locator": "Discussion, Utility of Percentiles para 3",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-015",
+    "sentence": "At age 45, the young-adult study put the 90th percentile at 38 for Black men and 55 for White men, against 16 and 36 in MESA (Javaid et al., JACC 2022).",
+    "quote": "The 90th percentile value for CAC at age 45 in MESA vs. the present study was 16 vs. 38 AU for Black males and 36 vs. 55 AU for White males, respectively.",
+    "locator": "Discussion, Generalizability para 2",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022; MESA comparison 2000-2002",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third); compared with MESA (McClelland 2006)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": "MESA values here are reported second-hand by Javaid et al., not from the MESA paper itself."
+  },
+  {
+    "id": "cac-pct-016",
+    "sentence": "At age 45, the young-adult study estimated that 9% of Black women, 9% of White women, 23% of Black men and 32% of White men had any calcium, compared with 8%, 7%, 19% and 25% in MESA (Javaid et al., JACC 2022).",
+    "quote": "At age 45, where the present percentile estimates end and MESA estimates begin, our prevalence estimates of CAC >0 (9% for Black females, 9% for White females, 23% for Black males, 32% for White males) were similar to MESA (8% for Black females, 7% for White females, 19% for Black males, 25% for White males).",
+    "locator": "Discussion, Generalizability para 2",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022; MESA comparison 2000-2002",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": "MESA values reported second-hand."
+  },
+  {
+    "id": "cac-pct-017",
+    "sentence": "A 45-year-old White man with a score of 40 sits at the 87th percentile in the young-adult calculator and the 90th in MESA's, a gap the authors call likely of negligible clinical importance (Javaid et al., JACC 2022).",
+    "quote": "However, these minor differences likely have negligible clinical implications. For a 45-year old White male with a CAC score of 40, our percentile calculator places him at the 87th percentile while MESA places him at the 90th percentile.",
+    "locator": "Discussion, Generalizability para 3",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "B",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": "Useful as a validation test case for both models."
+  },
+  {
+    "id": "cac-pct-018",
+    "sentence": "The young-adult authors write that percentiles cannot by themselves show a patient's absolute risk but show how high a score is relative to people of the same age, sex and race (Javaid et al., JACC 2022).",
+    "quote": "Percentile scores cannot necessarily be used to conclude a patient’s absolute risk, but they do provide context as to what constitutes a high CAC score in an individual relative to others of the same age, sex, and race (i.e. relative risk).",
+    "locator": "Discussion, Utility of Percentiles para 2",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-019",
+    "sentence": "The young-adult percentiles cover only Black and White adults: there were too few Hispanic, East Asian, South Asian, Native American or other participants (Javaid et al., JACC 2022).",
+    "quote": "We did not have enough data to calculate percentiles for Hispanic, East Asian, South Asian, Native American, or other racial/ethnic groups",
+    "locator": "Limitations",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-020",
+    "sentence": "In the young-adult study's own example, a 36-year-old White man with a score of just 8 was at the 91st percentile for his age, sex and race (Javaid et al., JACC 2022).",
+    "quote": "Online CAC Percentile Calculator with example 36-year-old White male patient Despite having a low absolute CAC score of 8, he is at the 91st percentile compared to his age-sex-race matched peers.",
+    "locator": "Central Illustration legend",
+    "data_year": "CAC exams 1992-2011 (Walter Reed 1997-2009; CAC Consortium 1992-2011; CARDIA from 1995-2001); published 2022",
+    "population": "19,725 asymptomatic Black and White adults aged 30-45 without known ASCVD, pooled from CARDIA, the CAC Consortium and the Walter Reed Cohort (each cohort weighted to one third)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Distribution of Coronary Artery Calcium by Age, Sex, and Race Among Patients 30-45 Years Old",
+      "publisher": "Journal of the American College of Cardiology (Javaid A et al.)",
+      "date": "2022-05-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179003/"
+    },
+    "caveat": "Validation test case."
+  },
+  {
+    "id": "cac-pct-021",
+    "sentence": "Among 2,886 adults aged 75 and older without coronary heart disease, 11% had a calcium score of 0, and most (62.5%) scored above 100 (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "In community-dwelling adults aged ≥75 years free of clinical coronary heart disease, the prevalence of zero CAC was 11%, and CAC >100 as a threshold for high ASCVD risk would categorize most of this older population as high risk. ... Regardless of sex and race, most participants had CAC>100 (62.5%).",
+    "locator": "Abstract, Results and Conclusions",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States (ARIC: 4 communities; MESA: 6 communities)",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-022",
+    "sentence": "In adults aged 75 and older, a score of 0 was found in 4% of White men, 13% of Black men, 14% of White women and 18% of Black women (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "The prevalence of zero CAC was lowest in White males (4%), followed by Black males (13%), White females (14%), and highest in Black females (18%).",
+    "locator": "Abstract, Results",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-023",
+    "sentence": "By age 90, more than 95% of older adults in every sex and race group had some coronary calcium (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "by age 90, the prevalence of any CAC was over 95% across all sex-race groups.",
+    "locator": "Results, Absolute CAC Scores",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-024",
+    "sentence": "The 75th-percentile score at ages 75 and 85 was 180 and 636 in Black women, 320 and 592 in White women, 373 and 874 in Black men, and 789 and 1,575 in White men (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "The respective 75th percentile CAC scores at ages 75 and 85 were 180 and 636 in Black females, 320 and 592 in White females, 373 and 874 in Black males, and 789 and 1,575 in White males",
+    "locator": "Results, CAC Percentiles para 1",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": "Only these two ages are printed in text; full curves are in Figure 2 (graph only)."
+  },
+  {
+    "id": "cac-pct-025",
+    "sentence": "For a 75-year-old Black woman, the 75th percentile was a score of 180 in the newer ARIC-MESA data versus 138 in the original MESA data (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "For example, the 75th percentile for Black females age 75 years was 180 in ARIC-MESA versus 138 in MESA visit 1.",
+    "locator": "Results, ARIC-MESA vs MESA 2000-2002",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023; MESA visit 1 2000-2002",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": "138 is a MESA visit-1 value reported second-hand."
+  },
+  {
+    "id": "cac-pct-026",
+    "sentence": "Original MESA percentiles for ages 75 to 84 rested on only 208 Black and 368 White participants, and none existed for people 85 and older (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "However, current CAC percentiles for adults aged 75–84 years are based on data from only 208 Black and 368 White MESA participants. Moreover, current data on demographic-specific CAC percentiles for the growing population of adults 85-and-older are lacking.",
+    "locator": "Introduction para 2",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-027",
+    "sentence": "For an 80-year-old White man, a score of 2,000 is the 83rd percentile in the original MESA data but the 90th in ARIC-MESA, and a score of 400 drops from the 50th to the 39th percentile (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "For example, for an 80-year-old White male, a CAC of 2000 would place him at an 83th percentile according to MESA visit 1 data, but he would now be at the 90th percentile. On the other hand, an 80-year-old White male with CAC 400 would move down from a MESA visit 1 50th percentile to a 39th percentile from our updated study.",
+    "locator": "Discussion para 4",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": "Validation test cases for both MESA and ARIC-MESA models."
+  },
+  {
+    "id": "cac-pct-028",
+    "sentence": "The older-adult authors advise clinicians to use their 75th-percentile values, not the original MESA ones, for Black adults aged 75 and older (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "Thus, for Black adults age 75-and-older, clinicians should consider referring to CAC scores corresponding to the 75th percentile from this study, rather than from MESA visit 1.",
+    "locator": "Discussion para 3",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": "59% of Black participants were from Jackson, Mississippi."
+  },
+  {
+    "id": "cac-pct-029",
+    "sentence": "In adults 75 and older, the 75th-percentile score exceeded 1,000 at most ages in White men but mostly ranged from 180 to 1,000 in the other three sex and race groups (Wang et al., Circ Cardiovasc Imaging 2023).",
+    "quote": "The CAC score corresponding to the 75th percentile exceeded 1,000 in White males across most age ranges above 75 years (gold line in Figure 2D) but mostly resided within the range of 180 to 1,000 in the other three race-sex categories (gold line in Figure 2A–C).",
+    "locator": "Results, CAC Percentiles para 1",
+    "data_year": "ARIC visit 7 2018-2019; MESA visit 5 2010-2011; published 2023",
+    "population": "2,886 Black and White adults aged >=75 without clinical CHD: ARIC visit 7 (n=2,217) and MESA visit 5 (n=669)",
+    "geography": "United States",
+    "method": "cohort",
+    "tier": "A",
+    "source": {
+      "title": "Defining Demographic-specific Coronary Artery Calcium Percentiles in the Population Aged >=75: The ARIC Study and MESA",
+      "publisher": "Circulation: Cardiovascular Imaging (Wang FM et al.)",
+      "date": "2023-09-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721116/"
+    },
+    "caveat": ""
+  },
+  {
+    "id": "cac-pct-030",
+    "sentence": "The 2019 ACC/AHA primary prevention guideline says that for intermediate-risk adults (and selected borderline-risk adults), a calcium score of 100 or higher, or at the 75th percentile or higher, makes it reasonable to start a statin (class IIa).",
+    "quote": "7. In intermediate-risk (≥7.5% to <20% 10-year ASCVD risk) adults or selected borderline-risk (5% to <7.5% 10-year ASCVD risk) adults in whom a coronary artery calcium score is measured for the purpose of making a treatment decision, AND ... If the coronary artery calcium score is zero, it is reasonable to withhold statin therapy and reassess in 5 to 10 years, as long as higher-risk conditions are absent (e.g., diabetes, family history of premature CHD, cigarette smoking); ... If coronary artery calcium score is 1 to 99, it is reasonable to initiate statin therapy for patients ≥55 years of age; ... If coronary artery calcium score is 100 or higher or in the 75th percentile or higher, it is reasonable to initiate statin therapy",
+    "locator": "Section 4.4 (Adults with High Blood Cholesterol) recommendation 7, COR IIa, LOE B-NR (Executive Summary)",
+    "data_year": "Guideline published 2019",
+    "population": "Adults 40-75 at intermediate (7.5% to <20%) or selected borderline (5% to <7.5%) 10-year ASCVD risk",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "A",
+    "source": {
+      "title": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: Executive Summary",
+      "publisher": "Circulation (Arnett DK et al.), ACC/AHA Task Force on Clinical Practice Guidelines",
+      "date": "2019-03-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8351755/"
+    },
+    "caveat": "Read from PMC8351755 (Executive Summary); the full guideline PMC7734661 is PDF-only and could not be fetched. COR/LOE read from table column order."
+  },
+  {
+    "id": "cac-pct-031",
+    "sentence": "The 2018 AHA/ACC cholesterol guideline says that for any patient whose calcium score is 100 or more, or at or above the 75th percentile, statin therapy is indicated unless the clinician-patient risk discussion decides otherwise.",
+    "quote": "For any patient, if the CAC score is ≥100 Agatston units or ≥75th percentile, statin therapy is indicated unless otherwise deferred by the outcome of clinician–patient risk discussion.",
+    "locator": "Top 10 Take-Home Messages, No. 9 (Executive Summary)",
+    "data_year": "Guideline published 2018",
+    "population": "Adults 40-75 without diabetes, LDL-C 70-189 mg/dL, 10-year ASCVD risk 7.5%-19.9%, statin decision uncertain",
+    "geography": "United States",
+    "method": "guideline",
+    "tier": "A",
+    "source": {
+      "title": "2018 AHA/ACC/AACVPR/AAPA/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Blood Cholesterol: Executive Summary",
+      "publisher": "Circulation (Grundy SM et al.), AHA/ACC",
+      "date": "2018-11-10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403606/"
+    },
+    "caveat": ""
+  }
+]

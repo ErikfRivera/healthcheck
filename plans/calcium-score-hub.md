@@ -1,6 +1,10 @@
 # Calcium Score Hub: build plan
 
-**Status:** Proposal, 2026-12-01. Nothing in this plan is built yet.
+**Status:** 2026-12-01. Phase 1 partly built as drafts (noindexed): `/calcium-score/`, `/zero/`, `/high/`,
+`/life-expectancy/`, `/treatment/`. **Blocked:** the percentile calculator and the by-age, average-60 and average-70
+pages. Research found that MESA's 45–84 reference percentiles are not published as tables or equations, the 75+
+percentiles exist only as a figure, and the 30–45 tables need reuse clearance (see `research/calcium-score/README.md`).
+Next step: request the data or permission from the MESA Coordinating Center and the 30–45 and 75+ authors.
 **Goal:** Make healthcheck.org the most useful source on the web for anyone who is getting, or has just got, a coronary
 artery calcium (CAC) score. Win on work nobody else has done, not on word count.
 

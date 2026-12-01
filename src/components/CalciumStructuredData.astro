@@ -3,8 +3,7 @@
  * JSON-LD for a calcium score hub page: Organization and WebSite (shared
  * @ids), MedicalWebPage about coronary artery calcium scoring with its
  * citations, reviewedBy/lastReviewed only once a reviewer has signed off,
- * BreadcrumbList, FAQPage, and WebApplication when the page has the
- * calculator.
+ * BreadcrumbList and FAQPage.
  */
 import type { CalciumPage, Source } from '../data/calcium/types';
 import { site, footer, calciumCopy } from '../data/site';
@@ -25,7 +24,6 @@ const hubUrl = new URL(calciumCopy.hubPath, origin).href;
 const orgId = new URL('#organization', origin).href;
 const siteId = new URL('#website', origin).href;
 const reviewer = page.reviewedBy && reviewers[page.reviewedBy.reviewer];
-const hasCalculator = page.sections.some((s) => s.blocks.some((b) => b.type === 'calculator'));
 
 const graph = {
   '@context': 'https://schema.org',
@@ -79,20 +77,6 @@ const graph = {
             '@type': 'FAQPage',
             '@id': `${url}#faq`,
             mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripCites(f.a) } })),
-          },
-        ]
-      : []),
-    ...(hasCalculator
-      ? [
-          {
-            '@type': 'WebApplication',
-            '@id': `${url}#calculator`,
-            name: 'Calcium score percentile calculator',
-            applicationCategory: 'HealthApplication',
-            operatingSystem: 'Any',
-            isAccessibleForFree: true,
-            url: `${url}#calculator`,
-            publisher: { '@id': orgId },
           },
         ]
       : []),

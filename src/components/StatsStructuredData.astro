@@ -1,0 +1,117 @@
+---
+/**
+ * JSON-LD for a statistics page, built from the page's data so the markup
+ * can never say something the visible page does not.
+ *
+ * Graph: Organization and WebSite (shared @ids with the homepage), the
+ * WebPage, an Article with dates and its citations, a Dataset describing
+ * the downloadable CSV (eligible for Google Dataset Search), a
+ * BreadcrumbList and a FAQPage. No reviewedBy until a medical reviewer has
+ * actually read the page.
+ */
+import type { StatsPage } from '../data/statistics/types';
+import { site, footer, statsCopy } from '../data/site';
+import { siteSummary } from '../utils/markdown';
+import { stripCites } from '../utils/cite';
+
+interface Props {
+  page: StatsPage;
+}
+
+const { page } = Astro.props;
+const origin = Astro.site?.href ?? '/';
+const pageUrl = new URL(`/${page.slug}/`, origin).href;
+const csvUrl = new URL(`/${page.slug}.csv`, origin).href;
+const orgId = new URL('#organization', origin).href;
+const siteId = new URL('#website', origin).href;
+const pageId = `${pageUrl}#webpage`;
+
+const years = page.facts
+  .flatMap((f) => f.dataYear.match(/\d{4}/g) ?? [])
+  .map(Number)
+  .sort((a, b) => a - b);
+const temporal = years.length ? `${years[0]}/${years.at(-1)}` : undefined;
+const firstPublished = page.changelog.at(-1)?.date ?? page.updated;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: site.name,
+      url: origin,
+      logo: new URL('/favicon.svg', origin).href,
+      description: siteSummary,
+      disambiguatingDescription: footer.disclaimer,
+    },
+    { '@type': 'WebSite', '@id': siteId, name: site.name, url: origin, publisher: { '@id': orgId } },
+    {
+      '@type': 'WebPage',
+      '@id': pageId,
+      url: pageUrl,
+      name: page.title,
+      description: page.metaDescription,
+      isPartOf: { '@id': siteId },
+      inLanguage: 'en-US',
+      dateModified: page.updated,
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      mainEntity: { '@id': `${pageUrl}#article` },
+    },
+    {
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: page.title,
+      description: stripCites(page.intro),
+      url: pageUrl,
+      mainEntityOfPage: { '@id': pageId },
+      datePublished: firstPublished,
+      dateModified: page.updated,
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      about: { '@type': 'MedicalCondition', ...page.about },
+      citation: page.sources.map((s) => ({
+        '@type': 'CreativeWork',
+        name: s.title,
+        url: s.url,
+        publisher: { '@type': 'Organization', name: s.publisher },
+      })),
+      isBasedOn: { '@id': `${pageUrl}#dataset` },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${pageUrl}#dataset`,
+      name: `${page.title}: verified statistics database`,
+      description: `${stripCites(page.intro)} ${statsCopy.downloadNote.trim()}`.slice(0, 5000),
+      url: pageUrl,
+      creator: { '@id': orgId },
+      dateModified: page.updated,
+      isAccessibleForFree: true,
+      keywords: [page.keyword, page.about.name, ...(page.about.alternateName ? [page.about.alternateName] : [])],
+      ...(temporal && { temporalCoverage: temporal }),
+      spatialCoverage: 'United States',
+      variableMeasured: page.themes.map((t) => t.heading),
+      distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: csvUrl }],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: statsCopy.breadcrumb.home, item: origin },
+        { '@type': 'ListItem', position: 2, name: page.title, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: page.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: stripCites(f.a) },
+      })),
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

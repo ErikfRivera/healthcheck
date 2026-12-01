@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { scans } from './src/data/scans/index.ts';
 import { cities, floridaUpdated } from './src/data/locations/index.ts';
+import { statsPages } from './src/data/statistics/index.ts';
 
 const site = 'https://www.healthcheck.org';
 
@@ -22,6 +23,8 @@ for (const s of scans) lastmod.set(`${site}/scans/${s.slug}/`, s.updated);
 // The Florida MRI hub moves with the newest of its own content and its cities.
 lastmod.set(`${site}/fl/mri/`, floridaUpdated);
 for (const c of cities) lastmod.set(`${site}/fl/mri/${c.slug}/`, c.updated);
+// Statistics pages move only when their data is reviewed.
+for (const p of statsPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
 
 export default defineConfig({
   site,

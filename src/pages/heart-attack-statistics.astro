@@ -1,0 +1,56 @@
+---
+/**
+ * /heart-attack-statistics/: rendered from src/data/statistics/heart-attack.ts
+ * by StatsArticle, which runs the integrity check first.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StatsArticle from '../components/StatsArticle.astro';
+import StatsStructuredData from '../components/StatsStructuredData.astro';
+import { site, statsCopy } from '../data/site';
+import { heartAttackStatistics as page } from '../data/statistics';
+---
+
+<Base title={`${page.title} — ${site.name}`} description={page.metaDescription} mdPath={`/${page.slug}.md`} modified={page.updated}>
+  <StatsStructuredData slot="head" page={page} />
+  <Nav />
+  <main id="main">
+    <div class="page">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">{statsCopy.breadcrumb.home}</a></li>
+          <li aria-current="page">{page.title}</li>
+        </ol>
+      </nav>
+      <StatsArticle page={page} />
+      <hr class="rule" />
+      <SiteFooter />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .crumbs {
+    padding: 28px 0 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-70);
+  }
+  .crumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--ink-64);
+  }
+  .crumbs a {
+    color: inherit;
+  }
+</style>

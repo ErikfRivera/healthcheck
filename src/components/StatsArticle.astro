@@ -1,0 +1,550 @@
+---
+/**
+ * A "<topic> statistics" page, rendered from one StatsPage object
+ * (src/data/statistics/). Structure follows the stats SOP in README.md:
+ * bottom line first, key statistics, a table of contents, question-led
+ * sections with one self-contained sentence per stat (each with its own
+ * anchor), charts with source lines and data tables, why the numbers
+ * disagree, traced myths, methodology, cite/download, FAQ, sources and a
+ * public changelog. The integrity check runs before anything renders.
+ */
+import type { StatsPage, StatLine } from '../data/statistics/types';
+import BarChart from './BarChart.astro';
+import { citeHtml, sourceIndex } from '../utils/cite';
+import { checkStatsPage } from '../utils/statsCheck';
+import { statsCopy } from '../data/site';
+
+interface Props {
+  page: StatsPage;
+}
+
+const { page } = Astro.props;
+checkStatsPage(page);
+
+const n = sourceIndex(page);
+const cite = (text: string) => citeHtml(text, n);
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const fmtMonth = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+
+const allStats: StatLine[] = page.themes.flatMap((t) => t.stats);
+const byId = new Map(allStats.map((s) => [s.id, s]));
+const keyStats = page.keyStats.map((id) => byId.get(id)!);
+const factById = new Map(page.facts.map((f) => [f.id, f]));
+const tierOf = (s: StatLine) => {
+  const order = ['A', 'B', 'C', 'D'];
+  return s.facts
+    .map((id) => factById.get(id)!.tier)
+    .sort((a, b) => order.indexOf(b) - order.indexOf(a))[0];
+};
+const yearOf = (s: StatLine) => [...new Set(s.facts.map((id) => factById.get(id)!.dataYear))].join('; ');
+
+const pageUrl = new URL(`/${page.slug}/`, Astro.site).href;
+const csvPath = `/${page.slug}.csv`;
+const tierCounts = page.facts.reduce<Record<string, number>>((acc, f) => ((acc[f.tier] = (acc[f.tier] ?? 0) + 1), acc), {});
+const publishers = new Set(page.sources.map((s) => s.publisher)).size;
+const citation = statsCopy.citeLine({ title: page.title, updated: fmtMonth(page.updated), url: pageUrl });
+const apa = statsCopy.citeApa({ title: page.title, updated: page.updated, url: pageUrl });
+---
+
+<article class="stats-page">
+  <header class="stats-header">
+    <span class="kicker">{statsCopy.kicker}</span>
+    <h1 class="stats-headline">{page.title}</h1>
+    <p class="stats-meta tnum">
+      <time datetime={page.updated}>{statsCopy.updatedLabel} {fmt(page.updated)}</time>
+      <span aria-hidden="true"> · </span>
+      {statsCopy.nextLabel} {fmtMonth(page.nextReview.date)}
+      <span aria-hidden="true"> · </span>
+      <a href="#methodology">{allStats.length} {statsCopy.statsLabel}, {page.sources.length} {statsCopy.sourcesLabel}</a>
+    </p>
+    <p class="stats-reviewer">{statsCopy.reviewNote}</p>
+    <p class="stats-intro" set:html={cite(page.intro)} />
+  </header>
+
+  <section class="key-stats" aria-labelledby="key-statistics">
+    <h2 id="key-statistics">{statsCopy.keyHeading(page.keyword)}</h2>
+    <ol class="key-grid">
+      {
+        keyStats.map((s) => (
+          <li>
+            <a class="key-value tnum" href={`#${s.id}`}>{s.value}</a>
+            <p set:html={cite(s.text)} />
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <nav class="toc" aria-labelledby="toc">
+    <h2 id="toc" class="kicker">{statsCopy.tocLabel}</h2>
+    <ol>
+      {page.themes.map((t) => <li><a href={`#${t.id}`}>{t.heading}</a></li>)}
+      <li><a href="#why-numbers-differ">{statsCopy.conflictsHeading(page.keyword)}</a></li>
+      <li><a href="#myths">{statsCopy.mythsHeading(page.keyword)}</a></li>
+      <li><a href="#methodology">{statsCopy.methodHeading}</a></li>
+      <li><a href="#cite">{statsCopy.citeHeading}</a></li>
+      <li><a href="#faq">{statsCopy.faqHeading}</a></li>
+      <li><a href="#sources">{statsCopy.sourcesHeading}</a></li>
+    </ol>
+  </nav>
+
+  {
+    page.themes.map((t) => (
+      <section class="sec" aria-labelledby={t.id}>
+        <h2 id={t.id}>{t.heading}</h2>
+        <p class="sec-answer" set:html={cite(t.answer)} />
+        <ul class="stat-list">
+          {t.stats.map((s) => (
+            <li id={s.id}>
+              <p set:html={cite(s.text)} />
+              {s.context && <p class="stat-context">{s.context}</p>}
+              <p class="stat-meta tnum">
+                {statsCopy.dataYear} {yearOf(s)} · {statsCopy.tierLabel} {tierOf(s)} ·{' '}
+                <a href={`#${s.id}`} aria-label={`${statsCopy.linkLabel}: ${s.id}`}>{statsCopy.linkLabel}</a>
+              </p>
+            </li>
+          ))}
+        </ul>
+        {t.chart && <BarChart chart={t.chart} citeN={n(t.chart.sourceId)} />}
+        {t.table && (
+          <div class="table-wrap">
+            <table>
+              <caption>
+                {t.table.caption}{' '}
+                <a href={`#src-${n(t.table.sourceId)}`} class="tnum">[{n(t.table.sourceId)}]</a>
+              </caption>
+              <thead>
+                <tr>{t.table.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {t.table.rows.map((r) => (
+                  <tr>{r.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td class="tnum">{cell}</td>))}</tr>
+                ))}
+              </tbody>
+            </table>
+            {t.table.note && <p class="table-note" set:html={cite(t.table.note)} />}
+          </div>
+        )}
+      </section>
+    ))
+  }
+
+  <section class="sec" aria-labelledby="why-numbers-differ">
+    <h2 id="why-numbers-differ">{statsCopy.conflictsHeading(page.keyword)}</h2>
+    {
+      page.conflicts.map((c) => (
+        <div class="conflict" id={c.id}>
+          <h3>{c.question}</h3>
+          {c.body.map((p) => <p set:html={cite(p)} />)}
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="sec" aria-labelledby="myths">
+    <h2 id="myths">{statsCopy.mythsHeading(page.keyword)}</h2>
+    <p>{statsCopy.mythsLead}</p>
+    <div class="myths">
+      {
+        page.myths.map((m) => (
+          <div class="myth" id={m.id}>
+            <h3>“{m.claim}”</h3>
+            <p class="myth-meta">
+              <strong>{statsCopy.verdictLabel}: {m.verdict}.</strong> {statsCopy.repeatedByLabel}: {m.repeatedBy}.
+            </p>
+            <p set:html={cite(m.finding)} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="methodology">
+    <h2 id="methodology">{statsCopy.methodHeading}</h2>
+    {page.methodology.map((p) => <p set:html={cite(p)} />)}
+    <p>
+      {
+        statsCopy.methodCounts({
+          facts: page.facts.length,
+          stats: allStats.length,
+          sources: page.sources.length,
+          publishers,
+          tiers: tierCounts,
+        })
+      }
+    </p>
+    <dl class="tiers">
+      {
+        Object.entries(statsCopy.tiers).map(([tier, def]) => (
+          <div>
+            <dt>{statsCopy.tierLabel} {tier}</dt>
+            <dd>{def}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="sec" aria-labelledby="cite">
+    <h2 id="cite">{statsCopy.citeHeading}</h2>
+    <p>{statsCopy.citeLead}</p>
+    <p class="cite-block"><strong>{statsCopy.attributionLabel}</strong> {citation}</p>
+    <p class="cite-block"><strong>APA</strong> {apa}</p>
+    <p>
+      <a class="btn btn-ghost" href={csvPath} download>{statsCopy.downloadLabel}</a>
+      <span class="stat-meta">{statsCopy.downloadNote}</span>
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="faq">
+    <h2 id="faq">{statsCopy.faqHeading}</h2>
+    <div class="faq-list">
+      {
+        page.faqs.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p set:html={cite(f.a)} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="related">
+    <h2 id="related">{statsCopy.relatedHeading}</h2>
+    <ul class="related">
+      {
+        page.related.map((r) => (
+          <li>
+            <a href={r.href}>{r.label}</a>
+            <span>{r.why}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="sources">
+    <h2 id="sources">{statsCopy.sourcesHeading}</h2>
+    <ol class="sources">
+      {
+        page.sources.map((s, i) => (
+          <li id={`src-${i + 1}`}>
+            <a href={s.url} rel="noopener">{s.title}</a>. {s.publisher}, <span class="tnum">{s.date}</span>.
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="changelog">
+    <h2 id="changelog">{statsCopy.changelogHeading}</h2>
+    <ul class="changelog">
+      {
+        page.changelog.map((c) => (
+          <li>
+            <time class="tnum" datetime={c.date}>{fmt(c.date)}</time> {c.note}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="table-note">{statsCopy.nextReviewLine(fmtMonth(page.nextReview.date), page.nextReview.trigger)}</p>
+  </section>
+</article>
+
+<style>
+  .stats-page {
+    padding: 56px 0 70px;
+    max-width: 72ch;
+  }
+  .stats-headline {
+    font-size: clamp(34px, 4.8vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 12px 0 0 -0.058em;
+  }
+  .stats-meta,
+  .stats-reviewer {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-70);
+    margin: 12px 0 0;
+  }
+  .stats-reviewer {
+    margin-top: 6px;
+  }
+  .stats-meta a {
+    color: inherit;
+  }
+  .stats-intro {
+    font-size: 19px;
+    line-height: 30px;
+    margin: 24px 0 0;
+    max-width: 62ch;
+  }
+
+  .key-stats {
+    margin-top: 48px;
+  }
+  .key-stats h2,
+  .sec h2 {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .key-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    background: var(--color-divider);
+    border: 1px solid var(--color-divider);
+  }
+  .key-grid li {
+    background: var(--color-bg);
+    padding: 18px 16px 18px;
+  }
+  .key-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 44px;
+    letter-spacing: -0.015em;
+    margin-left: -0.045em;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  .key-grid p {
+    margin: 6px 0 0;
+    font-size: 14.5px;
+    line-height: 22px;
+    color: var(--ink-78);
+  }
+
+  .toc {
+    margin-top: 48px;
+    padding: 24px 0;
+    border-top: var(--rule) solid var(--color-divider);
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .sec {
+    padding: 48px 0 0;
+  }
+  .sec h3 {
+    font-size: 19px;
+    line-height: 26px;
+    margin: 0 0 8px;
+  }
+  .sec p {
+    font-size: 15.5px;
+    line-height: 27px;
+    color: var(--ink-78);
+    margin: 0 0 14px;
+    max-width: 68ch;
+  }
+  .sec .sec-answer {
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--color-text);
+  }
+
+  .stat-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    max-width: 68ch;
+    border-top: 1px solid var(--color-divider);
+  }
+  .stat-list li {
+    padding: 14px 0 12px;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .stat-list li:target {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  .stat-list p {
+    margin: 0;
+    color: var(--color-text);
+  }
+  .sec .stat-context {
+    margin-top: 6px;
+    color: var(--ink-78);
+    font-size: 14.5px;
+    line-height: 23px;
+  }
+  .stat-meta,
+  .sec .stat-meta {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--ink-70);
+  }
+  .stat-meta a {
+    color: inherit;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 28px 0 0;
+  }
+  table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    line-height: 22px;
+    border-top: var(--rule) solid var(--color-divider);
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  caption {
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 0 0 10px;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  thead th {
+    font-size: 12.5px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--ink-70);
+  }
+  tbody td {
+    color: var(--ink-78);
+  }
+  .table-note {
+    font-size: 14px !important;
+    line-height: 22px !important;
+    color: var(--ink-70) !important;
+    margin-top: 12px !important;
+  }
+
+  .conflict + .conflict,
+  .myth + .myth {
+    margin-top: 28px;
+  }
+  .myth {
+    padding-left: 20px;
+    border-left: var(--rule) solid var(--color-divider);
+  }
+  .myth h3 {
+    font-size: 18px;
+  }
+  .sec .myth-meta {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-70);
+    margin-bottom: 8px;
+  }
+
+  .tiers {
+    margin: 8px 0 0;
+    display: grid;
+    gap: 8px;
+    max-width: 68ch;
+    font-size: 14.5px;
+    line-height: 22px;
+  }
+  .tiers dt {
+    font-weight: 800;
+    display: inline;
+  }
+  .tiers dd {
+    display: inline;
+    margin: 0 0 0 6px;
+    color: var(--ink-78);
+  }
+
+  .sec .cite-block {
+    font-size: 14.5px;
+    line-height: 23px;
+    padding: 12px 14px;
+    background: var(--color-surface);
+    overflow-wrap: anywhere;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 28px;
+    max-width: 68ch;
+  }
+  .faq-list p {
+    margin: 0;
+  }
+
+  .related {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    max-width: 68ch;
+  }
+  .related a {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .related span {
+    display: block;
+    font-size: 14.5px;
+    line-height: 22px;
+    color: var(--ink-78);
+  }
+
+  .sources,
+  .changelog {
+    margin: 0;
+    padding-left: 24px;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-78);
+    overflow-wrap: anywhere;
+  }
+  .changelog time {
+    font-weight: 800;
+    margin-right: 6px;
+  }
+  .sources li:target {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  :global(.cite) {
+    font-size: 0.7em;
+    line-height: 0;
+    margin-left: 2px;
+  }
+  :global(.cite a) {
+    text-decoration: none;
+  }
+</style>

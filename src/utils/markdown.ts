@@ -38,6 +38,7 @@ import {
 import { citeMd, sourceIndex, stripCites } from './cite';
 import { methodFacts } from '../data/scans/types';
 import { reviewers, reviewCopy, type Reviewer } from '../data/reviewers';
+import { statsPages } from '../data/statistics';
 import {
   getLegacyEntries,
   legacyHref,
@@ -92,6 +93,12 @@ export const pages: readonly Page[] = [
     mdPath: cityMdPath(city),
     title: mriCityPage.title(city.city),
     blurb: city.metaDescription,
+  })),
+  ...statsPages.map((p) => ({
+    path: `/${p.slug}/`,
+    mdPath: `/${p.slug}.md`,
+    title: p.title,
+    blurb: p.metaDescription,
   })),
   ...Object.values(reviewers).map((r) => ({
     path: r.path,

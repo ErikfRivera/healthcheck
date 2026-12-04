@@ -9,10 +9,9 @@ import ReviewCard from '../components/hub/ReviewCard.astro';
 import HubSearch from '../components/hub/HubSearch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
-import { hub, ledger, standard, panel } from '../data/homeVariants';
+import { hub, ledger, standard } from '../data/homeVariants';
 import { hubPage as h, useCases, productTypes, toCard } from '../data/reviews/catalog';
 
-const lead = panel[0];
 const count = (u: (typeof useCases)[number]) => ({
   reviewed: u.items.filter((i) => i.status === 'reviewed').length,
   planned: u.items.filter((i) => i.status === 'draft').length,
@@ -49,7 +48,7 @@ const typeCount = (t: string) =>
         <p class="head-trust">
           <span class="mark" />
           <span>
-            {hub.reviewedBy} <a href={lead.path!}>{lead.name}</a> · <span class="tnum">{ledger.reviewed}</span> reviews published ·
+            Reviewed by our <a href="#standard">panel of physicians</a> · <span class="tnum">{ledger.reviewed}</span> reviews published ·
             <span class="tnum">{ledger.sources}</span> sources cited · latest review <span class="tnum">{ledger.latestReviewLabel}</span>
           </span>
         </p>

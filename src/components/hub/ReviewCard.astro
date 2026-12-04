@@ -2,6 +2,8 @@
 /**
  * A review card: typographic thumbnail (no stock photography, BRAND.md §5),
  * product-type kicker, title, two-line dek, and the medical-review line.
+ * The reviewer is named on the review itself, not on the card: reviews are
+ * split across several physicians, so the hub credits the panel.
  * Drafts (PLACEHOLDER content) say so and credit no reviewer.
  */
 import type { Card } from '../../data/reviews/catalog';
@@ -28,8 +30,7 @@ const Tag = c.href ? 'a' : 'div';
         <p class="rc-by">
           <span class="mark" />
           <span>
-            Medically reviewed by <a href={c.review.path}>{c.review.name}, {c.review.credential}</a>
-            <span class="tnum"> · {c.review.date}</span>
+            Medically reviewed<span class="tnum"> · {c.review.date}</span>
           </span>
         </p>
       ) : (

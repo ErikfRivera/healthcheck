@@ -16,6 +16,7 @@
  * Entries with `scan` point at one of the twelve real, reviewed scan pages.
  */
 import { products, type ProductRow } from '../homeVariants';
+import { icon, tones, defaultTone } from './icons';
 
 export type ProductType =
   | 'Preventive scans'
@@ -179,16 +180,27 @@ export interface Card {
   href: string | null;
   title: string;
   kicker: string;
-  /** Top-left of the thumbnail: the scan number or the review format. */
+  /** The review format: Best of, Review or Compared. */
   corner: string;
   thumb: string;
+  /** Line-icon path (icons.ts) and the condition's colors, for the thumbnail. */
+  icon: string;
+  tone: { tint: string; ink: string };
   dek: string;
   review:
     | { kind: 'reviewed'; name: string; credential: string; path: string; date: string }
     | { kind: 'draft' };
 }
 
+/** The condition an entry is filed under; a scan may sit under several, the first wins. */
+const useCaseOf = (item: CatalogItem) =>
+  useCases.find((u) =>
+    u.items.some((i) => (item.status === 'reviewed' ? i.status === 'reviewed' && i.scan === item.scan : i === item)),
+  );
+
 export function toCard(item: CatalogItem): Card {
+  const u = useCaseOf(item);
+  const look = { icon: icon(item.thumb), tone: (u && tones[u.slug]) || defaultTone };
   if (item.status === 'reviewed') {
     const p = products.find((x) => x.slug === item.scan) as ProductRow;
     return {
@@ -196,8 +208,9 @@ export function toCard(item: CatalogItem): Card {
       href: p.href,
       title: p.title,
       kicker: 'Preventive scans',
-      corner: p.num,
+      corner: 'Review',
       thumb: item.thumb,
+      ...look,
       dek: p.copy,
       review: p.reviewer
         ? { kind: 'reviewed', name: p.reviewer.name, credential: p.reviewer.credential, path: p.reviewer.path, date: p.reviewedOn ?? '' }
@@ -211,6 +224,7 @@ export function toCard(item: CatalogItem): Card {
     kicker: item.type,
     corner: item.format,
     thumb: item.thumb,
+    ...look,
     dek: item.dek,
     review: { kind: 'draft' },
   };
@@ -228,10 +242,14 @@ const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(sc
 
 export const hubPage = {
   title: 'HealthCheck Reviews',
+  /** The homepage H1. */
+  headline: 'Honest reviews of the health products you can buy yourself',
   deck: 'Plain, sourced reviews of the health products sold straight to consumers: devices, at-home tests, supplements, footwear and scans. Find what fits your condition, who should skip it, and what it costs.',
   exploreHeading: 'Explore by condition',
+  allLink: (name: string) => `All ${name.toLowerCase()} reviews`,
+  trustLine: 'Every published review is checked by a physician on our review panel and cites its sources.',
   latest: {
-    heading: 'Latest',
+    heading: 'Latest reviews',
     lead: scanCards([['full-body-mri', 'MRI']])[0],
     side: scanCards([
       ['multi-cancer-blood-test', 'Labs'],

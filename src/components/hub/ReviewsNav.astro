@@ -46,22 +46,29 @@ const { current } = Astro.props;
   }
   .subnav-inner {
     display: flex;
-    gap: 24px;
-    align-items: baseline;
-    padding-block: 12px;
+    gap: 6px;
+    align-items: center;
+    padding-block: 10px;
     white-space: nowrap;
   }
   .subnav-label {
-    font-weight: 800;
+    font-weight: 600;
     font-size: 14px;
+    margin-right: 10px;
   }
   .subnav a {
     font-size: 14px;
-    color: var(--ink-78);
+    color: var(--ink-70);
     text-decoration: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
   }
-  .subnav a:hover,
+  .subnav a:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
   .subnav a[aria-current='page'] {
-    color: var(--color-accent);
+    color: var(--color-text);
+    background: var(--color-support-100);
   }
 </style>

@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    HealthCheck.org — design tokens
 
-   Ported from the Modernist design system, with the accent role retuned to
-   the brand crimson (#c8102e). Modernist's own accent (#ec3013) and its
-   secondary accent are not used here — the accent ramp below IS the brand.
+   The editorial system: white paper, a serif for headlines, Inter for text,
+   soft colour fields with rounded corners in place of ruled boxes, a clinic
+   green for links and labels, and the brand crimson kept as the mark.
 
    This file is the single source of truth for color, type, space and
    elevation. See BRAND.md for the rules that govern how they're combined.
@@ -11,10 +11,17 @@
 
 :root {
   /* — ground & ink — */
-  --color-bg: #f3f2f2;
-  --color-surface: #eae9e9;
-  --color-text: #201e1d;
-  --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+  --color-bg: #ffffff;
+  --color-surface: #f7f5f2; /* linen: bands and panels */
+  --color-text: #1b1b1b;
+  --color-divider: #e4e1dc; /* hairlines between sections */
+  --color-line: #cfcac4; /* form edges and table rules that must be seen */
+
+  /* — support: clinic green. Links, labels, the "reviewed" check. — */
+  --color-support: #0f6b5c;
+  --color-support-100: #e3f1f0;
+  --color-support-200: #d6e6e1;
+  --color-support-700: #0b5246;
 
   /* — brand accent: crimson — */
   --color-accent: #c8102e;
@@ -41,17 +48,15 @@
   --color-neutral-900: #2d2b2b;
 
   /* — ink at reduced weight — the three steps used for body copy hierarchy.
-     Expressed as tokens so a section never invents its own percentage.
-     All three clear WCAG AA (4.5:1) on --color-bg; 64% is the floor, since
-     anything lighter than 63% drops below it. Do not add a quieter step. — */
-  --ink-78: color-mix(in srgb, var(--color-text) 78%, transparent); /* 7.55:1 */
-  --ink-70: color-mix(in srgb, var(--color-text) 70%, transparent); /* 5.79:1 */
-  --ink-64: color-mix(in srgb, var(--color-text) 64%, transparent); /* 4.81:1 */
+     Warm greys, all clearing WCAG AA (4.5:1) on white and on linen. — */
+  --ink-78: #3f3c39; /* 10.6:1 */
+  --ink-70: #4a4744; /* 9.0:1 */
+  --ink-64: #6b6763; /* 5.6:1 */
 
   /* — type — */
-  --font-heading: 'Archivo', system-ui, sans-serif;
-  --font-heading-weight: 800;
-  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-heading-weight: 600;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* — space — */
   --space-1: 4px;
@@ -61,11 +66,11 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  /* — radius — the system is square. These exist so component CSS can name
-     the intent; the value stays 0. — */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
+  /* — radius — soft, never pill-shaped except where named. — */
+  --radius-sm: 8px; /* inputs, small chips */
+  --radius-md: 14px; /* thumbnails, panels */
+  --radius-lg: 20px; /* feature panels */
+  --radius-pill: 999px; /* buttons, condition links */
 
   /* — elevation — soft ink-tinted shadows on the light ground. — */
   --shadow-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
@@ -75,5 +80,5 @@
   /* — layout — */
   --page-max: 1200px;
   --page-gutter: clamp(20px, 5vw, 72px);
-  --rule: 2px;
+  --rule: 1px;
 }

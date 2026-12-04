@@ -1,15 +1,25 @@
 ---
 /**
- * Review finder: one ruled instrument, like the current hero finder. Without
- * JS it submits to the comparison page; with JS it opens the chosen review.
+ * Review finder: a rounded field with a pill button. Lists every review by
+ * condition. Without JS it submits to the scans comparison page; with JS it
+ * opens the chosen review.
  */
-import { hub, products } from '../../data/homeVariants';
+import { hub } from '../../data/homeVariants';
+import { useCases, toCard } from '../../data/reviews/catalog';
 ---
 
 <form class="finder hub-search" action={hub.ctaHref} method="get">
   <select class="finder-field hub-search-select" name="review" aria-label={hub.searchPlaceholder}>
     <option value="">{hub.searchPlaceholder}…</option>
-    {products.map((p) => <option value={p.href}>{p.title}</option>)}
+    {
+      useCases.map((u) => (
+        <optgroup label={u.name}>
+          {u.items.map(toCard).map((c) => (
+            <option value={c.href ?? ''}>{c.title}</option>
+          ))}
+        </optgroup>
+      ))
+    }
   </select>
   <button type="submit" class="btn btn-primary finder-submit">{hub.searchCta}</button>
 </form>
@@ -30,29 +40,33 @@ import { hub, products } from '../../data/homeVariants';
   .finder {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--rule);
-    margin-top: 36px;
-    max-width: 640px;
-    border: var(--rule) solid var(--color-divider);
-    background: var(--color-divider);
+    gap: 8px;
+    margin-top: 32px;
+    max-width: 600px;
+    padding: 6px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+  }
+  .finder:focus-within {
+    border-color: var(--color-support);
   }
   .finder-field {
-    height: 52px;
+    height: 44px;
     border: 0;
-    background: var(--color-bg);
+    background: transparent;
     color: var(--color-text);
     font-family: var(--font-body);
-    font-size: 15px;
-    padding: 0 16px;
-    outline-offset: -2px;
-    border-radius: 0;
+    font-size: 16px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
   }
   .hub-search-select {
-    flex: 2 1 260px;
-    min-width: 200px;
+    flex: 2 1 240px;
+    min-width: 0;
   }
   .finder-submit {
-    flex: 1 0 auto;
-    height: 52px;
+    flex: 0 0 auto;
+    height: 44px;
   }
 </style>

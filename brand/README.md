@@ -41,4 +41,4 @@ Rules:
 Open Font License): `pip install fonttools uharfbuzz`, then
 `python3 brand/tools/generate_logo.py Archivo-800.ttf brand/logo`.
 
-The reviews cover is `tools/facebook-cover-reviews.html`, rendered at 1640 × 856 with Archivo 400 and 800 in `tools/font/`.
+The reviews cover is `tools/facebook-cover-reviews.html`, rendered at 1640 × 856. Put Archivo 400 and 800 TTFs (Google Fonts) in `tools/font/` first; they are not committed.

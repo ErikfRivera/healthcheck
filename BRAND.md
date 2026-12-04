@@ -261,8 +261,9 @@ New copy goes in `src/data/`, never inline in a component.
 
 ## 9. Known follow-ups
 
-- **The Facebook covers** (`brand/social/facebook-cover-*.png`) are still in
-  the earlier Archivo, grey-paper style. The profile image uses the new logo.
+- **The earlier Facebook cover** (`brand/social/facebook-cover-1640x856.png`)
+  is still in the Archivo, grey-paper style. The reviews cover and profile
+  image are current.
 - **Self-host Source Serif 4 and Inter.** They load from Google Fonts, which
   costs a third-party connection on first paint.
 - **Older components** (the scan grid, closing band and other pieces of the

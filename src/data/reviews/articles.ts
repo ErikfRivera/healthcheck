@@ -12,7 +12,7 @@
  *   product rankings and no named products: those arrive with the real
  *   review, each with a source.
  * - No reviewer is credited. A draft is never `reviewedBy` anyone.
- * - Every page renders a "sample content" notice, is noindex, and is left
+ * - Every page shows "Medical review: pending", is noindex, and is left
  *   out of the sitemap. Publishing unreviewed placeholder pages for search
  *   is what Google calls scaled content abuse; these exist to show layout.
  */

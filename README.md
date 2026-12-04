@@ -62,7 +62,7 @@ picks table, selection criteria, question-shaped H2s (who it is for, who should
 skip it, when to see a doctor, cost), a visible FAQ mirrored in `FAQPage`
 JSON-LD, the sources it will cite, a breadcrumb and an updated date.
 
-Until a physician has reviewed it, a draft carries a "sample content" notice,
+Until a physician has reviewed it, a draft shows "Medical review: pending",
 names no reviewer (on the page or in JSON-LD), is `noindex`, and is left out of
 the sitemap; so is any condition page that still lists a draft. Publishing
 unreviewed pages in bulk is what Google treats as scaled content abuse, which

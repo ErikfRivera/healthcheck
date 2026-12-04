@@ -12,7 +12,6 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { site } from '../../../data/site';
 import { useCases, toCard } from '../../../data/reviews/catalog';
 import { useCaseIntros } from '../../../data/reviews/articles';
-import { draftNotice } from '../../../data/reviews/drafts';
 
 export const getStaticPaths = (() =>
   useCases.map((useCase) => {
@@ -68,7 +67,6 @@ const graph = {
 
   <main id="main">
     <div class="page">
-      {hasDrafts && <p class="draft-banner"><span class="mark mark--open" />{draftNotice.replace('This review has', 'Some reviews here have').replace('It shows how the finished review', 'They show how finished reviews')}</p>}
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Reviews</a> <span aria-hidden="true">/</span> <span>{useCase.name}</span>
       </nav>
@@ -87,16 +85,6 @@ const graph = {
 </Base>
 
 <style>
-  .draft-banner {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin: 24px 0 0;
-    padding: 12px 0;
-    border-block: var(--rule) solid var(--color-divider);
-    font-size: 14px;
-    color: var(--ink-78);
-  }
   .crumbs {
     margin-top: 28px;
     font-size: 14px;

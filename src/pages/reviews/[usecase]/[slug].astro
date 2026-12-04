@@ -6,7 +6,7 @@
  * question-shaped H2s, visible FAQ, sources, breadcrumb and updated date.
  *
  * Until a physician reviews it the page is noindex, left out of the sitemap,
- * says it is sample content, and its JSON-LD names no reviewer.
+ * shows "Medical review: pending", and its JSON-LD names no reviewer.
  */
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
@@ -16,7 +16,7 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { site } from '../../../data/site';
 import { draftEntries, toCard } from '../../../data/reviews/catalog';
 import { articles } from '../../../data/reviews/articles';
-import { DRAFT_UPDATED, draftNotice } from '../../../data/reviews/drafts';
+import { DRAFT_UPDATED } from '../../../data/reviews/drafts';
 
 export const getStaticPaths = (() =>
   draftEntries.map(({ useCase, item }) => {
@@ -83,7 +83,6 @@ const graph = {
 
   <main id="main">
     <div class="page">
-      <p class="draft-banner"><span class="mark mark--open"></span>{draftNotice}</p>
 
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Reviews</a> <span aria-hidden="true">/</span> <a href={catPath}>{useCase.name}</a>
@@ -199,16 +198,6 @@ const graph = {
 </Base>
 
 <style>
-  .draft-banner {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin: 24px 0 0;
-    padding: 12px 0;
-    border-block: var(--rule) solid var(--color-divider);
-    font-size: 14px;
-    color: var(--ink-78);
-  }
   .crumbs {
     margin-top: 28px;
     font-size: 14px;

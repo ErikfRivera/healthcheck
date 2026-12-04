@@ -1,0 +1,256 @@
+---
+/**
+ * Brand-pitch homepage concept: what HealthCheck is and stands for. No links
+ * to content pages. Copy lives in src/data/pitch.ts.
+ */
+import Base from '../layouts/Base.astro';
+import { site, footer } from '../data/site';
+import { pitch } from '../data/pitch';
+---
+
+<Base title={`${site.name} — ${pitch.hero.headline.join(' ')}`} description={pitch.hero.body} noindex>
+  <nav class="nav">
+    <a class="nav-brand" href="#main">{site.name}</a>
+    <span class="nav-links pitch-links">
+      {pitch.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </span>
+  </nav>
+
+  <main id="main">
+    <div class="page">
+      <section class="hero">
+        <span class="kicker">{pitch.hero.kicker}</span>
+        <h1 class="hero-headline">{pitch.hero.headline.map((l) => <span>{l}</span>)}</h1>
+        <p class="hero-body">{pitch.hero.body}</p>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="problem" id="problem">
+        <div>
+          <span class="kicker">{pitch.problem.kicker}</span>
+          <h2 class="section-head">{pitch.problem.headline}</h2>
+        </div>
+        <div class="problem-list">
+          {
+            pitch.problem.points.map((p) => (
+              <div class="problem-item">
+                <h3 class="item-title">{p.title}</h3>
+                <p class="item-copy">{p.copy}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="what" id="what">
+        <span class="kicker kicker--spaced">{pitch.what.kicker}</span>
+        <div class="what-grid">
+          {
+            pitch.what.steps.map((s, i) => (
+              <div>
+                <p class="step-num tnum">0{i + 1}</p>
+                <h3 class="item-title">{s.title}</h3>
+                <p class="item-copy">{s.copy}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="statement">
+        <p class="statement-text">{pitch.statement}</p>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="believe" id="believe">
+        <span class="kicker kicker--spaced">{pitch.believe.kicker}</span>
+        <ul class="believe-grid">
+          {
+            pitch.believe.principles.map((p) => (
+              <li>
+                <span class="mark" />
+                <p>
+                  <strong>{p.title}</strong> <span>{p.copy}</span>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="audience">
+        <span class="kicker">{pitch.audience.kicker}</span>
+        <h2 class="section-head audience-head">{pitch.audience.headline}</h2>
+        <p class="audience-body">{pitch.audience.body}</p>
+      </section>
+    </div>
+
+    <section class="cta-band">
+      <div class="page">
+        <h2 class="cta-headline">{pitch.closing}</h2>
+      </div>
+    </section>
+
+    <div class="page">
+      <footer class="site-footer">{footer.disclaimer} {footer.copyright}</footer>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .pitch-links {
+    margin-left: auto;
+  }
+
+  .hero {
+    padding: 112px 0 84px;
+  }
+  .hero-headline {
+    font-weight: 800;
+    font-size: clamp(42px, 6.2vw, 84px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 0 -0.058em;
+  }
+  .hero-headline span {
+    display: block;
+  }
+  .hero-body {
+    font-size: 17px;
+    line-height: 28px;
+    max-width: 58ch;
+    margin: 36px 0 0;
+  }
+
+  .section-head {
+    font-size: 32px;
+    line-height: 42px;
+    max-width: 18ch;
+    margin: 0;
+  }
+  .item-title {
+    font-size: 20px;
+    line-height: 28px;
+    margin: 0;
+  }
+  .item-copy {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--ink-78);
+    margin: 10px 0 0;
+  }
+
+  .problem {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 42px clamp(24px, 6vw, 98px);
+    padding: 84px 0;
+  }
+  .problem-list {
+    border-top: var(--rule) solid var(--color-divider);
+  }
+  .problem-item {
+    padding: 24px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+
+  .what {
+    padding: 84px 0;
+  }
+  .what-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 42px clamp(24px, 4vw, 64px);
+  }
+  .step-num {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--color-accent-700);
+    margin: 0 0 14px;
+  }
+
+  .statement {
+    padding: 98px 0;
+  }
+  .statement-text {
+    font-weight: 800;
+    font-size: clamp(34px, 4.2vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    max-width: 18ch;
+    margin: 0 0 0 -0.058em;
+  }
+
+  .believe {
+    padding: 84px 0;
+  }
+  .believe-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px clamp(24px, 4vw, 64px);
+  }
+  .believe-grid li {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .believe-grid p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 26px;
+  }
+  .believe-grid strong {
+    font-weight: 800;
+  }
+  .believe-grid p span {
+    color: var(--ink-78);
+  }
+
+  .audience {
+    padding: 84px 0 98px;
+  }
+  .audience-head {
+    max-width: 24ch;
+  }
+  .audience-body {
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--ink-78);
+    max-width: 52ch;
+    margin: 24px 0 0;
+  }
+
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .cta-band .page {
+    padding-block: 98px;
+  }
+  .cta-headline {
+    font-weight: 800;
+    font-size: clamp(34px, 4.2vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    margin: 0 0 0 -0.058em;
+  }
+
+  .site-footer {
+    padding: 56px 0;
+    font-size: 13px;
+    line-height: 24px;
+    color: var(--ink-70);
+    max-width: 72ch;
+  }
+</style>

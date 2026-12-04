@@ -31,10 +31,14 @@ Rules:
 | --- | --- | --- |
 | `facebook-profile-1080.png` | 1080 × 1080 | Facebook shows it as a circle; the lockup sits inside it. |
 | `facebook-cover-1640x856.png` | 1640 × 856 | Facebook's recommended size. Desktop crops to the middle 1640 × 624 and mobile crops the sides; all text sits inside both. |
+| `facebook-cover-reviews-1640x856.png` | 1640 × 856 | Reviews-hub cover: headline plus review thumbnails by condition. Same safe areas as above. |
 | `facebook-page-preview.png` | — | How the two look together on a desktop page. Not for upload. |
+| `facebook-page-preview-reviews.png` | — | The same, with the reviews cover. Not for upload. |
 
 ## Regenerating
 
 `tools/generate_logo.py` rebuilds the SVGs from Archivo 800 (Google Fonts, SIL
 Open Font License): `pip install fonttools uharfbuzz`, then
 `python3 brand/tools/generate_logo.py Archivo-800.ttf brand/logo`.
+
+The reviews cover is `tools/facebook-cover-reviews.html`, rendered at 1640 × 856 with Archivo 400 and 800 in `tools/font/`.

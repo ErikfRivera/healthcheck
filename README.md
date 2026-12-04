@@ -28,6 +28,8 @@ src/
   data/site.ts          All site copy and configuration — edit content here
   data/scans/<slug>.ts  One file per scan: the full, sourced page content
   data/scans/types.ts   The scan content model, with the writing rules
+  data/reviews/         The reviews hub: catalog.ts (conditions, cards, homepage
+                        copy), articles.ts (SAMPLE draft review content)
   layouts/Base.astro    Document shell, fonts, metadata, social/OG tags
   components/           One component per page section
   pages/                index, /scans/ hub, per-scan pages, SEO/agent endpoints
@@ -45,6 +47,28 @@ page content is in `scans/<slug>.ts`. Text should not be edited inside component
 markup. This extends to the Markdown mirrors: `src/utils/markdown.ts` renders
 the same constants the components do, so the HTML and Markdown versions of a
 page cannot drift apart.
+
+## Reviews hub and draft reviews
+
+The homepage (`src/pages/index.astro`) is the reviews hub: reviews grouped by
+condition, built from `src/data/reviews/catalog.ts`. Each condition has a page
+at `/reviews/<condition>/`, and each planned review has a draft article at
+`/reviews/<condition>/<slug>/`.
+
+Draft articles are **sample content** (`src/data/reviews/articles.ts`) that show
+the layout every finished review follows, built for search and AI answer
+engines: a question-shaped H1, a two-sentence answer first, key takeaways, a
+picks table, selection criteria, question-shaped H2s (who it is for, who should
+skip it, when to see a doctor, cost), a visible FAQ mirrored in `FAQPage`
+JSON-LD, the sources it will cite, a breadcrumb and an updated date.
+
+Until a physician has reviewed it, a draft shows "Medical review: pending",
+names no reviewer (on the page or in JSON-LD), is `noindex`, and is left out of
+the sitemap; so is any condition page that still lists a draft. Publishing
+unreviewed pages in bulk is what Google treats as scaled content abuse, which
+weighs heaviest on health sites. To publish a review: replace the sample
+content with tested picks and sourced claims, add the reviewer, and drop the
+draft status.
 
 ## Scan pages
 

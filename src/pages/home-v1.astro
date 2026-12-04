@@ -1,0 +1,330 @@
+---
+/** Homepage concept 1 — Review desk. See src/data/homeVariants.ts. */
+import Base from '../layouts/Base.astro';
+import HubNav from '../components/hub/HubNav.astro';
+import HubSearch from '../components/hub/HubSearch.astro';
+import HubBand from '../components/hub/HubBand.astro';
+import ReviewPanel from '../components/hub/ReviewPanel.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { variants, ledger, products, categories, standard, hub, panel } from '../data/homeVariants';
+
+const v = variants[0];
+const lead = panel[0];
+const latest = products.slice(0, 8);
+---
+
+<Base title={`Concept ${v.id}: ${v.name} — HealthCheck.org`} description={v.summary} noindex>
+  <HubNav current={v.id} />
+  <main id="main">
+    <div class="page">
+      <section class="hero">
+        <span class="kicker">{v.kicker}</span>
+        <h1 class="hero-headline">{v.headline.map((l) => <span>{l}</span>)}</h1>
+        <p class="hero-body">{v.body}</p>
+        <HubSearch />
+      </section>
+
+      {/* The signed byline: the trust signal sits right under the promise. */}
+      <div class="byline">
+        <span class="mark" />
+        <p>
+          {hub.reviewedBy} <a href={lead.path!}>{lead.name}</a>
+          <span class="byline-sep">·</span> Latest review <span class="tnum">{ledger.latestReviewLabel}</span>
+          <span class="byline-sep">·</span> <span class="tnum">{ledger.reviewed}</span> reviews
+          <span class="byline-sep">·</span> <span class="tnum">{ledger.sources}</span> sources cited
+        </p>
+      </div>
+
+      <section class="latest" id="reviews">
+        <div class="section-head">
+          <span class="kicker">{v.latestKicker}</span>
+          <a class="btn btn-ghost" href={hub.ctaHref}>{hub.allReviews(ledger.products)}</a>
+        </div>
+        <ol class="ledger">
+          {
+            latest.map((p) => (
+              <li class="ledger-row">
+                <span class="ledger-num tnum">{p.num}</span>
+                <div class="ledger-main">
+                  <p class="ledger-cat">{p.category}</p>
+                  <h2 class="ledger-title">
+                    <a href={p.href}>{p.title}</a>
+                  </h2>
+                  <p class="ledger-copy">{p.copy}</p>
+                </div>
+                <div class="ledger-meta">
+                  {p.reviewer && (
+                    <p>
+                      <span class="meta-label">Medically reviewed</span>
+                      {p.reviewer.name}, {p.reviewer.credential}
+                      <br />
+                      <span class="tnum">{p.reviewedOn}</span>
+                    </p>
+                  )}
+                  <p>
+                    <span class="meta-label">Evidence</span>
+                    <span class="tnum">{p.sources}</span> sources · <span class="tnum">{p.guidelines}</span> guidelines
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="standard" id="standard">
+        <span class="kicker kicker--spaced">How we review</span>
+        <div class="standard-grid">
+          {
+            standard.slice(0, 3).map((s, i) => (
+              <div>
+                <p class="standard-num tnum">0{i + 1}</p>
+                <h3 class="standard-title">{s.title}</h3>
+                <p class="standard-copy">{s.copy}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="split" id="reviewers">
+        <div>
+          <span class="kicker">Reviewers</span>
+          <h2 class="split-head">Named, credentialed, and on the page.</h2>
+          <p class="split-body">{hub.reviewScope}</p>
+        </div>
+        <ReviewPanel />
+      </section>
+
+      <hr class="rule" />
+
+      <section class="cats">
+        <span class="kicker kicker--spaced">Categories</span>
+        <ul class="cat-list">
+          {
+            categories.map((c) => (
+              <li class:list={['cat', { 'is-coming': !c.href }]}>
+                {c.href ? <a href={c.href}>{c.name}</a> : <span>{c.name}</span>}
+                <span class="cat-count tnum">{c.count ? `${c.count} reviewed` : hub.comingNote}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <HubBand headline={v.closing} />
+    <div class="page"><SiteFooter /></div>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    padding: 98px 0 56px;
+  }
+  .hero-headline {
+    font-weight: 800;
+    font-size: clamp(42px, 6.2vw, 84px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 0 -0.058em;
+  }
+  .hero-headline span {
+    display: block;
+  }
+  .hero-body {
+    font-size: 17px;
+    line-height: 28px;
+    max-width: 58ch;
+    margin: 36px 0 0;
+  }
+
+  .byline {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-block: var(--rule) solid var(--color-divider);
+  }
+  .byline p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 26px;
+  }
+  .byline a {
+    font-weight: 800;
+    color: var(--color-text);
+  }
+  .byline-sep {
+    color: var(--ink-64);
+    margin: 0 4px;
+  }
+
+  .latest {
+    padding: 84px 0 70px;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .ledger {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    border-top: var(--rule) solid var(--color-divider);
+  }
+  /* Flex-wrap, not a breakpoint: the meta column drops under the copy
+     when the row runs out of room. */
+  .ledger-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px clamp(16px, 3vw, 42px);
+    padding: 28px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .ledger-num {
+    flex: 0 0 36px;
+  }
+  .ledger-main {
+    flex: 3 1 340px;
+  }
+  .ledger-meta {
+    flex: 1 1 200px;
+    max-width: 280px;
+  }
+  .ledger-num {
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 26px;
+  }
+  .ledger-cat,
+  .meta-label {
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+    margin: 0 0 6px;
+  }
+  .ledger-title {
+    font-size: 22px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .ledger-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ledger-title a:hover {
+    color: var(--color-accent);
+  }
+  .ledger-copy {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+    margin: 10px 0 0;
+    max-width: 60ch;
+  }
+  .ledger-meta p {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-78);
+    margin: 0 0 14px;
+  }
+  .ledger-meta .meta-label {
+    color: var(--ink-70);
+    margin-bottom: 2px;
+  }
+
+  .standard {
+    padding: 84px 0;
+  }
+  .standard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 42px clamp(24px, 4vw, 64px);
+  }
+  .standard-num {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--color-accent-700);
+    margin: 0 0 14px;
+  }
+  .standard-title {
+    font-size: 20px;
+    line-height: 28px;
+    margin: 0;
+  }
+  .standard-copy {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--ink-78);
+    margin: 10px 0 0;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 42px clamp(24px, 6vw, 98px);
+    padding: 84px 0;
+  }
+  .split-head {
+    font-size: 32px;
+    line-height: 42px;
+    max-width: 18ch;
+  }
+  .split-body {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--ink-78);
+    max-width: 48ch;
+  }
+
+  .cats {
+    padding: 84px 0 98px;
+  }
+  .cat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--rule);
+    background: var(--color-divider);
+    border: var(--rule) solid var(--color-divider);
+  }
+  .cat {
+    background: var(--color-bg);
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .cat a,
+  .cat > span:first-child {
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .cat a:hover {
+    color: var(--color-accent);
+  }
+  .cat-count {
+    font-size: 13px;
+    color: var(--ink-70);
+    white-space: nowrap;
+  }
+  .is-coming > span:first-child {
+    color: var(--ink-64);
+  }
+</style>

@@ -1,0 +1,436 @@
+---
+/** Homepage concept 4 — Category hub. See src/data/homeVariants.ts. */
+import Base from '../layouts/Base.astro';
+import HubNav from '../components/hub/HubNav.astro';
+import HubSearch from '../components/hub/HubSearch.astro';
+import HubBand from '../components/hub/HubBand.astro';
+import ReviewPanel from '../components/hub/ReviewPanel.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { variants, ledger, products, categories, hub, panel } from '../data/homeVariants';
+
+const v = variants[3];
+const example = products.find((p) => p.slug === 'coronary-calcium-ct') ?? products[0];
+const shelves = categories
+  .filter((c) => c.count > 0)
+  .map((c) => ({ ...c, items: products.filter((p) => p.category === c.name) }));
+---
+
+<Base title={`Concept ${v.id}: ${v.name} — HealthCheck.org`} description={v.summary} noindex>
+  <HubNav current={v.id} />
+  <main id="main">
+    <div class="page">
+      <section class="hero">
+        <span class="kicker">{v.kicker}</span>
+        <h1 class="hero-headline">{v.headline.map((l) => <span>{l}</span>)}</h1>
+        <p class="hero-body">{v.body}</p>
+        <HubSearch />
+      </section>
+
+      <section class="cats" id="reviews">
+        <span class="kicker">{v.categoriesKicker}</span>
+        <ul class="cat-grid">
+          {
+            categories.map((c, i) => (
+              <li class:list={['cat', { 'is-coming': !c.href }]}>
+                <div class="cat-head">
+                  <span class="cat-num tnum">0{i + 1}</span>
+                  <span class:list={['mark', { 'mark--open': !c.href }]} />
+                </div>
+                <h2 class="cat-title">{c.href ? <a href={c.href}>{c.name}</a> : c.name}</h2>
+                <p class="cat-note">{c.note}</p>
+                <p class="cat-count tnum">{c.count ? `${c.count} reviewed` : hub.comingNote}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <hr class="rule" />
+
+      {/* Teaches the visitor what the trust signals on a review mean. */}
+      <section class="anatomy" id="standard">
+        <div>
+          <span class="kicker">{v.anatomyKicker}</span>
+          <h2 class="anatomy-head">Every review shows who checked it, and when.</h2>
+          <ol class="anatomy-list">
+            {
+              v.anatomy.map((a, i) => (
+                <li>
+                  <span class="callout tnum">{i + 1}</span>
+                  <p>
+                    <strong>{a.label}.</strong> <span>{a.copy}</span>
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <figure class="specimen" aria-label="Example review header">
+          <p class="spec-kicker">{example.category}</p>
+          <p class="spec-title">{example.title}</p>
+          <div class="spec-meta">
+            <p>
+              <span class="callout tnum">1</span>
+              <span>{hub.reviewedBy} <strong>{example.reviewer?.name}, {example.reviewer?.credential}</strong></span>
+            </p>
+            <p>
+              <span class="callout tnum">2</span>
+              <span>Reviewed <span class="tnum">{example.reviewedOn}</span></span>
+            </p>
+            <p>
+              <span class="callout tnum">3</span>
+              <span class="tnum">{example.sources} sources · {example.guidelines} guideline positions</span>
+            </p>
+            <p>
+              <span class="callout tnum">4</span>
+              <span>Who should not get a coronary calcium scan?</span>
+            </p>
+          </div>
+          <figcaption><a href={example.href}>Open this review</a></figcaption>
+        </figure>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="shelves">
+        <span class="kicker kicker--spaced">{v.shelvesKicker}</span>
+        {
+          shelves.map((s) => (
+            <div class="shelf">
+              <div class="shelf-head">
+                <h2 class="shelf-title">{s.name}</h2>
+                <span class="shelf-count tnum">{s.items.length} reviewed</span>
+              </div>
+              <ul class="shelf-row">
+                {s.items.map((p) => (
+                  <li>
+                    <a href={p.href}>{p.title}</a>
+                    <span class="tnum">
+                      {p.reviewer ? `${p.reviewer.name}, ${p.reviewer.credential} · ${p.reviewedOn}` : hub.comingNote}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <hr class="rule" />
+
+      <section class="split" id="reviewers">
+        <div>
+          <span class="kicker">Reviewers</span>
+          <h2 class="split-head">The people behind the byline.</h2>
+          <p class="split-body">{hub.reviewScope}</p>
+        </div>
+        <ReviewPanel />
+      </section>
+
+      <hr class="rule" />
+
+      <section class="guides">
+        <span class="kicker kicker--spaced">{v.guidesKicker}</span>
+        <div class="guide-grid">
+          {
+            hub.guides.map((g) => (
+              <a class="guide" href={g.href}>
+                <span class="guide-kicker">{g.kicker}</span>
+                <span class="guide-title">{g.title}</span>
+                <span class="guide-copy">{g.copy}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <HubBand headline={v.closing} />
+    <div class="page"><SiteFooter /></div>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    padding: 98px 0 70px;
+  }
+  .hero-headline {
+    font-weight: 800;
+    font-size: clamp(42px, 6.2vw, 84px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 0 -0.058em;
+  }
+  .hero-headline span {
+    display: block;
+  }
+  .hero-body {
+    font-size: 17px;
+    line-height: 28px;
+    max-width: 58ch;
+    margin: 36px 0 0;
+  }
+
+  .cats {
+    padding: 0 0 84px;
+  }
+  .cat-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--rule);
+    background: var(--color-divider);
+    border: var(--rule) solid var(--color-divider);
+  }
+  .cat {
+    background: var(--color-bg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cat-num {
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .mark--open {
+    background: transparent;
+    border: var(--rule) solid var(--color-divider);
+  }
+  .cat-title {
+    font-size: 22px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    margin: 4px 0 0;
+  }
+  .cat-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cat-title a:hover {
+    color: var(--color-accent);
+  }
+  .cat-note {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+    margin: 0;
+  }
+  .cat-count {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+    margin: 0;
+  }
+  .is-coming .cat-title,
+  .is-coming .cat-count {
+    color: var(--ink-64);
+  }
+
+  .anatomy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 42px clamp(24px, 6vw, 98px);
+    padding: 84px 0;
+    align-items: start;
+  }
+  .anatomy-head {
+    font-size: 32px;
+    line-height: 42px;
+    max-width: 18ch;
+  }
+  .anatomy-list {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: grid;
+    gap: 18px;
+  }
+  .anatomy-list li {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .anatomy-list p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 26px;
+  }
+  .anatomy-list p span {
+    color: var(--ink-78);
+  }
+  /* Numbered callout: the mark, carrying a figure. */
+  .callout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .specimen {
+    border: var(--rule) solid var(--color-divider);
+    padding: 36px;
+  }
+  .spec-kicker {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+    margin: 0 0 10px;
+  }
+  .spec-title {
+    font-weight: 800;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 28px -0.045em;
+  }
+  .spec-meta {
+    border-top: var(--rule) solid var(--color-divider);
+  }
+  .spec-meta p {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 0;
+    padding: 14px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+  }
+  .spec-meta strong {
+    color: var(--color-text);
+    font-weight: 800;
+  }
+  .specimen figcaption {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .shelves {
+    padding: 84px 0;
+  }
+  .shelf + .shelf {
+    margin-top: 56px;
+  }
+  .shelf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .shelf-title {
+    font-size: 25px;
+    line-height: 32px;
+    margin: 0;
+  }
+  .shelf-count {
+    font-size: 13px;
+    color: var(--ink-70);
+  }
+  .shelf-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    /* Each cell draws its own right and bottom rule, so a partial last row
+       ends cleanly instead of showing the shared ground as a grey slab. */
+    border-top: var(--rule) solid var(--color-divider);
+    border-left: var(--rule) solid var(--color-divider);
+  }
+  .shelf-row li {
+    border-right: var(--rule) solid var(--color-divider);
+    border-bottom: var(--rule) solid var(--color-divider);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .shelf-row a {
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .shelf-row a:hover {
+    color: var(--color-accent);
+  }
+  .shelf-row span {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-70);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 42px clamp(24px, 6vw, 98px);
+    padding: 84px 0;
+  }
+  .split-head {
+    font-size: 32px;
+    line-height: 42px;
+    max-width: 18ch;
+  }
+  .split-body {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--ink-78);
+    max-width: 48ch;
+  }
+
+  .guides {
+    padding: 84px 0 98px;
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 42px clamp(24px, 4vw, 64px);
+  }
+  .guide {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--color-text);
+    padding-top: 18px;
+    border-top: var(--rule) solid var(--color-divider);
+  }
+  .guide-kicker {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+  }
+  .guide-title {
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 26px;
+  }
+  .guide:hover .guide-title {
+    color: var(--color-accent);
+  }
+  .guide-copy {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+  }
+</style>

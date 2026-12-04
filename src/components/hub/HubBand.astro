@@ -1,0 +1,41 @@
+---
+/** The one crimson field, closing each concept. */
+import { hub } from '../../data/homeVariants';
+interface Props {
+  headline: string;
+}
+const { headline } = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="page">
+    <h2 class="cta-headline">{headline}</h2>
+    <div class="cta-actions">
+      <a class="btn btn-ghost btn-ghost--invert" href={hub.ctaHref}>{hub.ctaLabel}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .cta-band .page {
+    padding-block: 84px;
+  }
+  .cta-headline {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(34px, 4.2vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    margin: 0 0 0 -0.058em;
+  }
+  .cta-actions {
+    margin-top: 42px;
+  }
+  .btn-ghost--invert {
+    padding-inline: var(--space-4);
+  }
+</style>

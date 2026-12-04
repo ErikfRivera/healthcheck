@@ -1,0 +1,326 @@
+---
+/** Homepage concept 3 — Evidence ledger. See src/data/homeVariants.ts. */
+import Base from '../layouts/Base.astro';
+import HubNav from '../components/hub/HubNav.astro';
+import HubSearch from '../components/hub/HubSearch.astro';
+import HubBand from '../components/hub/HubBand.astro';
+import ReviewPanel from '../components/hub/ReviewPanel.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { variants, ledger, products, reviewQuestions, hub } from '../data/homeVariants';
+
+const v = variants[2];
+const figures = [
+  { value: ledger.products, label: v.ledgerLabels.products },
+  { value: ledger.sources, label: v.ledgerLabels.sources },
+  { value: ledger.guidelines, label: v.ledgerLabels.guidelines },
+  { value: ledger.physicians, label: v.ledgerLabels.physicians },
+];
+---
+
+<Base title={`Concept ${v.id}: ${v.name} — HealthCheck.org`} description={v.summary} noindex>
+  <HubNav current={v.id} />
+  <main id="main">
+    <div class="page">
+      <section class="hero">
+        <span class="kicker">{v.kicker}</span>
+        <h1 class="hero-headline">{v.headline.map((l) => <span>{l}</span>)}</h1>
+        <p class="hero-body">{v.body}</p>
+        <HubSearch />
+      </section>
+
+      <hr class="rule" />
+
+      {/* Real counts, computed from the review data at build time. */}
+      <section class="figures" aria-label="The evidence behind our reviews">
+        {
+          figures.map((f) => (
+            <div>
+              <p class="figure-value tnum">{f.value}</p>
+              <p class="figure-label">{f.label}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <hr class="rule" />
+
+      <section class="compare" id="reviews">
+        <span class="kicker">{v.tableKicker}</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>{v.tableColumns.map((c) => <th scope="col">{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {
+                products.map((p) => (
+                  <tr>
+                    <th scope="row">
+                      <a href={p.href}>{p.title}</a>
+                      <span class="row-cat">{p.category}</span>
+                    </th>
+                    <td>{p.bestFor}</td>
+                    <td class="tnum num">{p.sources}</td>
+                    <td>
+                      {p.reviewer ? (
+                        <>
+                          <span class="mark" /> {p.reviewer.name}, {p.reviewer.credential}
+                          <span class="row-date tnum">{p.reviewedOn}</span>
+                        </>
+                      ) : (
+                        <span class="row-pending">Not yet reviewed</span>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="questions" id="standard">
+        <span class="kicker kicker--spaced">{v.questionsKicker}</span>
+        <ol class="q-grid">
+          {
+            reviewQuestions.map((q, i) => (
+              <li>
+                <span class="q-num tnum">0{i + 1}</span>
+                <span class="q-text">{q}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="split" id="reviewers">
+        <div>
+          <span class="kicker">Medical review</span>
+          <h2 class="split-head">A physician reads it. Then it ships.</h2>
+          <p class="split-body">{hub.reviewScope}</p>
+        </div>
+        <ReviewPanel />
+      </section>
+
+      <hr class="rule" />
+
+      <section class="guides">
+        <span class="kicker kicker--spaced">Guides and data</span>
+        <div class="guide-grid">
+          {
+            hub.guides.map((g) => (
+              <a class="guide" href={g.href}>
+                <span class="guide-kicker">{g.kicker}</span>
+                <span class="guide-title">{g.title}</span>
+                <span class="guide-copy">{g.copy}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <HubBand headline={v.closing} />
+    <div class="page"><SiteFooter /></div>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    padding: 98px 0 84px;
+  }
+  .hero-headline {
+    font-weight: 800;
+    font-size: clamp(42px, 6.2vw, 84px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 0 -0.058em;
+  }
+  .hero-headline span {
+    display: block;
+  }
+  .hero-body {
+    font-size: 17px;
+    line-height: 28px;
+    max-width: 58ch;
+    margin: 36px 0 0;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px clamp(24px, 4vw, 64px);
+    padding: 56px 0;
+  }
+  .figure-value {
+    font-weight: 800;
+    font-size: clamp(34px, 3.4vw, 48px);
+    line-height: 56px;
+    color: var(--color-accent);
+    margin: 0 0 0 -0.045em;
+  }
+  .figure-label {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-70);
+    margin: 4px 0 0;
+  }
+
+  .compare {
+    padding: 84px 0 70px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 24px;
+    min-width: 760px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-70);
+    padding: 12px 16px 12px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  tbody th,
+  tbody td {
+    text-align: left;
+    vertical-align: top;
+    padding: 18px 16px 18px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  tbody th {
+    width: 22%;
+  }
+  tbody th a {
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  tbody th a:hover {
+    color: var(--color-accent);
+  }
+  .row-cat,
+  .row-date {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--ink-70);
+  }
+  tbody td {
+    color: var(--ink-78);
+  }
+  td.num {
+    font-weight: 800;
+    color: var(--color-text);
+  }
+  td:last-child {
+    width: 210px;
+    white-space: nowrap;
+  }
+  td .mark {
+    margin-right: 6px;
+  }
+  .row-pending {
+    color: var(--ink-64);
+  }
+
+  .questions {
+    padding: 84px 0;
+  }
+  .q-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--rule);
+    background: var(--color-divider);
+    border: var(--rule) solid var(--color-divider);
+  }
+  .q-grid li {
+    background: var(--color-bg);
+    padding: 24px 28px;
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .q-num {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--color-accent-700);
+  }
+  .q-text {
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 42px clamp(24px, 6vw, 98px);
+    padding: 84px 0;
+  }
+  .split-head {
+    font-size: 32px;
+    line-height: 42px;
+    max-width: 18ch;
+  }
+  .split-body {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--ink-78);
+    max-width: 48ch;
+  }
+
+  .guides {
+    padding: 84px 0 98px;
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 42px clamp(24px, 4vw, 64px);
+  }
+  .guide {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--color-text);
+    padding-top: 18px;
+    border-top: var(--rule) solid var(--color-divider);
+  }
+  .guide-kicker {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+  }
+  .guide-title {
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 26px;
+  }
+  .guide:hover .guide-title {
+    color: var(--color-accent);
+  }
+  .guide-copy {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+  }
+</style>

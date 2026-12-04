@@ -1,76 +1,63 @@
 ---
 /**
- * JSON-LD for the homepage: Organization, WebSite and FAQPage, all built from
- * src/data/site.ts so the markup can never drift from the visible content.
+ * JSON-LD for the homepage (the reviews hub): Organization, WebSite, the page
+ * itself, and an ItemList of the condition pages it links to. Built from the
+ * same data as the visible page so the two cannot drift.
  *
- * TODO(launch): no Offer/Product/price markup until the PLACEHOLDER prices
- * and stats in site.ts are replaced with real network numbers (see the
- * before-launch checklist in the README). Emitting structured pricing on
- * placeholder data risks indexing misinformation.
+ * No FAQPage: the hub has no visible FAQ, and FAQ markup must match visible
+ * content. No reviewer is named here: reviews are split across several
+ * physicians and each review page names its own.
  */
-import { site, faqs, footer, scans, scansIndex } from '../data/site';
+import { site, footer, scans } from '../data/site';
+import { hubPage, useCases } from '../data/reviews/catalog';
+import { useCaseIntros } from '../data/reviews/articles';
 import { siteSummary } from '../utils/markdown';
-import { stripCites } from '../utils/cite';
 
 const origin = Astro.site?.href ?? '/';
-const scanUrl = (slug: string) => new URL(`/scans/${slug}/`, origin).href;
+const abs = (path: string) => new URL(path, origin).href;
 
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': new URL('#organization', origin).href,
+      '@id': abs('#organization'),
       name: site.name,
       url: origin,
-      logo: new URL('/favicon.svg', origin).href,
+      logo: abs('/logo.svg'),
       description: siteSummary,
       disambiguatingDescription: footer.disclaimer,
     },
     {
       '@type': 'WebSite',
-      '@id': new URL('#website', origin).href,
+      '@id': abs('#website'),
       name: site.name,
       url: origin,
-      publisher: { '@id': new URL('#organization', origin).href },
+      publisher: { '@id': abs('#organization') },
     },
     {
-      '@type': 'WebPage',
-      '@id': new URL('#webpage', origin).href,
+      '@type': 'CollectionPage',
+      '@id': abs('#webpage'),
       url: origin,
-      name: site.name,
-      description: siteSummary,
+      name: hubPage.title,
+      description: hubPage.deck,
       inLanguage: 'en-US',
-      isPartOf: { '@id': new URL('#website', origin).href },
+      isPartOf: { '@id': abs('#website') },
+      about: { '@id': abs('#organization') },
       dateModified: scans.map((s) => s.updated).sort().at(-1),
+      mainEntity: { '@id': abs('#conditions') },
     },
     {
-      /* The twelve scans, each pointing at the test entity its own page defines. */
       '@type': 'ItemList',
-      '@id': new URL('#scans', origin).href,
-      name: scansIndex.title,
-      url: new URL(scansIndex.path, origin).href,
-      numberOfItems: scans.length,
-      itemListElement: scans.map((scan, i) => ({
+      '@id': abs('#conditions'),
+      name: hubPage.exploreHeading,
+      numberOfItems: useCases.length,
+      itemListElement: useCases.map((u, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: scanUrl(scan.slug),
-        item: {
-          '@type': scan.schema.type,
-          '@id': `${scanUrl(scan.slug)}#test`,
-          name: scan.title,
-          alternateName: scan.aka,
-          description: stripCites(scan.copy),
-          url: scanUrl(scan.slug),
-        },
-      })),
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.q,
-        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        name: u.name,
+        description: useCaseIntros[u.slug]?.question,
+        url: abs(`/reviews/${u.slug}/`),
       })),
     },
   ],

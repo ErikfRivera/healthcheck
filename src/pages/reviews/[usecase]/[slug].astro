@@ -1,0 +1,354 @@
+---
+/**
+ * A draft review article. SAMPLE CONTENT (src/data/reviews/articles.ts) laid
+ * out the way every finished review will be, for search and answer engines:
+ * question H1, two-sentence answer, key takeaways, picks table, criteria,
+ * question-shaped H2s, visible FAQ, sources, breadcrumb and updated date.
+ *
+ * Until a physician reviews it the page is noindex, left out of the sitemap,
+ * shows "Medical review: pending", and its JSON-LD names no reviewer.
+ */
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import ReviewsNav from '../../../components/hub/ReviewsNav.astro';
+import ReviewCard from '../../../components/hub/ReviewCard.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { site } from '../../../data/site';
+import { draftEntries, toCard } from '../../../data/reviews/catalog';
+import { articles } from '../../../data/reviews/articles';
+import { DRAFT_UPDATED } from '../../../data/reviews/drafts';
+
+export const getStaticPaths = (() =>
+  draftEntries.map(({ useCase, item }) => {
+    const article = articles[item.slug];
+    if (!article) throw new Error(`No sample article for draft review "${item.slug}" (src/data/reviews/articles.ts)`);
+    return { params: { usecase: useCase.slug, slug: item.slug }, props: { useCase, item, article } };
+  })) satisfies GetStaticPaths;
+
+const { useCase, item, article: a } = Astro.props;
+const origin = Astro.site?.href ?? '/';
+const url = new URL(item.path, origin).href;
+const catPath = `/reviews/${useCase.slug}/`;
+const related = useCase.items.filter((i) => i.status !== 'draft' || i.slug !== item.slug).map(toCard);
+/** "Best TENS units for back pain" → "TENS units for back pain", for headings. */
+const bare = item.title.replace(/^(Best |Do )/, '').replace(/( work)?\?$/, '');
+const noun = /^[A-Z][a-z]/.test(bare) ? bare[0].toLowerCase() + bare.slice(1) : bare;
+const updatedLabel = new Date(DRAFT_UPDATED).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: a.question,
+      headline: a.question,
+      description: a.meta,
+      inLanguage: 'en-US',
+      dateModified: DRAFT_UPDATED,
+      about: { '@type': 'Thing', name: item.title },
+      audience: { '@type': 'PeopleAudience', audienceType: 'Patient' },
+      publisher: { '@id': new URL('#organization', origin).href },
+      isPartOf: { '@id': new URL('#website', origin).href },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      /* No reviewedBy or lastReviewed: no physician has reviewed this draft. */
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Reviews', item: origin },
+        { '@type': 'ListItem', position: 2, name: useCase.name, item: new URL(catPath, origin).href },
+        { '@type': 'ListItem', position: 3, name: item.title, item: url },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<Base title={`${a.question} — ${site.name}`} description={a.meta} modified={DRAFT_UPDATED} noindex>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+  <ReviewsNav current={useCase.slug} />
+
+  <main id="main">
+    <div class="page">
+
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Reviews</a> <span aria-hidden="true">/</span> <a href={catPath}>{useCase.name}</a>
+        <span aria-hidden="true">/</span> <span>{item.title}</span>
+      </nav>
+
+      <article class="art">
+        <header class="art-head">
+          <p class="art-kicker">{item.type} · {item.format}</p>
+          <h1 class="art-title">{a.question}</h1>
+          <p class="art-answer">{a.answer}</p>
+          <p class="art-byline">
+            <span>By the {site.name} editorial team</span>
+            <span><span class="mark mark--open"></span>Medical review: pending</span>
+            <span>Updated <time datetime={DRAFT_UPDATED}>{updatedLabel}</time></span>
+          </p>
+        </header>
+
+        <section class="box" aria-labelledby="takeaways">
+          <h2 id="takeaways" class="box-head">Key takeaways</h2>
+          <ul class="list">{a.takeaways.map((t) => <li>{t}</li>)}</ul>
+        </section>
+
+        <section id="picks">
+          <h2>Our picks for {noun}</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Category</th><th scope="col">Best for</th><th scope="col">Pick</th></tr>
+              </thead>
+              <tbody>
+                {
+                  a.picks.map((p) => (
+                    <tr>
+                      <th scope="row">{p.label}</th>
+                      <td>{p.forWho}</td>
+                      <td class="pending">Chosen after testing</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Picks are named only after hands-on testing and medical review. We do not accept payment for placement.</p>
+        </section>
+
+        <section id="how-we-chose">
+          <h2>How did we choose?</h2>
+          <dl class="criteria">
+            {
+              a.criteria.map((c) => (
+                <div>
+                  <dt>{c.name}</dt>
+                  <dd>{c.why}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section id="who-for">
+          <h2>Who should use {noun}?</h2>
+          <ul class="list">{a.whoFor.map((t) => <li>{t}</li>)}</ul>
+        </section>
+
+        <section id="who-should-skip">
+          <h2>Who should skip it?</h2>
+          <ul class="list">{a.notFor.map((t) => <li>{t}</li>)}</ul>
+        </section>
+
+        <section id="see-a-doctor">
+          <h2>When should you see a doctor?</h2>
+          <p>{a.doctor}</p>
+        </section>
+
+        <section id="cost">
+          <h2>How much does it cost?</h2>
+          <p>{a.cost}</p>
+        </section>
+
+        <section id="faq">
+          <h2>Frequently asked questions</h2>
+          {
+            a.faqs.map((f) => (
+              <div class="faq">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))
+          }
+        </section>
+
+        <section id="sources">
+          <h2>Sources this review will cite</h2>
+          <ul class="list list--plain">{a.sources.map((s) => <li>{s}</li>)}</ul>
+          <p class="note">The finished review links each statement to the page it came from.</p>
+        </section>
+      </article>
+
+      {
+        related.length > 0 && (
+          <section class="related">
+            <h2>More in {useCase.name}</h2>
+            <div class="row">{related.map((c) => <ReviewCard c={c} />)}</div>
+          </section>
+        )
+      }
+
+      <hr class="rule" />
+      <SiteFooter />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .crumbs {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--ink-70);
+  }
+  .crumbs a {
+    color: inherit;
+  }
+  .art {
+    max-width: 72ch;
+  }
+  .art-head {
+    padding: 36px 0 40px;
+  }
+  .art-kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 14px;
+  }
+  .art-title {
+    font-size: clamp(36px, 4.6vw, 60px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .art-answer {
+    font-size: 19px;
+    line-height: 31px;
+    margin: 24px 0 0;
+  }
+  .art-byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 24px 0 0;
+    font-size: 14px;
+    color: var(--ink-70);
+  }
+  .art-byline .mark {
+    margin-right: 8px;
+  }
+  .art h2 {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 56px 0 18px;
+  }
+  .art h3 {
+    font-size: 18px;
+    margin: 0 0 6px;
+  }
+  .art p,
+  .list li {
+    font-size: 17px;
+    line-height: 28px;
+  }
+  .box {
+    border-top: 3px solid var(--color-text);
+    border-bottom: var(--rule) solid var(--color-divider);
+    padding: 20px 0 8px;
+  }
+  .art .box-head {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+  }
+  .list {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .list li + li {
+    margin-top: 8px;
+  }
+  .list--plain li {
+    font-size: 15px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 12px 16px 12px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+    vertical-align: top;
+  }
+  thead th {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-70);
+  }
+  .pending {
+    color: var(--ink-70);
+    font-style: italic;
+  }
+  .art .note {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-70);
+    margin-top: 12px;
+  }
+  .criteria {
+    margin: 0;
+  }
+  .criteria div {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) 2fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .criteria dt {
+    font-weight: 800;
+  }
+  .criteria dd {
+    margin: 0;
+    line-height: 26px;
+  }
+  .faq {
+    padding: 16px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .faq p {
+    margin: 0;
+  }
+  .related {
+    margin: 80px 0 56px;
+  }
+  .related h2 {
+    font-size: 24px;
+    margin: 0 0 24px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 32px;
+  }
+  @media (max-width: 720px) {
+    .criteria div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

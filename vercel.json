@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/home-reviews/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/sites/default/files/mmallet/GroceryNutrientCriteria_Sept11.pdf",
       "destination": "/page/nutrient-criteria-grocery-0",
       "statusCode": 301
@@ -22,12 +27,12 @@
       "statusCode": 301
     },
     {
-      "source": "/content/st-patrick’s-day-healthy-way-think-green",
+      "source": "/content/st-patrick\u2019s-day-healthy-way-think-green",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/content/st-patrick’s-day-healthy-way-think-green/",
+      "source": "/content/st-patrick\u2019s-day-healthy-way-think-green/",
       "destination": "/",
       "statusCode": 301
     },

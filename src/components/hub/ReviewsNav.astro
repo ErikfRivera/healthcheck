@@ -1,0 +1,67 @@
+---
+/**
+ * Nav for the reviews hub (the homepage) and every page under /reviews/:
+ * logo, section links, and a sub-nav of the conditions we cover.
+ */
+import { site } from '../../data/site';
+import { useCases } from '../../data/reviews/catalog';
+
+interface Props {
+  /** Use-case slug to mark as current in the sub-nav. */
+  current?: string;
+}
+const { current } = Astro.props;
+---
+
+<nav class="nav">
+  <a class="nav-brand" href="/"><img src="/logo.svg" alt={site.name} width="168" height="34" /></a>
+  <span class="nav-links">
+    <a href="/#explore">Conditions</a>
+    <a href="/#types">Product types</a>
+    <a href="/#standard">How we review</a>
+  </span>
+  <a class="btn btn-primary" href="/#explore">Browse reviews</a>
+</nav>
+<div class="subnav">
+  <div class="page subnav-inner">
+    <span class="subnav-label">Reviews</span>
+    {
+      useCases.map((u) => (
+        <a href={`/reviews/${u.slug}/`} aria-current={u.slug === current ? 'page' : undefined}>
+          {u.name}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .nav-brand img {
+    height: 26px;
+    width: auto;
+  }
+  .subnav {
+    border-bottom: var(--rule) solid var(--color-divider);
+    overflow-x: auto;
+  }
+  .subnav-inner {
+    display: flex;
+    gap: 24px;
+    align-items: baseline;
+    padding-block: 12px;
+    white-space: nowrap;
+  }
+  .subnav-label {
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .subnav a {
+    font-size: 14px;
+    color: var(--ink-78);
+    text-decoration: none;
+  }
+  .subnav a:hover,
+  .subnav a[aria-current='page'] {
+    color: var(--color-accent);
+  }
+</style>

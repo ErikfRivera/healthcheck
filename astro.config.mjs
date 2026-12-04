@@ -4,6 +4,15 @@ import sitemap from '@astrojs/sitemap';
 import { scans } from './src/data/scans/index.ts';
 import { cities, floridaUpdated } from './src/data/locations/index.ts';
 import { statsPages } from './src/data/statistics/index.ts';
+import { useCases } from './src/data/reviews/catalog.ts';
+
+/** Pages under /reviews/ that are noindex: every draft, and each condition page that still lists one. */
+const draftPaths = new Set(
+  useCases.flatMap((u) => {
+    const drafts = u.items.filter((i) => i.status === 'draft');
+    return drafts.length ? [`/reviews/${u.slug}/`, ...drafts.map((d) => d.path)] : [];
+  }),
+);
 
 const site = 'https://www.healthcheck.org';
 
@@ -32,6 +41,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
+      // The homepage design previews (/home-v1/ … /home-v4/, /home-pitch/) are noindex, as are draft reviews.
+      filter: (page) => !/\/home-(v\d|pitch)\/$/.test(page) && !draftPaths.has(new URL(page).pathname),
       serialize(item) {
         const date = lastmod.get(item.url);
         return date ? { ...item, lastmod: date } : item;

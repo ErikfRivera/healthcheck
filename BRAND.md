@@ -56,7 +56,7 @@ to enthusiasm.
 | `--color-line` | `#cfcac4` | Edges that must be seen: form fields, table heads. |
 | `--color-support` | `#0f6b5c` | Clinic green. Links, kickers, the "Medically reviewed" check, counts. |
 | `--color-support-100` / `-200` | `#e3f1f0` / `#d6e6e1` | Green fields: guide panels, the current item in the sub-nav. |
-| `--color-accent` | `#c8102e` | The brand crimson. The logo's full stop and the `.mark` square only. |
+| `--color-accent` | `#c8102e` | The brand crimson. The logo's full stop and the `.mark` dot only. |
 
 **Crimson is no longer a working colour.** It does not fill buttons, colour
 links or label sections. Keeping it to the logo is what lets the green read as
@@ -171,7 +171,7 @@ coloured icon sets, no emoji.
 
 ### The mark
 
-The 10px crimson square (`.mark`) is the logo's full stop. Keep it rare.
+The 10px crimson dot (`.mark`) is the logo's full stop. Keep it rare.
 
 ---
 
@@ -261,10 +261,10 @@ New copy goes in `src/data/`, never inline in a component.
 
 ## 9. Known follow-ups
 
+- **The Facebook covers** (`brand/social/facebook-cover-*.png`) are still in
+  the earlier Archivo, grey-paper style. The profile image uses the new logo.
 - **Self-host Source Serif 4 and Inter.** They load from Google Fonts, which
   costs a third-party connection on first paint.
-- **The logo is still the Archivo wordmark** (`brand/logo/`). It sits well
-  beside the serif, but a serif wordmark is worth exploring.
 - **Older components** (the scan grid, closing band and other pieces of the
   former marketplace homepage) still carry some square, ruled styling; they
   pick up the new fonts and colours from the tokens.

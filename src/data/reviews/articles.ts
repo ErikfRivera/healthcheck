@@ -957,3 +957,50 @@ export const articles: Record<string, Article> = {
     sources: ['Centers for Disease Control and Prevention, older adult fall prevention', 'U.S. Preventive Services Task Force recommendation on falls prevention'],
   },
 };
+
+/**
+ * Answer-first intros for the condition pages at /reviews/<use case>/.
+ * Same rules as above: general, conservative, no figures.
+ */
+export const useCaseIntros: Record<string, { question: string; answer: string }> = {
+  diabetes: {
+    question: 'Which diabetes products are worth buying?',
+    answer:
+      'The most useful diabetes products help you see your blood sugar (continuous glucose monitors and fingerstick meters) and protect your feet (well-fitted socks and shoes). Which ones you need depends on whether you use insulin, how often your care team wants you to test, and whether you have nerve damage in your feet.',
+  },
+  'foot-neuropathy': {
+    question: 'What helps with foot neuropathy at home?',
+    answer:
+      'For numb or painful feet, the products with the clearest role protect the feet (deep, seam-free shoes and diabetic socks) and ease pain on the skin (lidocaine or capsaicin creams). Devices such as red light therapy and massagers have weaker evidence and need extra care, because numb skin cannot warn you of heat or pressure.',
+  },
+  'back-pain': {
+    question: 'What products actually help back pain?',
+    answer:
+      'Staying active has the strongest evidence for most back pain, and products work best alongside it. TENS units, a medium-firm mattress and lumbar support can make pain easier to manage for some people; posture correctors have the least evidence.',
+  },
+  'heart-health': {
+    question: 'Which home heart monitors and heart scans are worth it?',
+    answer:
+      'A validated upper-arm blood pressure monitor is the home heart device with the clearest benefit, because it helps diagnose and manage high blood pressure. ECG watches and patches can catch irregular rhythms such as atrial fibrillation, and heart scans such as a coronary calcium CT suit specific people that guidelines describe.',
+  },
+  'joint-pain': {
+    question: 'What helps joint pain and arthritis at home?',
+    answer:
+      'For osteoarthritis, exercise and weight management do the most, and products support them: a well-fitted knee brace for walking and heat for stiffness. Popular supplements such as glucosamine have not shown a clear benefit in the larger trials.',
+  },
+  sleep: {
+    question: 'Which sleep products are worth buying?',
+    answer:
+      'Sleep products help most when matched to the problem: anti-snoring devices for simple snoring, melatonin for jet lag or a shifted body clock, and trackers for spotting patterns over weeks. Loud snoring with pauses in breathing, or insomnia that lasts for months, needs a clinician rather than a product.',
+  },
+  'bone-health': {
+    question: 'How do you protect your bones as you age?',
+    answer:
+      'Bone health rests on enough calcium and vitamin D, mostly from food, regular weight-bearing exercise, and a bone density (DEXA) scan when guidelines recommend one. Fall-detection devices do not prevent fractures, but they get help quickly after a fall.',
+  },
+  'cancer-screening': {
+    question: 'Which cancer screening tests can you buy without a referral?',
+    answer:
+      'Consumers can now buy whole-body MRI, low-dose lung CT, skin checks and multi-cancer blood tests directly. Only some of these are backed by screening guidelines, and only for certain people, so each review says who should get the test and who should skip it.',
+  },
+};

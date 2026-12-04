@@ -37,6 +37,10 @@ export interface DraftReview {
   format: Format;
   /** Short word set large on the card's thumbnail. Keep to 6 characters. */
   thumb: string;
+  /** URL slug, derived from the title; keys `articles` in articles.ts. */
+  slug: string;
+  /** Page path, /reviews/<use case>/<slug>/. Set once useCases is built. */
+  path: string;
 }
 
 export interface ScanRef {
@@ -62,6 +66,8 @@ const draft = (title: string, dek: string, type: ProductType, format: Format, th
   type,
   format,
   thumb,
+  slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  path: '',
 });
 const scan = (slug: string, thumb: string): ScanRef => ({ status: 'reviewed', scan: slug, thumb });
 
@@ -158,6 +164,13 @@ export const useCases: UseCase[] = [
   },
 ];
 
+for (const u of useCases) for (const i of u.items) if (i.status === 'draft') i.path = `/reviews/${u.slug}/${i.slug}/`;
+
+/** Every draft review with the use case it sits under. */
+export const draftEntries = useCases.flatMap((u) =>
+  u.items.filter((i): i is DraftReview => i.status === 'draft').map((item) => ({ useCase: u, item })),
+);
+
 /* — cards ─────────────────────────────────────────────────────────────── */
 
 /** What a review card renders, whatever kind of entry it came from. */
@@ -192,8 +205,8 @@ export function toCard(item: CatalogItem): Card {
     };
   }
   return {
-    key: item.title,
-    href: null,
+    key: item.slug,
+    href: item.path,
     title: item.title,
     kicker: item.type,
     corner: item.format,
@@ -209,7 +222,7 @@ export const catalogCounts = {
   reviewed: products.length,
 };
 
-/* — homepage copy (/home-reviews/) ───────────────────────────────────── */
+/* — homepage copy (/) ─────────────────────────────────────────────────── */
 
 const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(scan(s, t)));
 

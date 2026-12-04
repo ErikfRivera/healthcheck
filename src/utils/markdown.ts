@@ -9,21 +9,16 @@ import {
   archive,
   legacyNotice,
   site,
-  hero,
-  stats,
   scans,
   scanPage,
   scansIndex,
-  steps,
-  why,
-  guarantees,
-  faqs,
   footer,
   mriCityPage,
   mriFloridaHub,
-  homeMriCities,
   type Scan,
 } from '../data/site';
+import { hubPage, useCases, productTypes, toCard, type CatalogItem } from '../data/reviews/catalog';
+import { hub, ledger, standard } from '../data/homeVariants';
 import {
   florida,
   cities,
@@ -50,7 +45,7 @@ import {
 
 /** One-sentence summary of the site, reused by llms.txt and page intros. */
 export const siteSummary =
-  'HealthCheck.org connects people with trusted imaging centers for preventive scans — full-body MRI, coronary calcium CT, DEXA and more — at upfront, comparable prices. No referral needed; results are read by board-certified radiologists.';
+  'HealthCheck.org publishes plain, sourced reviews of the health products sold straight to consumers — preventive scans, at-home tests, devices, supplements and footwear — organized by condition. Each published review is checked by a physician, cites its sources and says who should skip the product.';
 
 interface Page {
   path: string;
@@ -68,7 +63,7 @@ export const pages: readonly Page[] = [
     path: '/',
     mdPath: '/index.md',
     title: 'Home',
-    blurb: 'Scans offered, pricing model, how it works, guarantees, and FAQ.',
+    blurb: 'Reviews by condition and product type, how we review, and guides.',
   },
   {
     path: scansIndex.path,
@@ -130,16 +125,6 @@ function priceLine(scan: Scan): string[] {
   return site.showPricing ? [`${scan.price} — ${scanPage.avgLabel.toLowerCase()} ~~${scan.avg}~~`, ''] : [];
 }
 
-/** The homepage's per-scan summary, linking to the full page. */
-function scanSection(scan: Scan): string {
-  return [
-    `### [${scan.title}](/scans/${scan.slug}.md)`,
-    '',
-    ...priceLine(scan),
-    stripCites(scan.copy),
-  ].join('\n');
-}
-
 const mdTable = (columns: readonly string[], rows: readonly (readonly string[])[]) =>
   [
     `| ${columns.join(' | ')} |`,
@@ -147,46 +132,38 @@ const mdTable = (columns: readonly string[], rows: readonly (readonly string[])[
     ...rows.map((r) => `| ${r.map((c) => c.replace(/\|/g, '\\|')).join(' | ')} |`),
   ].join('\n');
 
+/** Mirrors the homepage (src/pages/index.astro): the reviews hub. */
 export function renderHomeMarkdown(): string {
+  const itemLine = (i: CatalogItem) => {
+    const c = toCard(i);
+    return i.status === 'reviewed'
+      ? `- [${c.title}](${c.href!.replace(/\/$/, '.md')}): ${stripCites(c.dek)} (medically reviewed ${c.review.kind === 'reviewed' ? c.review.date : ''})`
+      : `- ${c.title}: ${c.dek} (in progress, not yet medically reviewed)`;
+  };
   return [
-    `# ${site.name} — ${hero.headline.join(' ')}`,
+    `# ${hubPage.title}`,
     '',
-    hero.body,
+    hubPage.deck,
     '',
-    hero.reassurance,
+    `Reviewed by our panel of physicians · ${ledger.reviewed} reviews published · ${ledger.sources} sources cited · latest review ${ledger.latestReviewLabel}.`,
     '',
-    ...(site.showStats
-      ? ['## By the numbers', '', stats.map((s) => `- **${s.value}** — ${s.label}`).join('\n'), '']
-      : []),
-    '## Preventive scans',
+    `## ${hubPage.exploreHeading}`,
     '',
-    ...(site.showPricing ? ['Prices are "from" prices and vary by imaging center and location.', ''] : []),
-    scans.map(scanSection).join('\n\n'),
+    useCases.map((u) => [`### ${u.name}`, '', u.blurb + '.', '', u.items.map(itemLine).join('\n')].join('\n')).join('\n\n'),
     '',
-    `## ${homeMriCities.headline}`,
+    `## ${hubPage.typesHeading}`,
     '',
-    homeMriCities.body,
+    hubPage.formatsNote,
     '',
-    cities
-      .map((c) => `- [${mriCityPage.title(c.city)}](${cityMdPath(c)}): ${stripCites(c.priceRange)}`)
-      .join('\n'),
-    `- [${homeMriCities.hubLink}](/fl/mri/index.md)`,
+    productTypes.map((t) => `- **${t.name}**: ${t.blurb}`).join('\n'),
     '',
-    '## How it works',
+    `## ${hubPage.trustHeading}`,
     '',
-    steps.map((s) => `- **${s.title}.** ${s.copy}`).join('\n'),
+    standard.map((s) => `- **${s.title}** ${s.copy}`).join('\n'),
     '',
-    `## ${why.kicker}`,
+    `## ${hubPage.guidesHeading}`,
     '',
-    `**${why.headline}** ${why.body}`,
-    '',
-    '## Guarantees',
-    '',
-    guarantees.map((g) => `- **${g.title}** ${g.copy}`).join('\n'),
-    '',
-    '## FAQ',
-    '',
-    faqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n'),
+    hub.guides.map((g) => `- [${g.title}](${g.href}): ${g.copy}`).join('\n'),
     '',
     '---',
     '',

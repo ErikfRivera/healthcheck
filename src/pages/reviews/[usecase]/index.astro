@@ -1,0 +1,137 @@
+---
+/**
+ * A condition page, e.g. /reviews/diabetes/: question H1, two-sentence
+ * answer, then every review filed under that condition. Noindex while any of
+ * its reviews is still a draft (sample content).
+ */
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import ReviewsNav from '../../../components/hub/ReviewsNav.astro';
+import ReviewCard from '../../../components/hub/ReviewCard.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { site } from '../../../data/site';
+import { useCases, toCard } from '../../../data/reviews/catalog';
+import { useCaseIntros } from '../../../data/reviews/articles';
+import { draftNotice } from '../../../data/reviews/drafts';
+
+export const getStaticPaths = (() =>
+  useCases.map((useCase) => {
+    const intro = useCaseIntros[useCase.slug];
+    if (!intro) throw new Error(`No intro for condition "${useCase.slug}" (src/data/reviews/articles.ts)`);
+    return { params: { usecase: useCase.slug }, props: { useCase, intro } };
+  })) satisfies GetStaticPaths;
+
+const { useCase, intro } = Astro.props;
+const cards = useCase.items.map(toCard);
+const hasDrafts = useCase.items.some((i) => i.status === 'draft');
+const origin = Astro.site?.href ?? '/';
+const url = new URL(`/reviews/${useCase.slug}/`, origin).href;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: intro.question,
+      description: intro.answer,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': new URL('#website', origin).href },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: cards.length,
+        itemListElement: cards.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.title,
+          url: c.href ? new URL(c.href, origin).href : undefined,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Reviews', item: origin },
+        { '@type': 'ListItem', position: 2, name: useCase.name, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={`${useCase.name} product reviews — ${site.name}`} description={intro.answer} noindex={hasDrafts}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+  <ReviewsNav current={useCase.slug} />
+
+  <main id="main">
+    <div class="page">
+      {hasDrafts && <p class="draft-banner"><span class="mark mark--open" />{draftNotice.replace('This review has', 'Some reviews here have').replace('It shows how the finished review', 'They show how finished reviews')}</p>}
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Reviews</a> <span aria-hidden="true">/</span> <span>{useCase.name}</span>
+      </nav>
+      <header class="head">
+        <p class="kicker">{useCase.name}</p>
+        <h1 class="title">{intro.question}</h1>
+        <p class="answer">{intro.answer}</p>
+      </header>
+      <section aria-label={`${useCase.name} reviews`}>
+        <div class="row">{cards.map((c) => <ReviewCard c={c} />)}</div>
+      </section>
+      <hr class="rule" />
+      <SiteFooter />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .draft-banner {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 24px 0 0;
+    padding: 12px 0;
+    border-block: var(--rule) solid var(--color-divider);
+    font-size: 14px;
+    color: var(--ink-78);
+  }
+  .crumbs {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--ink-70);
+  }
+  .crumbs a {
+    color: inherit;
+  }
+  .head {
+    padding: 36px 0 56px;
+    max-width: 72ch;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 14px;
+  }
+  .title {
+    font-size: clamp(36px, 4.6vw, 60px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .answer {
+    font-size: 19px;
+    line-height: 31px;
+    margin: 24px 0 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 40px 32px;
+    margin-bottom: 72px;
+  }
+</style>

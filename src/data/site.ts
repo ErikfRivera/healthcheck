@@ -12,7 +12,7 @@ export const site = {
   ctaLabel: 'Book a scan',
   /** Where the CTA points. A booking flow does not exist yet. Root-relative
    *  so it also works from subpages like /scans/<slug>. */
-  ctaHref: '/#scans',
+  ctaHref: '/scans/',
   /** Show per-scan pricing. Off until the PLACEHOLDER prices and averages
    *  below are replaced with real, sourced network numbers (BRAND.md §6). */
   showPricing: false,
@@ -22,9 +22,9 @@ export const site = {
 
 /** Root-relative anchors so the nav works from subpages too. */
 export const nav = [
-  { label: 'Scans', href: '/#scans' },
-  { label: 'How it works', href: '/#how' },
-  { label: 'Why proactive', href: '/#why' },
+  { label: 'Reviews', href: '/#explore' },
+  { label: 'Scans', href: '/scans/' },
+  { label: 'How we review', href: '/#standard' },
 ] as const;
 
 export const hero = {

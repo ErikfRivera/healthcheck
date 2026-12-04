@@ -1,33 +1,42 @@
 ---
 /**
- * Homepage concept: reviews hub. Pattern: page header, category sub-nav,
- * then stacked modules of three or four cards. Copy and data live in
- * src/data/homeVariants.ts (`reviewsHub`).
+ * Homepage concept: reviews hub. Pattern: page header, condition sub-nav,
+ * "explore by condition" tiles, a lead story, then one module per use case.
+ * Data and copy: src/data/reviews/catalog.ts. Draft cards are PLACEHOLDERS.
  */
 import Base from '../layouts/Base.astro';
 import ReviewCard from '../components/hub/ReviewCard.astro';
 import HubSearch from '../components/hub/HubSearch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
-import { reviewsHub as h, hub, ledger, standard, panel } from '../data/homeVariants';
+import { hub, ledger, standard, panel } from '../data/homeVariants';
+import { hubPage as h, useCases, productTypes, toCard } from '../data/reviews/catalog';
 
 const lead = panel[0];
+const count = (u: (typeof useCases)[number]) => ({
+  reviewed: u.items.filter((i) => i.status === 'reviewed').length,
+  planned: u.items.filter((i) => i.status === 'draft').length,
+});
+const allItems = useCases.flatMap((u) => u.items);
+/** Preventive scans count every published scan review; other types count drafts. */
+const typeCount = (t: string) =>
+  t === 'Preventive scans' ? ledger.reviewed : allItems.filter((i) => i.status === 'draft' && i.type === t).length;
 ---
 
 <Base title={`${h.title} — ${site.name}`} description={h.deck} noindex>
   <nav class="nav">
     <a class="nav-brand" href="/"><img src="/logo.svg" alt={site.name} width="168" height="34" /></a>
     <span class="nav-links">
-      <a href="#latest">Reviews</a>
+      <a href="#explore">Conditions</a>
+      <a href="#types">Product types</a>
       <a href="#standard">How we review</a>
-      <a href={lead.path!}>Reviewers</a>
     </span>
     <a class="btn btn-primary" href={hub.ctaHref}>{hub.ctaLabel}</a>
   </nav>
   <div class="subnav">
     <div class="page subnav-inner">
       <span class="subnav-label">Reviews</span>
-      {h.subnav.map((s) => <a href={s.href}>{s.label}</a>)}
+      {useCases.map((u) => <a href={`#${u.slug}`}>{u.name}</a>)}
     </div>
   </div>
 
@@ -40,41 +49,79 @@ const lead = panel[0];
         <p class="head-trust">
           <span class="mark" />
           <span>
-            {hub.reviewedBy} <a href={lead.path!}>{lead.name}</a> · <span class="tnum">{ledger.reviewed}</span> reviews ·
+            {hub.reviewedBy} <a href={lead.path!}>{lead.name}</a> · <span class="tnum">{ledger.reviewed}</span> reviews published ·
             <span class="tnum">{ledger.sources}</span> sources cited · latest review <span class="tnum">{ledger.latestReviewLabel}</span>
           </span>
         </p>
       </header>
 
-      <section class="mod" id={h.latest.id}>
+      <section class="mod" id="explore">
+        <h2 class="mod-head">{h.exploreHeading}</h2>
+        <ul class="tiles">
+          {
+            useCases.map((u) => {
+              const c = count(u);
+              return (
+                <li>
+                  <a class="tile" href={`#${u.slug}`}>
+                    <span class="tile-name">{u.name}</span>
+                    <span class="tile-blurb">{u.blurb}</span>
+                    <span class="tile-count tnum">{h.countLine(c.reviewed, c.planned)}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+
+      <section class="mod" id="latest">
         <h2 class="mod-head">{h.latest.heading}</h2>
         <div class="latest">
-          <ReviewCard p={h.latest.lead} size="lead" />
+          <ReviewCard c={h.latest.lead} size="lead" />
           <div class="latest-side">
-            {h.latest.side.map((p) => <ReviewCard p={p} size="side" />)}
+            {h.latest.side.map((c) => <ReviewCard c={c} size="side" />)}
           </div>
         </div>
       </section>
 
       {
-        h.modules.map((m) => (
-          <section class="mod" id={m.id}>
+        useCases.map((u) => (
+          <section class="mod" id={u.slug}>
             <div class="mod-top">
-              <h2 class="mod-head">{m.heading}</h2>
-              {'note' in m && m.note && <p class="mod-note">{m.note}</p>}
+              <h2 class="mod-head">{u.name}</h2>
+              <p class="mod-note">{u.blurb}</p>
             </div>
-            <div class:list={['row', `row--${m.items.length}`]}>
-              {m.items.map((p) => (
-                <ReviewCard p={p} />
+            <div class="row">
+              {u.items.map((i) => (
+                <ReviewCard c={toCard(i)} />
               ))}
             </div>
           </section>
         ))
       }
 
+      <section class="mod" id="types">
+        <div class="mod-top">
+          <h2 class="mod-head">{h.typesHeading}</h2>
+          <p class="mod-note">{h.formatsNote}</p>
+        </div>
+        <ul class="types">
+          {
+            productTypes.map((t) => (
+              <li>
+                <span class="type-name">{t.name}</span>
+                <span class="type-blurb">{t.blurb}</span>
+                <span class="type-count tnum">{typeCount(t.name)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
       <section class="mod" id="standard">
         <h2 class="mod-head">{h.trustHeading}</h2>
-        <div class="row row--3 standard">
+        <div class="row row--3">
           {
             standard.slice(0, 3).map((s, i) => (
               <div>
@@ -87,7 +134,7 @@ const lead = panel[0];
         </div>
       </section>
 
-      <section class="mod" id="guides">
+      <section class="mod mod--last" id="guides">
         <h2 class="mod-head">{h.guidesHeading}</h2>
         <div class="row row--3">
           {
@@ -97,21 +144,6 @@ const lead = panel[0];
                 <span class="guide-title">{g.title}</span>
                 <span class="guide-copy">{g.copy}</span>
               </a>
-            ))
-          }
-        </div>
-      </section>
-
-      <section class="mod mod--last">
-        <h2 class="mod-head">{h.comingHeading}</h2>
-        <div class="row row--3">
-          {
-            h.coming.map((c) => (
-              <div class="coming">
-                <span class="coming-name">{c.name}</span>
-                <span class="coming-note">{c.note}</span>
-                <span class="coming-tag">{hub.comingNote}</span>
-              </div>
             ))
           }
         </div>
@@ -134,7 +166,7 @@ const lead = panel[0];
   }
   .subnav-inner {
     display: flex;
-    gap: 28px;
+    gap: 24px;
     align-items: baseline;
     padding-block: 12px;
     white-space: nowrap;
@@ -165,7 +197,7 @@ const lead = panel[0];
   .head-deck {
     font-size: 17px;
     line-height: 28px;
-    max-width: 62ch;
+    max-width: 64ch;
     margin: 24px 0 0;
   }
   .head .finder {
@@ -185,7 +217,6 @@ const lead = panel[0];
     font-weight: 800;
   }
 
-  /* Modules: an uppercase heading on a rule, then a row of cards. */
   .mod {
     padding: 56px 0 14px;
   }
@@ -216,6 +247,48 @@ const lead = panel[0];
     max-width: 60ch;
   }
 
+  /* Explore tiles: eight conditions in the ruled grid (8 divides by 1, 2, 4). */
+  .tiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--rule);
+    background: var(--color-divider);
+    border: var(--rule) solid var(--color-divider);
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 22px 24px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .tile-name {
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .tile:hover .tile-name {
+    color: var(--color-accent);
+  }
+  .tile-blurb {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-78);
+    flex: 1;
+  }
+  .tile-count {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+  }
+
   .latest {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -239,8 +312,7 @@ const lead = panel[0];
   .row--3 {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   }
-  /* Phones: each module becomes a sideways strip, so a module costs one
-     card's height instead of four. Same breakpoint as the nav (BRAND.md §7). */
+  /* Phones: each module becomes a sideways strip. Same breakpoint as the nav. */
   @media (max-width: 720px) {
     .row {
       grid-template-columns: none;
@@ -254,6 +326,37 @@ const lead = panel[0];
     .row > :global(*) {
       scroll-snap-align: start;
     }
+  }
+
+  /* Product types: a ruled index, one line each. */
+  .types {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--rule) solid var(--color-divider);
+  }
+  .types li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .type-name {
+    flex: 0 0 280px;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .type-blurb {
+    flex: 1 1 280px;
+    font-size: 15px;
+    color: var(--ink-78);
+  }
+  .type-count {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--color-accent-700);
   }
 
   .std-num {
@@ -274,8 +377,7 @@ const lead = panel[0];
     margin: 8px 0 0;
   }
 
-  .guide,
-  .coming {
+  .guide {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -287,29 +389,20 @@ const lead = panel[0];
   .guide:hover {
     border-color: var(--color-accent);
   }
-  .guide-kicker,
-  .coming-tag {
+  .guide-kicker {
     font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-accent-700);
   }
-  .guide-title,
-  .coming-name {
+  .guide-title {
     font-weight: 800;
     font-size: 20px;
     line-height: 26px;
   }
-  .guide-copy,
-  .coming-note {
+  .guide-copy {
     font-size: 15px;
     line-height: 24px;
     color: var(--ink-78);
-  }
-  .coming-name {
-    color: var(--ink-64);
-  }
-  .coming-tag {
-    color: var(--ink-70);
   }
 </style>

@@ -1,35 +1,41 @@
 ---
 /**
  * A review card: typographic thumbnail (no stock photography, BRAND.md §5),
- * category kicker, title, two-line dek, and the medical-review byline.
+ * product-type kicker, title, two-line dek, and the medical-review line.
+ * Drafts (PLACEHOLDER content) say so and credit no reviewer.
  */
-import { thumbLabel, type ProductRow } from '../../data/homeVariants';
+import type { Card } from '../../data/reviews/catalog';
 interface Props {
-  p: ProductRow;
+  c: Card;
   size?: 'lead' | 'row' | 'side';
 }
-const { p, size = 'row' } = Astro.props;
-const label = thumbLabel[p.slug] ?? p.title;
+const { c, size = 'row' } = Astro.props;
+const Tag = c.href ? 'a' : 'div';
 ---
 
-<article class:list={['rc', `rc--${size}`]}>
-  <a class="rc-thumb" href={p.href} tabindex="-1" aria-hidden="true">
-    <span class="rc-num tnum">{p.num}</span>
+<article class:list={['rc', `rc--${size}`, { 'is-draft': c.review.kind === 'draft' }]}>
+  <Tag class="rc-thumb" href={c.href ?? undefined} tabindex={c.href ? -1 : undefined} aria-hidden="true">
+    <span class="rc-corner">{c.corner}</span>
     <span class="mark" />
-    <span class="rc-label" style={`--n:${label.length}`}>{label}</span>
-  </a>
+    <span class="rc-label" style={`--n:${Math.max(c.thumb.length, 2)}`}>{c.thumb}</span>
+  </Tag>
   <div class="rc-body">
-    <p class="rc-cat">{p.category}</p>
-    <h3 class="rc-title"><a href={p.href}>{p.title}</a></h3>
-    <p class="rc-dek">{p.copy}</p>
+    <p class="rc-cat">{c.kicker}</p>
+    <h3 class="rc-title">{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
+    <p class="rc-dek">{c.dek}</p>
     {
-      p.reviewer && (
+      c.review.kind === 'reviewed' ? (
         <p class="rc-by">
           <span class="mark" />
           <span>
-            Medically reviewed by <a href={p.reviewer.path}>{p.reviewer.name}, {p.reviewer.credential}</a>
-            <span class="tnum"> · {p.reviewedOn}</span>
+            Medically reviewed by <a href={c.review.path}>{c.review.name}, {c.review.credential}</a>
+            <span class="tnum"> · {c.review.date}</span>
           </span>
+        </p>
+      ) : (
+        <p class="rc-by rc-by--draft">
+          <span class="mark mark--open" />
+          <span>Draft · medical reviewer to be assigned</span>
         </p>
       )
     }
@@ -50,7 +56,7 @@ const label = thumbLabel[p.slug] ?? p.title;
     flex: 0 0 168px;
   }
 
-  /* The thumbnail: a ruled 4:3 tile, the scan's short name set large. */
+  /* The thumbnail: a ruled 4:3 tile, the product's short name set large. */
   .rc-thumb {
     position: relative;
     display: block;
@@ -61,7 +67,7 @@ const label = thumbLabel[p.slug] ?? p.title;
     overflow: hidden;
     container-type: inline-size;
   }
-  .rc-thumb:hover {
+  a.rc-thumb:hover {
     border-color: var(--color-accent);
   }
   .rc-thumb .mark {
@@ -69,12 +75,13 @@ const label = thumbLabel[p.slug] ?? p.title;
     top: 14px;
     right: 14px;
   }
-  .rc-num {
+  .rc-corner {
     position: absolute;
     top: 10px;
     left: 14px;
     font-weight: 800;
     font-size: 13px;
+    font-feature-settings: 'tnum' 1;
   }
   .rc-label {
     position: absolute;
@@ -84,6 +91,7 @@ const label = thumbLabel[p.slug] ?? p.title;
     font-size: min(84px, calc(88cqw / (var(--n) * 0.7)));
     line-height: 0.86;
     letter-spacing: -0.03em;
+    white-space: nowrap;
   }
   .rc--lead .rc-label {
     font-size: min(180px, calc(88cqw / (var(--n) * 0.7)));
@@ -92,13 +100,17 @@ const label = thumbLabel[p.slug] ?? p.title;
     font-size: min(44px, calc(88cqw / (var(--n) * 0.7)));
     left: 8px;
   }
-  .rc--side .rc-num {
+  .rc--side .rc-corner {
     font-size: 12px;
     left: 10px;
   }
   .rc--side .rc-thumb .mark {
     top: 10px;
     right: 10px;
+  }
+  .mark--open {
+    background: transparent;
+    border: var(--rule) solid var(--color-divider);
   }
 
   .rc-body p {
@@ -159,6 +171,12 @@ const label = thumbLabel[p.slug] ?? p.title;
     width: 6px;
     height: 6px;
     transform: translateY(-1px);
+  }
+  .rc-by .mark--open {
+    border-width: 1px;
+  }
+  .rc-by--draft {
+    color: var(--ink-64);
   }
   .rc-by a {
     color: var(--color-text);

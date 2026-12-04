@@ -1,0 +1,82 @@
+---
+/**
+ * The medical review panel as a ruled list. Named reviewers link to their bio;
+ * open seats are shown as open (PLACEHOLDER), never filled with a made-up name.
+ */
+import { hub, panel } from '../../data/homeVariants';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<ul class:list={['panel', { 'panel--compact': compact }]}>
+  {
+    panel.map((p) => (
+      <li class:list={['panel-row', { 'is-open': p.open }]}>
+        <span class:list={['mark', { 'mark--open': p.open }]} />
+        <div class="panel-who">
+          <p class="panel-specialty">{p.specialty}</p>
+          <p class="panel-name">{p.path ? <a href={p.path}>{p.name}</a> : p.name}</p>
+          <p class="panel-note">
+            {p.open ? hub.openSeatNote : `${p.reviewedCount} reviews signed`}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .panel {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--rule) solid var(--color-divider);
+  }
+  .panel-row {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .panel--compact .panel-row {
+    padding: 14px 0;
+  }
+  .mark--open {
+    background: transparent;
+    border: var(--rule) solid var(--color-divider);
+  }
+  .panel-who p {
+    margin: 0;
+  }
+  .panel-specialty {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+  }
+  .is-open .panel-specialty {
+    color: var(--ink-70);
+  }
+  .panel-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 28px;
+    margin-top: 4px !important;
+  }
+  .panel-name a {
+    color: inherit;
+  }
+  .is-open .panel-name {
+    color: var(--ink-64);
+  }
+  .panel-note {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-70);
+  }
+</style>

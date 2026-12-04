@@ -1,0 +1,73 @@
+---
+/**
+ * Nav for the homepage concepts, plus a thin preview bar linking the four.
+ * Same classes as Nav.astro; only the links and the single CTA differ.
+ */
+import { site } from '../../data/site';
+import { hub, variants } from '../../data/homeVariants';
+
+interface Props {
+  current: number;
+}
+const { current } = Astro.props;
+const v = variants.find((x) => x.id === current)!;
+---
+
+<div class="preview-bar">
+  <div class="page preview-inner">
+    <span class="preview-label">Homepage concept {current} of {variants.length}: <strong>{v.name}</strong></span>
+    <span class="preview-links">
+      {
+        variants.map((x) => (
+          <a href={x.path} aria-current={x.id === current ? 'page' : undefined}>
+            {x.id}
+          </a>
+        ))
+      }
+    </span>
+  </div>
+</div>
+
+<nav class="nav">
+  <a class="nav-brand" href="/">{site.name}</a>
+  <span class="nav-links">
+    {hub.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </span>
+  <a class="btn btn-primary" href={hub.ctaHref}>{hub.ctaLabel}</a>
+</nav>
+
+<style>
+  .preview-bar {
+    border-bottom: var(--rule) solid var(--color-divider);
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-70);
+  }
+  .preview-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 8px;
+  }
+  .preview-label strong {
+    color: var(--color-text);
+    font-weight: 800;
+  }
+  .preview-links {
+    display: flex;
+    gap: 4px;
+  }
+  .preview-links a {
+    display: inline-block;
+    min-width: 24px;
+    text-align: center;
+    font-weight: 800;
+    color: var(--color-text);
+    text-decoration: none;
+    font-feature-settings: 'tnum' 1;
+  }
+  .preview-links a[aria-current='page'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+</style>

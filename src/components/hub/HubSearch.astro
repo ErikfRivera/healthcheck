@@ -1,0 +1,58 @@
+---
+/**
+ * Review finder: one ruled instrument, like the current hero finder. Without
+ * JS it submits to the comparison page; with JS it opens the chosen review.
+ */
+import { hub, products } from '../../data/homeVariants';
+---
+
+<form class="finder hub-search" action={hub.ctaHref} method="get">
+  <select class="finder-field hub-search-select" name="review" aria-label={hub.searchPlaceholder}>
+    <option value="">{hub.searchPlaceholder}…</option>
+    {products.map((p) => <option value={p.href}>{p.title}</option>)}
+  </select>
+  <button type="submit" class="btn btn-primary finder-submit">{hub.searchCta}</button>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('.hub-search')) {
+    form.addEventListener('submit', (e) => {
+      const value = (form.elements.namedItem('review') as HTMLSelectElement).value;
+      if (value) {
+        e.preventDefault();
+        location.href = value;
+      }
+    });
+  }
+</script>
+
+<style>
+  .finder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rule);
+    margin-top: 36px;
+    max-width: 640px;
+    border: var(--rule) solid var(--color-divider);
+    background: var(--color-divider);
+  }
+  .finder-field {
+    height: 52px;
+    border: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 0 16px;
+    outline-offset: -2px;
+    border-radius: 0;
+  }
+  .hub-search-select {
+    flex: 2 1 260px;
+    min-width: 200px;
+  }
+  .finder-submit {
+    flex: 1 0 auto;
+    height: 52px;
+  }
+</style>

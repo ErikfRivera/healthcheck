@@ -1,0 +1,254 @@
+---
+/** Homepage concept 2 — Reviewers first. See src/data/homeVariants.ts. */
+import Base from '../layouts/Base.astro';
+import HubNav from '../components/hub/HubNav.astro';
+import HubBand from '../components/hub/HubBand.astro';
+import ReviewPanel from '../components/hub/ReviewPanel.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { variants, ledger, products, standard, hub } from '../data/homeVariants';
+
+const v = variants[1];
+---
+
+<Base title={`Concept ${v.id}: ${v.name} — HealthCheck.org`} description={v.summary} noindex>
+  <HubNav current={v.id} />
+  <main id="main">
+    <div class="page">
+      <section class="hero" id="reviewers">
+        <div class="hero-text">
+          <span class="kicker">{v.kicker}</span>
+          <h1 class="hero-headline">{v.headline.map((l) => <span>{l}</span>)}</h1>
+          <p class="hero-body">{v.body}</p>
+          <p class="hero-facts tnum">
+            <strong>{ledger.reviewed}</strong> of {ledger.products} reviews medically reviewed · latest {ledger.latestReviewLabel}
+          </p>
+        </div>
+        <aside class="hero-panel" aria-label={v.panelKicker}>
+          <span class="kicker">{v.panelKicker}</span>
+          <ReviewPanel compact />
+        </aside>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="standard" id="standard">
+        <span class="kicker kicker--spaced">The review standard</span>
+        <ol class="standard-grid">
+          {
+            standard.map((s) => (
+              <li>
+                <span class="mark" />
+                <p>
+                  <strong>{s.title}</strong> <span>{s.copy}</span>
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="products" id="reviews">
+        <div class="section-head">
+          <span class="kicker">{v.productsKicker}</span>
+          <a class="btn btn-ghost" href={hub.ctaHref}>{hub.allReviews(ledger.products)}</a>
+        </div>
+        <div class="grid">
+          {
+            products.map((p) => (
+              <article class="card">
+                <div class="card-head">
+                  <p class="card-cat">{p.category}</p>
+                  <span class="mark" />
+                </div>
+                <h2 class="card-title">
+                  <a href={p.href}>{p.title}</a>
+                </h2>
+                <p class="card-copy">{p.copy}</p>
+                {p.reviewer && (
+                  <p class="card-review">
+                    <span class="card-review-label">{hub.reviewedBy}</span>
+                    <a href={p.reviewer.path}>
+                      {p.reviewer.name}, {p.reviewer.credential}
+                    </a>
+                    <span class="tnum"> · {p.reviewedOn}</span>
+                  </p>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="scope">
+        <span class="kicker">{v.scopeKicker}</span>
+        <p class="scope-quote">{hub.reviewScope}</p>
+      </section>
+    </div>
+
+    <HubBand headline={v.closing} />
+    <div class="page"><SiteFooter /></div>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 56px clamp(32px, 6vw, 98px);
+    padding: 98px 0 84px;
+    align-items: end;
+  }
+  .hero-text {
+    grid-column: span 1;
+  }
+  .hero-headline {
+    font-weight: 800;
+    font-size: clamp(38px, 4.4vw, 58px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 0 -0.058em;
+  }
+  .hero-headline span {
+    display: block;
+  }
+  .hero-body {
+    font-size: 17px;
+    line-height: 28px;
+    max-width: 52ch;
+    margin: 36px 0 0;
+  }
+  .hero-facts {
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--ink-70);
+    margin: 18px 0 0;
+  }
+  .hero-facts strong {
+    color: var(--color-text);
+  }
+  .hero-panel {
+    max-width: 420px;
+    width: 100%;
+    justify-self: end;
+  }
+
+  .standard {
+    padding: 84px 0;
+  }
+  .standard-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px clamp(24px, 4vw, 64px);
+  }
+  .standard-grid li {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .standard-grid p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 26px;
+  }
+  .standard-grid strong {
+    font-weight: 800;
+  }
+  .standard-grid p span {
+    color: var(--ink-78);
+  }
+
+  .products {
+    padding: 84px 0 70px;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--rule);
+    background: var(--color-divider);
+    border: var(--rule) solid var(--color-divider);
+  }
+  .card {
+    background: var(--color-bg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .card-cat {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+    margin: 0;
+  }
+  .card-title {
+    font-size: 22px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-title a:hover {
+    color: var(--color-accent);
+  }
+  .card-copy {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+    margin: 0;
+    flex: 1;
+  }
+  /* The signature line: a rule, then who signed and when. */
+  .card-review {
+    margin: 0;
+    padding-top: 14px;
+    border-top: var(--rule) solid var(--color-divider);
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-70);
+  }
+  .card-review-label {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .card-review a {
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .scope {
+    padding: 70px 0 98px;
+  }
+  .scope-quote {
+    font-weight: 800;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    max-width: 36ch;
+    margin: 0;
+  }
+</style>

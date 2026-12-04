@@ -1,0 +1,171 @@
+---
+/**
+ * A review card: typographic thumbnail (no stock photography, BRAND.md §5),
+ * category kicker, title, two-line dek, and the medical-review byline.
+ */
+import { thumbLabel, type ProductRow } from '../../data/homeVariants';
+interface Props {
+  p: ProductRow;
+  size?: 'lead' | 'row' | 'side';
+}
+const { p, size = 'row' } = Astro.props;
+const label = thumbLabel[p.slug] ?? p.title;
+---
+
+<article class:list={['rc', `rc--${size}`]}>
+  <a class="rc-thumb" href={p.href} tabindex="-1" aria-hidden="true">
+    <span class="rc-num tnum">{p.num}</span>
+    <span class="mark" />
+    <span class="rc-label" style={`--n:${label.length}`}>{label}</span>
+  </a>
+  <div class="rc-body">
+    <p class="rc-cat">{p.category}</p>
+    <h3 class="rc-title"><a href={p.href}>{p.title}</a></h3>
+    <p class="rc-dek">{p.copy}</p>
+    {
+      p.reviewer && (
+        <p class="rc-by">
+          <span class="mark" />
+          <span>
+            Medically reviewed by <a href={p.reviewer.path}>{p.reviewer.name}, {p.reviewer.credential}</a>
+            <span class="tnum"> · {p.reviewedOn}</span>
+          </span>
+        </p>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .rc {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .rc--side {
+    flex-direction: row;
+    gap: 20px;
+  }
+  .rc--side .rc-thumb {
+    flex: 0 0 168px;
+  }
+
+  /* The thumbnail: a ruled 4:3 tile, the scan's short name set large. */
+  .rc-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    border: var(--rule) solid var(--color-divider);
+    color: var(--color-text);
+    text-decoration: none;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  .rc-thumb:hover {
+    border-color: var(--color-accent);
+  }
+  .rc-thumb .mark {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+  .rc-num {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .rc-label {
+    position: absolute;
+    left: 12px;
+    bottom: 0;
+    font-weight: 800;
+    font-size: min(84px, calc(88cqw / (var(--n) * 0.7)));
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+  }
+  .rc--lead .rc-label {
+    font-size: min(180px, calc(88cqw / (var(--n) * 0.7)));
+  }
+  .rc--side .rc-label {
+    font-size: min(44px, calc(88cqw / (var(--n) * 0.7)));
+    left: 8px;
+  }
+  .rc--side .rc-num {
+    font-size: 12px;
+    left: 10px;
+  }
+  .rc--side .rc-thumb .mark {
+    top: 10px;
+    right: 10px;
+  }
+
+  .rc-body p {
+    margin: 0;
+  }
+  .rc-cat {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+  }
+  .rc-title {
+    font-size: 20px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    margin: 6px 0 0;
+  }
+  .rc--lead .rc-title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .rc-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .rc-title a:hover {
+    color: var(--color-accent);
+  }
+  .rc-dek {
+    margin-top: 8px !important;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rc--lead .rc-dek {
+    font-size: 16px;
+    line-height: 26px;
+    -webkit-line-clamp: 3;
+  }
+  .rc--side .rc-dek {
+    display: none;
+  }
+  .rc-by {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-top: 12px !important;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-70);
+  }
+  .rc-by .mark {
+    width: 6px;
+    height: 6px;
+    transform: translateY(-1px);
+  }
+  .rc-by a {
+    color: var(--color-text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .rc-by a:hover {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,315 @@
+---
+/**
+ * Homepage concept: reviews hub. Pattern: page header, category sub-nav,
+ * then stacked modules of three or four cards. Copy and data live in
+ * src/data/homeVariants.ts (`reviewsHub`).
+ */
+import Base from '../layouts/Base.astro';
+import ReviewCard from '../components/hub/ReviewCard.astro';
+import HubSearch from '../components/hub/HubSearch.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/site';
+import { reviewsHub as h, hub, ledger, standard, panel } from '../data/homeVariants';
+
+const lead = panel[0];
+---
+
+<Base title={`${h.title} — ${site.name}`} description={h.deck} noindex>
+  <nav class="nav">
+    <a class="nav-brand" href="/"><img src="/logo.svg" alt={site.name} width="168" height="34" /></a>
+    <span class="nav-links">
+      <a href="#latest">Reviews</a>
+      <a href="#standard">How we review</a>
+      <a href={lead.path!}>Reviewers</a>
+    </span>
+    <a class="btn btn-primary" href={hub.ctaHref}>{hub.ctaLabel}</a>
+  </nav>
+  <div class="subnav">
+    <div class="page subnav-inner">
+      <span class="subnav-label">Reviews</span>
+      {h.subnav.map((s) => <a href={s.href}>{s.label}</a>)}
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="page">
+      <header class="head">
+        <h1 class="head-title">{h.title}</h1>
+        <p class="head-deck">{h.deck}</p>
+        <HubSearch />
+        <p class="head-trust">
+          <span class="mark" />
+          <span>
+            {hub.reviewedBy} <a href={lead.path!}>{lead.name}</a> · <span class="tnum">{ledger.reviewed}</span> reviews ·
+            <span class="tnum">{ledger.sources}</span> sources cited · latest review <span class="tnum">{ledger.latestReviewLabel}</span>
+          </span>
+        </p>
+      </header>
+
+      <section class="mod" id={h.latest.id}>
+        <h2 class="mod-head">{h.latest.heading}</h2>
+        <div class="latest">
+          <ReviewCard p={h.latest.lead} size="lead" />
+          <div class="latest-side">
+            {h.latest.side.map((p) => <ReviewCard p={p} size="side" />)}
+          </div>
+        </div>
+      </section>
+
+      {
+        h.modules.map((m) => (
+          <section class="mod" id={m.id}>
+            <div class="mod-top">
+              <h2 class="mod-head">{m.heading}</h2>
+              {'note' in m && m.note && <p class="mod-note">{m.note}</p>}
+            </div>
+            <div class:list={['row', `row--${m.items.length}`]}>
+              {m.items.map((p) => (
+                <ReviewCard p={p} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
+
+      <section class="mod" id="standard">
+        <h2 class="mod-head">{h.trustHeading}</h2>
+        <div class="row row--3 standard">
+          {
+            standard.slice(0, 3).map((s, i) => (
+              <div>
+                <p class="std-num tnum">0{i + 1}</p>
+                <h3 class="std-title">{s.title}</h3>
+                <p class="std-copy">{s.copy}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="mod" id="guides">
+        <h2 class="mod-head">{h.guidesHeading}</h2>
+        <div class="row row--3">
+          {
+            hub.guides.map((g) => (
+              <a class="guide" href={g.href}>
+                <span class="guide-kicker">{g.kicker}</span>
+                <span class="guide-title">{g.title}</span>
+                <span class="guide-copy">{g.copy}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="mod mod--last">
+        <h2 class="mod-head">{h.comingHeading}</h2>
+        <div class="row row--3">
+          {
+            h.coming.map((c) => (
+              <div class="coming">
+                <span class="coming-name">{c.name}</span>
+                <span class="coming-note">{c.note}</span>
+                <span class="coming-tag">{hub.comingNote}</span>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="page"><hr class="rule" /><SiteFooter /></div>
+  </main>
+</Base>
+
+<style>
+  .nav-brand img {
+    height: 26px;
+    width: auto;
+  }
+
+  .subnav {
+    border-bottom: var(--rule) solid var(--color-divider);
+    overflow-x: auto;
+  }
+  .subnav-inner {
+    display: flex;
+    gap: 28px;
+    align-items: baseline;
+    padding-block: 12px;
+    white-space: nowrap;
+  }
+  .subnav-label {
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .subnav a {
+    font-size: 14px;
+    color: var(--ink-78);
+    text-decoration: none;
+  }
+  .subnav a:hover {
+    color: var(--color-accent);
+  }
+
+  .head {
+    padding: 70px 0 56px;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .head-title {
+    font-size: clamp(42px, 5.4vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 0 -0.058em;
+  }
+  .head-deck {
+    font-size: 17px;
+    line-height: 28px;
+    max-width: 62ch;
+    margin: 24px 0 0;
+  }
+  .head .finder {
+    margin-top: 28px;
+  }
+  .head-trust {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin: 24px 0 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-70);
+  }
+  .head-trust a {
+    color: var(--color-text);
+    font-weight: 800;
+  }
+
+  /* Modules: an uppercase heading on a rule, then a row of cards. */
+  .mod {
+    padding: 56px 0 14px;
+  }
+  .mod--last {
+    padding-bottom: 84px;
+  }
+  .mod-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+  }
+  .mod-head {
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+    padding-top: 14px;
+    border-top: var(--rule) solid var(--color-text);
+    display: inline-block;
+  }
+  .mod-note {
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: var(--ink-70);
+    max-width: 60ch;
+  }
+
+  .latest {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 42px clamp(24px, 4vw, 56px);
+  }
+  .latest-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .latest-side > :global(.rc) {
+    padding-bottom: 24px;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+
+  .row {
+    display: grid;
+    gap: 42px clamp(20px, 3vw, 36px);
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+  .row--3 {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  /* Phones: each module becomes a sideways strip, so a module costs one
+     card's height instead of four. Same breakpoint as the nav (BRAND.md §7). */
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 78%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 20px;
+      padding-bottom: 8px;
+    }
+    .row > :global(*) {
+      scroll-snap-align: start;
+    }
+  }
+
+  .std-num {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--color-accent-700);
+    margin: 0 0 10px;
+  }
+  .std-title {
+    font-size: 20px;
+    line-height: 28px;
+    margin: 0;
+  }
+  .std-copy {
+    font-size: 15px;
+    line-height: 26px;
+    color: var(--ink-78);
+    margin: 8px 0 0;
+  }
+
+  .guide,
+  .coming {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border: var(--rule) solid var(--color-divider);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .guide:hover {
+    border-color: var(--color-accent);
+  }
+  .guide-kicker,
+  .coming-tag {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+  }
+  .guide-title,
+  .coming-name {
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .guide-copy,
+  .coming-note {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-78);
+  }
+  .coming-name {
+    color: var(--ink-64);
+  }
+  .coming-tag {
+    color: var(--ink-70);
+  }
+</style>

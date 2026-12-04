@@ -32,8 +32,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
-      // The homepage design previews (/home-v1/ … /home-v4/, /home-pitch/) are noindex.
-      filter: (page) => !/\/home-(v\d|pitch)\/$/.test(page),
+      // The homepage design previews (/home-v1/ … /home-v4/, /home-pitch/, /home-reviews/) are noindex.
+      filter: (page) => !/\/home-(v\d|pitch|reviews)\/$/.test(page),
       serialize(item) {
         const date = lastmod.get(item.url);
         return date ? { ...item, lastmod: date } : item;

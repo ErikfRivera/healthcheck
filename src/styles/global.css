@@ -16,8 +16,8 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
   font-weight: 400;
   text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
@@ -32,7 +32,7 @@ h6 {
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
   line-height: 1.12;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   margin: 0 0 var(--space-2);
 }
 
@@ -41,15 +41,15 @@ h2 { font-size: 32px; }
 h3 { font-size: 25px; }
 h4 { font-size: 20px; }
 h5 { font-size: 16px; }
-h6 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+h6 { font-family: var(--font-body); font-size: 13px; font-weight: 600; }
 
 p { margin: 0 0 var(--space-3); }
 
 a {
-  color: var(--color-accent-700);
+  color: var(--color-support);
   text-underline-offset: 3px;
 }
-a:hover { color: var(--color-accent); }
+a:hover { color: var(--color-support-700); }
 
 img {
   display: block;
@@ -92,8 +92,8 @@ figure { margin: 0; }
   padding: 0 var(--page-gutter);
 }
 
-/* The system's structural line. Sections are separated by rules, not by
-   cards or shadows. */
+/* A hairline between sections. Inside sections, space and soft colour
+   fields do the grouping (BRAND.md §4). */
 .rule {
   height: var(--rule);
   border: 0;
@@ -101,20 +101,19 @@ figure { margin: 0; }
   background: var(--color-divider);
 }
 
-/* Section label. Uppercase, tracked, crimson — the one place the accent is
-   used on type. */
+/* Section label: sentence case, clinic green, semibold. */
 .kicker {
   display: block;
-  font-size: 13px;
-  line-height: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent-700);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--color-support);
   margin: 0 0 14px;
 }
 .kicker--spaced { margin-bottom: 42px; }
 
-/* The 10px accent square — the system's only ornament. */
+/* The crimson square from the logo's full stop. Used sparingly: the logo,
+   and "published" marks. */
 .mark {
   display: inline-block;
   width: 10px;
@@ -134,15 +133,15 @@ figure { margin: 0; }
   gap: 6px;
   cursor: pointer;
   text-decoration: none;
-  font-family: var(--font-heading);
-  font-weight: var(--font-heading-weight);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
   line-height: 1.2;
   color: var(--color-text);
   background: transparent;
   border: 1px solid transparent;
-  padding: var(--space-2) calc(var(--space-3) * 1.2);
-  border-radius: var(--radius-md);
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
 }
 .btn:disabled {
   opacity: 0.45;
@@ -150,22 +149,22 @@ figure { margin: 0; }
 }
 
 .btn-primary {
-  background: var(--color-accent);
+  background: var(--color-text);
   color: var(--color-bg);
 }
-.btn-primary:hover { background: var(--color-accent-600); color: var(--color-bg); }
-.btn-primary:active { background: var(--color-accent-700); }
+.btn-primary:hover { background: var(--color-support-700); color: var(--color-bg); }
+.btn-primary:active { background: var(--color-support); }
 
-.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary { border-color: var(--color-line); }
 .btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
 .btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
 
 .btn-ghost {
-  color: var(--color-accent);
-  padding-inline: var(--space-1);
+  color: var(--color-support);
+  padding-inline: var(--space-3);
 }
-.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
-.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-ghost:hover { background: var(--color-support-100); }
+.btn-ghost:active { background: var(--color-support-200); }
 
 /* Inverted ghost — the outlined button that sits on the crimson band. */
 .btn-ghost--invert {
@@ -185,15 +184,15 @@ figure { margin: 0; }
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-6);
+  padding: 18px var(--space-4);
   padding-inline: max(24px, calc((100% - var(--page-max)) / 2 + 48px));
   border-bottom: var(--rule) solid var(--color-divider);
 }
 .nav-brand {
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
-  font-size: 18px;
+  font-size: 22px;
   margin-right: auto;
   color: inherit;
   text-decoration: none;
@@ -206,10 +205,10 @@ figure { margin: 0; }
 .nav-links a {
   color: inherit;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
 }
 .nav-links a:hover,
-.nav-links a[aria-current='page'] { color: var(--color-accent); }
+.nav-links a[aria-current='page'] { color: var(--color-support); }
 
 .nav-links {
   display: contents;

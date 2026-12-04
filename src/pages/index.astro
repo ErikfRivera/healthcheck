@@ -1,8 +1,9 @@
 ---
 /**
- * Homepage: the reviews hub. Pattern: page header, condition sub-nav,
- * "explore by condition" tiles, a lead story, then one module per use case.
- * Data and copy: src/data/reviews/catalog.ts. Draft cards are PLACEHOLDERS.
+ * Homepage: the reviews hub, in the editorial system (BRAND.md).
+ * Pattern: headline with the lead review beside it, a linen band of
+ * conditions, the latest reviews, one module per condition, product types,
+ * how we review, guides. Data and copy: src/data/reviews/catalog.ts.
  */
 import Base from '../layouts/Base.astro';
 import ReviewCard from '../components/hub/ReviewCard.astro';
@@ -13,6 +14,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 import { hub, ledger, standard } from '../data/homeVariants';
 import { hubPage as h, useCases, productTypes, toCard } from '../data/reviews/catalog';
+import { icons, tones } from '../data/reviews/icons';
 
 const count = (u: (typeof useCases)[number]) => ({
   reviewed: u.items.filter((i) => i.status === 'reviewed').length,
@@ -29,56 +31,72 @@ const typeCount = (t: string) =>
   <ReviewsNav />
 
   <main id="main">
-    <div class="page">
-      <header class="head">
-        <h1 class="head-title">{h.title}</h1>
-        <p class="head-deck">{h.deck}</p>
+    <div class="page hero">
+      <header class="hero-text">
+        <h1 class="hero-title">{h.headline}</h1>
+        <p class="hero-deck">{h.deck}</p>
         <HubSearch />
-        <p class="head-trust">
-          <span class="mark" />
+        <p class="hero-trust">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
           <span>
-            Reviewed by our <a href="#standard">panel of physicians</a> · <span class="tnum">{ledger.reviewed}</span> reviews published ·
-            <span class="tnum">{ledger.sources}</span> sources cited · latest review <span class="tnum">{ledger.latestReviewLabel}</span>
+            {h.trustLine}
+            <span class="hero-ledger">
+              <span class="tnum">{ledger.reviewed}</span> reviews published, <span class="tnum">{ledger.sources}</span> sources
+              cited, latest on <span class="tnum">{ledger.latestReviewLabel}</span>.
+            </span>
           </span>
         </p>
       </header>
+      <div class="hero-lead">
+        <ReviewCard c={h.latest.lead} size="lead" />
+      </div>
+    </div>
 
-      <section class="mod" id="explore">
-        <h2 class="mod-head">{h.exploreHeading}</h2>
-        <ul class="tiles">
+    <section class="band" id="explore">
+      <div class="page">
+        <h2 class="sec-head">{h.exploreHeading}</h2>
+        <ul class="pills">
           {
             useCases.map((u) => {
               const c = count(u);
+              const t = tones[u.slug];
               return (
                 <li>
-                  <a class="tile" href={`/reviews/${u.slug}/`}>
-                    <span class="tile-name">{u.name}</span>
-                    <span class="tile-blurb">{u.blurb}</span>
-                    <span class="tile-count tnum">{h.countLine(c.reviewed, c.planned)}</span>
+                  <a class="pill" href={`/reviews/${u.slug}/`} style={`--tint:${t.tint};--ink:${t.ink}`}>
+                    <span class="pill-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons[u.slug]} />
+                      </svg>
+                    </span>
+                    <span class="pill-text">
+                      <span class="pill-name">{u.name}</span>
+                      <span class="pill-count tnum">{h.countLine(c.reviewed, c.planned)}</span>
+                    </span>
                   </a>
                 </li>
               );
             })
           }
         </ul>
-      </section>
+      </div>
+    </section>
 
+    <div class="page">
       <section class="mod" id="latest">
-        <h2 class="mod-head">{h.latest.heading}</h2>
-        <div class="latest">
-          <ReviewCard c={h.latest.lead} size="lead" />
-          <div class="latest-side">
-            {h.latest.side.map((c) => <ReviewCard c={c} size="side" />)}
-          </div>
-        </div>
+        <h2 class="sec-head">{h.latest.heading}</h2>
+        <div class="row">{h.latest.side.map((c) => <ReviewCard c={c} />)}</div>
       </section>
 
       {
         useCases.map((u) => (
           <section class="mod" id={u.slug}>
             <div class="mod-top">
-              <h2 class="mod-head"><a href={`/reviews/${u.slug}/`}>{u.name}</a></h2>
-              <p class="mod-note">{u.blurb}</p>
+              <h2 class="sec-head">
+                <a href={`/reviews/${u.slug}/`}>{u.name}</a>
+              </h2>
+              <a class="mod-all" href={`/reviews/${u.slug}/`}>
+                {h.allLink(u.name)} <span aria-hidden="true">→</span>
+              </a>
             </div>
             <div class="row">
               {u.items.map((i) => (
@@ -91,9 +109,9 @@ const typeCount = (t: string) =>
 
       <section class="mod" id="types">
         <div class="mod-top">
-          <h2 class="mod-head">{h.typesHeading}</h2>
-          <p class="mod-note">{h.formatsNote}</p>
+          <h2 class="sec-head">{h.typesHeading}</h2>
         </div>
+        <p class="mod-note">{h.formatsNote}</p>
         <ul class="types">
           {
             productTypes.map((t) => (
@@ -106,25 +124,28 @@ const typeCount = (t: string) =>
           }
         </ul>
       </section>
+    </div>
 
-      <section class="mod" id="standard">
-        <h2 class="mod-head">{h.trustHeading}</h2>
-        <div class="row row--3">
+    <section class="trust" id="standard">
+      <div class="page">
+        <h2 class="sec-head">{h.trustHeading}</h2>
+        <div class="trust-grid">
           {
-            standard.slice(0, 3).map((s, i) => (
+            standard.slice(0, 3).map((s) => (
               <div>
-                <p class="std-num tnum">0{i + 1}</p>
-                <h3 class="std-title">{s.title}</h3>
-                <p class="std-copy">{s.copy}</p>
+                <h3 class="trust-title">{s.title}</h3>
+                <p class="trust-copy">{s.copy}</p>
               </div>
             ))
           }
         </div>
-      </section>
+      </div>
+    </section>
 
+    <div class="page">
       <section class="mod mod--last" id="guides">
-        <h2 class="mod-head">{h.guidesHeading}</h2>
-        <div class="row row--3">
+        <h2 class="sec-head">{h.guidesHeading}</h2>
+        <div class="guides">
           {
             hub.guides.map((g) => (
               <a class="guide" href={g.href}>
@@ -136,157 +157,180 @@ const typeCount = (t: string) =>
           }
         </div>
       </section>
+      <hr class="rule" />
+      <SiteFooter />
     </div>
-
-    <div class="page"><hr class="rule" /><SiteFooter /></div>
   </main>
 </Base>
 
 <style>
-  .head {
-    padding: 70px 0 56px;
-    border-bottom: var(--rule) solid var(--color-divider);
-  }
-  .head-title {
-    font-size: clamp(42px, 5.4vw, 72px);
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-    margin: 0 0 0 -0.058em;
-  }
-  .head-deck {
-    font-size: 17px;
-    line-height: 28px;
-    max-width: 64ch;
-    margin: 24px 0 0;
-  }
-  .head .finder {
-    margin-top: 28px;
-  }
-  .head-trust {
+  .hero {
     display: flex;
-    gap: 12px;
-    align-items: baseline;
-    margin: 24px 0 0;
+    flex-wrap: wrap;
+    gap: 40px clamp(32px, 5vw, 72px);
+    align-items: flex-start;
+    padding-top: clamp(36px, 6vw, 72px);
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+  .hero-text {
+    flex: 999 1 480px;
+    min-width: 0;
+  }
+  .hero-lead {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+  .hero-title {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 15em;
+  }
+  .hero-deck {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-70);
+    max-width: 34em;
+    margin: 22px 0 0;
+  }
+  .hero-trust {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 26px 0 0;
+    max-width: 38em;
     font-size: 14px;
     line-height: 22px;
     color: var(--ink-70);
   }
-  .head-trust a {
+  .hero-trust svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: var(--color-support);
+    stroke-width: 2;
+  }
+  .hero-ledger {
+    display: block;
+    color: var(--ink-64);
+  }
+
+  .band {
+    background: var(--color-surface);
+    padding: 52px 0 56px;
+  }
+  .sec-head {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.15;
+    margin: 0 0 24px;
+  }
+  .sec-head a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .sec-head a:hover {
+    color: var(--color-support);
+  }
+
+  .pills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 10px 18px 10px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
     color: var(--color-text);
-    font-weight: 800;
+    text-decoration: none;
+  }
+  .pill:hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .pill-icon {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pill-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pill-name {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pill-count {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-64);
   }
 
   .mod {
-    padding: 56px 0 14px;
+    padding: 64px 0 0;
   }
   .mod--last {
-    padding-bottom: 84px;
+    padding-bottom: 72px;
   }
   .mod-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 8px 24px;
+    gap: 0 24px;
   }
-  .mod-head a {
-    color: inherit;
-    text-decoration: none;
-  }
-  .mod-head a:hover {
-    color: var(--color-accent);
-  }
-  .mod-head {
+  .mod-all {
     font-size: 15px;
-    line-height: 20px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin: 0 0 24px;
-    padding-top: 14px;
-    border-top: var(--rule) solid var(--color-text);
-    display: inline-block;
+    font-weight: 500;
+    text-decoration: none;
+    margin-bottom: 24px;
   }
   .mod-note {
-    margin: 0 0 24px;
-    font-size: 14px;
+    margin: -8px 0 20px;
+    font-size: 15px;
     color: var(--ink-70);
     max-width: 60ch;
   }
 
-  /* Explore tiles: eight conditions in the ruled grid (8 divides by 1, 2, 4). */
-  .tiles {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: var(--rule);
-    background: var(--color-divider);
-    border: var(--rule) solid var(--color-divider);
-  }
-  .tile {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    height: 100%;
-    padding: 22px 24px;
-    background: var(--color-bg);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-  .tile-name {
-    font-weight: 800;
-    font-size: 20px;
-    line-height: 26px;
-  }
-  .tile:hover .tile-name {
-    color: var(--color-accent);
-  }
-  .tile-blurb {
-    font-size: 14px;
-    line-height: 22px;
-    color: var(--ink-78);
-    flex: 1;
-  }
-  .tile-count {
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent-700);
-  }
-
-  .latest {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 42px clamp(24px, 4vw, 56px);
-  }
-  .latest-side {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .latest-side > :global(.rc) {
-    padding-bottom: 24px;
-    border-bottom: var(--rule) solid var(--color-divider);
-  }
-
   .row {
     display: grid;
-    gap: 42px clamp(20px, 3vw, 36px);
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  }
-  .row--3 {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 36px 28px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   }
   /* Phones: each module becomes a sideways strip. Same breakpoint as the nav. */
   @media (max-width: 720px) {
     .row {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: 78%;
+      grid-auto-columns: 76%;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      gap: 20px;
+      gap: 18px;
       padding-bottom: 8px;
     }
     .row > :global(*) {
@@ -294,7 +338,6 @@ const typeCount = (t: string) =>
     }
   }
 
-  /* Product types: a ruled index, one line each. */
   .types {
     list-style: none;
     margin: 0;
@@ -311,64 +354,75 @@ const typeCount = (t: string) =>
   }
   .type-name {
     flex: 0 0 280px;
-    font-weight: 800;
-    font-size: 18px;
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: 19px;
   }
   .type-blurb {
     flex: 1 1 280px;
     font-size: 15px;
-    color: var(--ink-78);
+    color: var(--ink-70);
   }
   .type-count {
-    font-weight: 800;
+    font-weight: 600;
     font-size: 15px;
-    color: var(--color-accent-700);
+    color: var(--color-support);
   }
 
-  .std-num {
-    font-weight: 800;
-    font-size: 14px;
-    color: var(--color-accent-700);
-    margin: 0 0 10px;
+  .trust {
+    margin-top: 72px;
+    padding: 56px 0 60px;
+    background: var(--color-surface);
   }
-  .std-title {
-    font-size: 20px;
-    line-height: 28px;
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px 40px;
+  }
+  .trust-title {
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+  }
+  .trust-copy {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-70);
     margin: 0;
   }
-  .std-copy {
-    font-size: 15px;
-    line-height: 26px;
-    color: var(--ink-78);
-    margin: 8px 0 0;
-  }
 
+  .guides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
   .guide {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 24px;
-    border: var(--rule) solid var(--color-divider);
+    gap: 6px;
+    padding: 24px 26px 26px;
+    border-radius: var(--radius-lg);
+    background: var(--color-support-100);
     color: var(--color-text);
     text-decoration: none;
   }
   .guide:hover {
-    border-color: var(--color-accent);
+    background: var(--color-support-200);
   }
   .guide-kicker {
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent-700);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-support);
   }
   .guide-title {
-    font-weight: 800;
-    font-size: 20px;
-    line-height: 26px;
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: 22px;
+    line-height: 1.25;
   }
   .guide-copy {
     font-size: 15px;
     line-height: 24px;
-    color: var(--ink-78);
+    color: var(--ink-70);
   }
 </style>

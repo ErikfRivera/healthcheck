@@ -3,9 +3,16 @@ import { site, nav } from '../data/site';
 ---
 
 <nav class="nav">
-  <a class="nav-brand" href="/">{site.name}</a>
+  <a class="nav-brand" href="/"><img src="/logo.svg" alt={site.name} width="168" height="34" /></a>
   <span class="nav-links">
     {nav.map((item) => <a href={item.href}>{item.label}</a>)}
   </span>
   <a class="btn btn-primary" href={site.ctaHref}>{site.ctaLabel}</a>
 </nav>
+
+<style>
+  .nav-brand img {
+    height: 26px;
+    width: auto;
+  }
+</style>

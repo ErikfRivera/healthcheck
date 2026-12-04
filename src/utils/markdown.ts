@@ -141,11 +141,11 @@ export function renderHomeMarkdown(): string {
       : `- ${c.title}: ${c.dek} (in progress, not yet medically reviewed)`;
   };
   return [
-    `# ${hubPage.title}`,
+    `# ${hubPage.headline}`,
     '',
     hubPage.deck,
     '',
-    `Reviewed by our panel of physicians · ${ledger.reviewed} reviews published · ${ledger.sources} sources cited · latest review ${ledger.latestReviewLabel}.`,
+    `${hubPage.trustLine} ${ledger.reviewed} reviews published, ${ledger.sources} sources cited, latest on ${ledger.latestReviewLabel}.`,
     '',
     `## ${hubPage.exploreHeading}`,
     '',

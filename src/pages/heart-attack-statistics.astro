@@ -8,11 +8,11 @@ import Nav from '../components/Nav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StatsArticle from '../components/StatsArticle.astro';
 import StatsStructuredData from '../components/StatsStructuredData.astro';
-import { site, statsCopy } from '../data/site';
+import { statsCopy } from '../data/site';
 import { heartAttackStatistics as page } from '../data/statistics';
 ---
 
-<Base title={`${page.title} — ${site.name}`} description={page.metaDescription} mdPath={`/${page.slug}.md`} modified={page.updated}>
+<Base title={page.title} description={page.metaDescription} mdPath={`/${page.slug}.md`} modified={page.updated}>
   <StatsStructuredData slot="head" page={page} />
   <Nav />
   <main id="main">

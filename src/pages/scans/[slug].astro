@@ -49,7 +49,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
 ---
 
 <Base
-  title={`${scan.title}: what it detects, who it's for, accuracy and cost — ${site.name}`}
+  title={scanPage.docTitle(scan.title)}
   description={scan.metaDescription}
   mdPath={`/scans/${scan.slug}.md`}
   modified={scan.updated}

@@ -12,7 +12,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { site, navCopy } from '../data/site';
 import { trustPages, trustCopy, trustPath, type TrustPage } from '../data/trust';
 import { inlineHtml, inlineText } from '../utils/inline';
-import { organizationNode } from '../utils/org';
+import { organizationNode, websiteNode } from '../utils/org';
+import { reviewers } from '../data/reviewers';
 import '../styles/doc.css';
 
 export const getStaticPaths = (() => trustPages.map((p) => ({ params: { page: p.slug }, props: { page: p as TrustPage } }))) satisfies GetStaticPaths;
@@ -23,6 +24,16 @@ const url = new URL(trustPath(page.slug), origin).href;
 const orgId = new URL('#organization', origin).href;
 const updatedLabel = new Date(page.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const others = trustPages.filter((p) => p.slug !== page.slug);
+const people = ['team', 'medical-review-board'].includes(page.slug)
+  ? Object.values(reviewers).map((r) => ({
+      '@type': 'Person',
+      '@id': `${new URL(r.path, origin).href}#person`,
+      name: r.name,
+      honorificSuffix: r.credential,
+      jobTitle: r.title,
+      url: new URL(r.path, origin).href,
+    }))
+  : [];
 
 const graph = {
   '@context': 'https://schema.org',
@@ -39,6 +50,8 @@ const graph = {
       publisher: { '@id': orgId },
       isPartOf: { '@id': new URL('#website', origin).href },
       breadcrumb: { '@id': `${url}#breadcrumb` },
+      /* The team and board pages are about the people on them. */
+      ...(people.length ? { mentions: people } : {}),
     },
     {
       '@type': 'BreadcrumbList',
@@ -48,8 +61,8 @@ const graph = {
         { '@type': 'ListItem', position: 2, name: page.title, item: url },
       ],
     },
-    /* /about/ carries the full Organization; the others point at it by @id. */
-    ...(page.slug === 'about' ? [organizationNode(origin)] : []),
+    organizationNode(origin),
+    websiteNode(origin),
   ],
 };
 ---

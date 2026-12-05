@@ -11,10 +11,10 @@
  * a list (with the address as printed and the page they were taken from),
  * never as offers, ratings or anything HealthCheck does not publish itself.
  */
-import { site, footer, mriCityPage, mriFloridaHub } from '../data/site';
+import { organizationNode, websiteNode } from '../utils/org';
+import { mriCityPage, mriFloridaHub } from '../data/site';
 import { cityPath, type CityMri } from '../data/locations';
 import type { Source } from '../data/scans/types';
-import { siteSummary } from '../utils/markdown';
 import { stripCites } from '../utils/cite';
 
 interface Props {
@@ -40,22 +40,8 @@ const businessType = {
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: site.name,
-      url: origin,
-      logo: new URL('/logo.svg', origin).href,
-      description: siteSummary,
-      disambiguatingDescription: footer.disclaimer,
-    },
-    {
-      '@type': 'WebSite',
-      '@id': siteId,
-      name: site.name,
-      url: origin,
-      publisher: { '@id': orgId },
-    },
+    organizationNode(origin),
+    websiteNode(origin),
     {
       '@type': 'City',
       '@id': placeId,

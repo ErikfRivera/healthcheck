@@ -74,6 +74,8 @@ export { scans } from './scans';
  */
 export const scanPage = {
   kicker: 'Preventive scan',
+  /** <title>. No site name: search results show it separately, and these run long. */
+  docTitle: (title: string) => `${title}: what it detects, who it’s for and cost`,
   breadcrumb: { home: 'Home', scans: 'Scans' },
   alsoCalled: 'Also called',
   updatedLabel: 'Updated',
@@ -210,7 +212,7 @@ export const mriCityPage = {
   breadcrumb: { home: 'Home', hub: 'MRI in Florida' },
   title: (city: string) => `MRI in ${city}, Florida`,
   /** <title>: the page's question in the words people search with. */
-  docTitle: (city: string) => `MRI in ${city}, FL: prices, imaging centers and open MRI — ${site.name}`,
+  docTitle: (city: string) => `MRI in ${city}, FL: prices, imaging centers and open MRI`,
   alsoCovers: 'Also covers',
   updatedLabel: 'Updated',
   sourcesLabel: 'sources',
@@ -246,7 +248,7 @@ export const mriCityPage = {
 export const mriFloridaHub = {
   path: '/fl/mri/',
   title: 'MRI in Florida',
-  docTitle: `MRI in Florida: prices by city, referrals and your price rights — ${site.name}`,
+  docTitle: 'MRI in Florida: prices by city, referrals and your price rights',
   kicker: 'MRI in Florida',
   cityColumns: ['City', 'County', 'Published MRI prices', 'Imaging centers listed'],
   cityTableCaption: 'Florida cities with an MRI guide',
@@ -404,6 +406,7 @@ export const archive = {
     title: 'Archive',
     headline: 'Archived pages',
     body: 'Older pages, kept as they were. They are no longer updated.',
+    metaDescription: 'An index of older pages kept at their original addresses: nutrition pages, press releases, blog posts and recipes. They are no longer updated.',
   },
   /** Prefix for a press release's date line, e.g. "Released 06-18-2014". */
   releasedLabel: 'Released',

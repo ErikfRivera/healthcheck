@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { archive, legacyNotice } from '../data/site';
+import { pageGraph } from '../utils/org';
 import {
   getLegacyEntries,
   legacyMdPath,
@@ -28,6 +29,16 @@ export const getStaticPaths = (async () =>
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const meta = legacyMeta(entry);
+/* Archived pages get the plain page graph: they are kept, not presented as current health advice. */
+const graph = pageGraph(Astro.site?.href ?? '/', {
+  path: `${encodeURI(entry.data.path).replace(/\/$/, '')}/`,
+  name: entry.data.heading,
+  description: entry.data.description,
+  trail: [
+    [archive.index.title, '/archive/'],
+    [entry.data.heading, `${encodeURI(entry.data.path).replace(/\/$/, '')}/`],
+  ],
+});
 ---
 
 <Base
@@ -35,6 +46,7 @@ const meta = legacyMeta(entry);
   description={entry.data.description}
   mdPath={encodeURI(legacyMdPath(entry))}
 >
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <Nav />
 
   <main id="main">

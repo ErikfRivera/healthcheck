@@ -4,11 +4,11 @@
  * the same data objects as the individual pages. Answers "which scan should
  * I get" before linking out to each scan's own page.
  */
+import { organizationNode, websiteNode } from '../../utils/org';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { scans, site, scansIndex, scanPage, footer } from '../../data/site';
-import { siteSummary } from '../../utils/markdown';
+import { scans, site, scansIndex, scanPage } from '../../data/site';
 import { stripCites } from '../../utils/cite';
 
 const origin = Astro.site?.href ?? '/';
@@ -24,15 +24,8 @@ const updated = new Date(newest).toLocaleDateString('en-US', {
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': new URL('#organization', origin).href,
-      name: site.name,
-      url: origin,
-      logo: new URL('/logo.svg', origin).href,
-      description: siteSummary,
-      disambiguatingDescription: footer.disclaimer,
-    },
+    organizationNode(origin),
+    websiteNode(origin),
     {
       '@type': 'CollectionPage',
       '@id': `${pageUrl}#webpage`,

@@ -4,9 +4,13 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { advertise as a, site } from '../data/site';
+import { pageGraph } from '../utils/org';
+
+const graph = pageGraph(Astro.site?.href ?? '/', { path: a.path, name: a.title, description: a.metaDescription, trail: [[a.title, a.path]] });
 ---
 
 <Base title={`${a.title} — ${site.name}`} description={a.metaDescription}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <Nav />
   <main id="main">
     <div class="page">

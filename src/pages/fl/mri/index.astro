@@ -5,13 +5,13 @@
  * table of every city guide. Statewide content lives in
  * src/data/locations/florida.ts; the city rows come from the city objects.
  */
+import { organizationNode, websiteNode } from '../../../utils/org';
 import Base from '../../../layouts/Base.astro';
 import Nav from '../../../components/Nav.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
-import { site, footer, mriCityPage, mriFloridaHub as hub } from '../../../data/site';
+import { mriCityPage, mriFloridaHub as hub } from '../../../data/site';
 import { florida, cities, cityPath, floridaSources, floridaUpdated } from '../../../data/locations';
 import { citeHtml, sourceIndex, stripCites } from '../../../utils/cite';
-import { siteSummary } from '../../../utils/markdown';
 import '../../../styles/doc.css';
 
 const sources = floridaSources();
@@ -30,15 +30,8 @@ const updated = new Date(floridaUpdated).toLocaleDateString('en-US', {
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': new URL('#organization', origin).href,
-      name: site.name,
-      url: origin,
-      logo: new URL('/logo.svg', origin).href,
-      description: siteSummary,
-      disambiguatingDescription: footer.disclaimer,
-    },
+    organizationNode(origin),
+    websiteNode(origin),
     {
       '@type': 'MedicalWebPage',
       '@id': `${pageUrl}#webpage`,

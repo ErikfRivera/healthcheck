@@ -274,7 +274,7 @@ export const trustPages: TrustPage[] = [
     slug: 'editorial-policy',
     title: 'Editorial policy',
     metaDescription:
-      'How HealthCheck stays independent: the wall between editorial and business, anonymous purchasing, medical review, sourcing standards, evidence grades and the checks a page must pass before it is published.',
+      'How HealthCheck stays independent: the wall between editorial and business, anonymous purchasing, medical review, sourcing standards and pre-publication checks.',
     deck: 'Editorial decisions at HealthCheck are made by editors, on the evidence, before the business side sees them. This page sets out the rules, and what a page must pass before it is published.',
     updated: UPDATED,
     sections: [
@@ -393,7 +393,7 @@ export const trustPages: TrustPage[] = [
     slug: 'how-we-test',
     title: 'How we test and score',
     metaDescription:
-      'The HealthCheck scoring rubric: five weighted criteria, the score thresholds for a recommendation, the evidence grades, what is measured in each category and the evidence kept from every test.',
+      'The HealthCheck scoring rubric: five weighted criteria, the score that earns a recommendation, evidence grades A to D and the evidence kept from every test.',
     deck: `Every scored review uses one published rubric: five criteria, each scored from 0 to 10 and weighted, giving an overall score out of 10. This is rubric version ${rubric.version}, in effect from ${fmt(rubric.effective)}.`,
     updated: UPDATED,
     sections: [
@@ -572,7 +572,7 @@ export const trustPages: TrustPage[] = [
     slug: 'corrections',
     title: 'Corrections',
     metaDescription:
-      'How to report an error on HealthCheck.org, how quickly we respond, how corrections are marked, and the public log of every substantive correction.',
+      'How to report an error on HealthCheck.org, how quickly we respond, how corrections are marked, and the public log of every correction of substance.',
     deck: 'If something on HealthCheck is wrong, tell us. We triage every report within two business days, correct errors of substance with a dated note on the page, and list each one here.',
     updated: UPDATED,
     sections: [

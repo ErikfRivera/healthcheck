@@ -241,7 +241,12 @@ export const catalogCounts = {
 const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(scan(s, t)));
 
 export const hubPage = {
-  title: 'HealthCheck Reviews',
+  /** <title>, without the site name. */
+  title: 'Independent health product reviews and research',
+  /** Date the homepage's own content last changed; scans move it too. */
+  updated: '2026-12-05',
+  metaDescription:
+    'Independent, sourced and medically reviewed research on the health products and scans you buy yourself: what the evidence shows, the cost, and who should skip it.',
   /** The homepage H1. */
   headline: 'Independent research for every health purchase',
   deck: 'Plain, sourced reviews of the health products sold straight to consumers: devices, at-home tests, supplements, footwear and scans. Find what fits your condition, who should skip it, and what it costs.',

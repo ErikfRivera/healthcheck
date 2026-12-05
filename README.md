@@ -197,13 +197,18 @@ Routes for search engines and AI agents, all generated at build time:
 
 | Route | Source |
 | --- | --- |
-| `/sitemap-index.xml` | `@astrojs/sitemap` — every HTML page, with `lastmod` on the home, `/scans/` and scan pages |
+| `/sitemap-index.xml` | `@astrojs/sitemap` — every indexable HTML page, with `lastmod` from each page's own content date (`astro.config.mjs`); archived pages carry none |
 | `/robots.txt` | `src/pages/robots.txt.ts` — allows AI search and training crawlers by name, points at the sitemap |
-| `/llms.txt` | `src/pages/llms.txt.ts` — index of the Markdown mirrors |
+| `/llms.txt` | `src/pages/llms.txt.ts` — the Markdown mirrors grouped by section (scans, Florida MRI, data, about and policies, reviewers), with the archive under `Optional` |
 | `/index.md`, `/index.html.md` | Markdown mirror of the homepage |
 | `/scans/`, `/scans/index.md` | Comparison table of all scans, and its Markdown twin |
 | `/scans/<slug>.md` | Markdown mirror of each scan page |
 | `/heart-attack-statistics.md`, `.csv` | Markdown mirror and data download of the statistics page |
+
+Every page's JSON-LD shares one Organization and one WebSite node
+(`src/utils/org.ts`); pages with no schema of their own use `pageGraph` from
+the same file. Titles on scan, Florida and statistics pages omit the site name
+to stay under about 65 characters.
 
 Each HTML page links its Markdown twin via
 `<link rel="alternate" type="text/markdown">`. The homepage emits JSON-LD

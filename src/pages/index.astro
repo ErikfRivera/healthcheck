@@ -27,7 +27,7 @@ const typeCount = (t: string) =>
   t === 'Preventive scans' ? ledger.reviewed : allItems.filter((i) => i.status === 'draft' && i.type === t).length;
 ---
 
-<Base title={`${h.title} — ${site.name}`} description={h.deck} mdPath="/index.md">
+<Base title={`${h.title} — ${site.name}`} description={h.metaDescription} mdPath="/index.md">
   <StructuredData slot="head" />
   <ReviewsNav />
 

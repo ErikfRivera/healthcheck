@@ -252,7 +252,7 @@ export function renderScanMarkdown(scan: Scan): string {
     '',
     scan.notFor.map((l) => `- ${c(l)}`).join('\n'),
     '',
-    `## ${h.radiation(noun)}`,
+    `## ${h.radiation(noun, ['CT', 'X-ray'].includes(scan.modality))}`,
     '',
     c(scan.radiation),
     '',

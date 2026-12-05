@@ -4,6 +4,7 @@ export const ctAngiography: Scan = {
   num: '06',
   slug: 'ct-angiography',
   title: 'CT angiography',
+  docTitle: 'Coronary CT angiography (CCTA): what it shows, who it’s for, cost',
   noun: 'a coronary CT angiogram',
   aka: [
     'coronary CT angiography (CCTA)',

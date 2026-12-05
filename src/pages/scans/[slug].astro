@@ -36,6 +36,7 @@ const related = scan.related
 
 const h = scanPage.headings;
 const noun = scan.noun;
+const ionizing = ['CT', 'X-ray'].includes(scan.modality);
 const reviewer = scan.reviewedBy && reviewers[scan.reviewedBy.reviewer];
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -49,7 +50,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
 ---
 
 <Base
-  title={scanPage.docTitle(scan.title)}
+  title={scan.docTitle ?? scanPage.docTitle(scan.title)}
   description={scan.metaDescription}
   mdPath={`/scans/${scan.slug}.md`}
   modified={scan.updated}
@@ -201,7 +202,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.radiation(noun)}</h2>
+          <h2>{h.radiation(noun, ionizing)}</h2>
           <p set:html={cite(scan.radiation)} />
         </section>
 

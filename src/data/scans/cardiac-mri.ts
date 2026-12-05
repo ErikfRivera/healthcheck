@@ -4,6 +4,7 @@ export const cardiacMri: Scan = {
   num: '05',
   slug: 'cardiac-mri',
   title: 'Cardiac MRI',
+  docTitle: 'Cardiac MRI: what it shows, who it’s for and cost',
   noun: 'a cardiac MRI',
   aka: ['heart MRI', 'MRI of the heart', 'cardiovascular magnetic resonance (CMR)', 'cardiac MR', 'stress perfusion MRI'],
   modality: 'MRI',

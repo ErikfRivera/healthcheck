@@ -4,6 +4,7 @@ export const lowDoseLungCt: Scan = {
   num: '04',
   slug: 'low-dose-lung-ct',
   title: 'Low-dose lung CT',
+  docTitle: 'Low-dose CT lung cancer screening: who qualifies, risks and cost',
   noun: 'a low-dose lung CT',
   aka: [
     'lung cancer screening CT',

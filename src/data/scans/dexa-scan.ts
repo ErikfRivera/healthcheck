@@ -4,6 +4,7 @@ export const dexaScan: Scan = {
   num: '07',
   slug: 'dexa-scan',
   title: 'DEXA scan',
+  docTitle: 'DEXA scan (bone density test): what it shows, who needs it, cost',
   noun: 'a DEXA scan',
   aka: [
     'DXA scan',

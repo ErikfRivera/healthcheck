@@ -4,6 +4,7 @@ export const brainMri: Scan = {
   num: '02',
   slug: 'brain-mri',
   title: 'Brain MRI',
+  docTitle: 'Brain MRI: what it shows, who it’s for and cost',
   noun: 'a brain MRI',
   aka: ['head MRI', 'cranial MRI', 'brain health scan', 'baseline brain MRI', 'MRI of the brain with MR angiography'],
   modality: 'MRI',

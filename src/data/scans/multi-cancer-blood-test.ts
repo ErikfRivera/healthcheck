@@ -4,6 +4,7 @@ export const multiCancerBloodTest: Scan = {
   num: '12',
   slug: 'multi-cancer-blood-test',
   title: 'Multi-cancer blood test',
+  docTitle: 'Multi-cancer blood tests (Galleri): accuracy, who it’s for, cost',
   noun: 'a multi-cancer blood test',
   aka: ['multi-cancer early detection (MCED) test', 'multi-cancer detection (MCD) test', 'Galleri test', 'liquid biopsy screening', 'cell-free DNA cancer screening', 'cancer signal blood test'],
   modality: 'Blood test',

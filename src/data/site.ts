@@ -84,7 +84,7 @@ export const scanPage = {
   factsLabel: 'At a glance',
   factLabels: {
     cost: 'Published self-pay price',
-    duration: 'Time in the scanner',
+    duration: 'Time it takes',
     radiation: 'Radiation',
     contrast: 'Contrast',
     prep: 'Preparation',
@@ -96,12 +96,15 @@ export const scanPage = {
     limits: (noun: string) => `What does ${noun} not detect?`,
     whoFor: (noun: string) => `Who should get ${noun}?`,
     notFor: (noun: string) => `Who should not get ${noun}?`,
-    radiation: (noun: string) => `How much radiation does ${noun} involve?`,
+    /** Tests with no ionizing radiation get a yes-or-no question. */
+    radiation: (noun: string, ionizing = true) =>
+      ionizing ? `How much radiation does ${noun} involve?` : `Does ${noun} use radiation?`,
     procedure: (noun: string) => `What happens during ${noun}?`,
     prep: (noun: string) => `How do you prepare for ${noun}?`,
     accuracy: (noun: string) => `How accurate is ${noun}?`,
     results: (noun: string) => `How are the results of ${noun} reported?`,
-    stats: (noun: string) => `Key statistics on ${noun.replace(/^(a|an) /, '').replace(/ screening$/, '')} screening`,
+    /** No "screening" suffix: several of these tests are not screening tests and their pages say so. */
+    stats: (noun: string) => `Key statistics: ${noun.replace(/^(a|an) /, '')}`,
     quotes: 'What the guidelines and experts say',
     cost: (noun: string) => `How much does ${noun} cost?`,
     faq: (noun: string) => `Common questions about ${noun}`,
@@ -118,7 +121,7 @@ export const scanPage = {
     `This page draws on ${m.sources} sources from ${m.publishers} publishers, including ${m.guidelines} guideline positions from ${m.bodies.join(', ')}. Every figure is cited to its source, quotes are verbatim, and prices are as published by the cited providers, marketplaces and reports. Content last reviewed ${m.updated}.`,
   /** Line under the cost paragraph, pointing at the network price above it. */
   costNote:
-    'HealthCheck prices are "from" prices for the scan and the radiologist read at partner imaging centers, and vary by center and location.',
+    'Prices are published self-pay prices from the cited providers and marketplaces, and vary by center and location.',
   ctaLabel: 'Compare all twelve scans',
   /** Lead-in for the sourced price line shown under the answer while
    *  `site.showPricing` is off. */
@@ -221,7 +224,7 @@ export const mriCityPage = {
     cost: (city: string) => `How much does an MRI cost in ${city}?`,
     where: (city: string) => `Where can you get an MRI in ${city}?`,
     hospitals: (city: string) => `Which hospitals in ${city} offer MRI?`,
-    open: (city: string) => `Where can you get an open or wide-bore MRI in ${city}?`,
+    open: (city: string) => `Where can you get an open, stand-up or wide-bore MRI in ${city}?`,
     fullBody: (city: string) => `Can you get a full-body MRI in ${city}?`,
     referral: (city: string) => `Do you need a referral for an MRI in ${city}?`,
     payLess: (city: string) => `How can you pay less for an MRI in ${city}?`,
@@ -248,7 +251,7 @@ export const mriCityPage = {
 export const mriFloridaHub = {
   path: '/fl/mri/',
   title: 'MRI in Florida',
-  docTitle: 'MRI in Florida: prices by city, referrals and your price rights',
+  docTitle: 'MRI cost in Florida: prices by city, referrals and price rights',
   kicker: 'MRI in Florida',
   cityColumns: ['City', 'County', 'Published MRI prices', 'Imaging centers listed'],
   cityTableCaption: 'Florida cities with an MRI guide',

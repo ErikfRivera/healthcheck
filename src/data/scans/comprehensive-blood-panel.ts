@@ -54,7 +54,7 @@ export const comprehensiveBloodPanel: Scan = {
     'Vitamin D has no agreed cutoff. "no one serum vitamin D level cutpoint defines deficiency, and no consensus exists regarding the precise serum levels of vitamin D that represent optimal health or sufficiency." [src:uspstf-vitd]',
     'PSA generates false alarms. Over 10 years, "more than 15% of men experienced at least 1 false-positive test result", and "20% to 50% of men diagnosed with prostate cancer through screening may be overdiagnosed." [src:uspstf-psa]',
     'hs-CRP is non-specific. Any infection or injury raises it, and values above 9.5 mg/L "should be repeated after ruling out a source of acute inflammation". [src:mlabs]',
-    'It is not cancer screening. Apart from PSA, tumor markers are not part of any guideline screening, and no blood panel replaces mammography, colonoscopy, cervical screening or low-dose lung CT. [src:uspstf-psa]',
+    'A comprehensive blood panel is not cancer screening. Apart from PSA, tumor markers are not part of any guideline screening, and no blood panel replaces mammography, colonoscopy, cervical screening or low-dose lung CT. [src:uspstf-psa]',
     'Interpretation without a clinician carries its own risk: "wrong test interpretation can generate confusion, anxiety, inappropriate social behavior, useless medical examinations and considerable cost increase." [src:pennestri2024]',
   ],
 

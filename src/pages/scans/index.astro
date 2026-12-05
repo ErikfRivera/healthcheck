@@ -91,8 +91,9 @@ const graph = {
           <p class="answer">{scansIndex.answer}</p>
         </header>
 
+        <h2 class="table-heading" id="compare">{scansIndex.tableHeading}</h2>
         <div class="table-wrap">
-          <table>
+          <table aria-labelledby="compare">
             <thead>
               <tr>
                 {scansIndex.columns.map((c) => <th scope="col">{c}</th>)}
@@ -163,6 +164,12 @@ const graph = {
     color: var(--ink-70);
     margin: 16px 0 0;
   }
+  .table-heading {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.15;
+    margin: 0 0 20px;
+  }
+
   .answer {
     font-size: 17px;
     line-height: 28px;

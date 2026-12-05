@@ -34,7 +34,8 @@ Rules:
 | --- | --- | --- |
 | `facebook-profile-1080.png` | 1080 × 1080 | The crimson stacked lockup. Facebook shows it as a circle; the lockup sits inside it. |
 | `facebook-cover-1640x856.png` | 1640 × 856 | Earlier cover, in the old Archivo design; superseded. Facebook's recommended size. Desktop crops to the middle 1640 × 624 and mobile crops the sides; all text sits inside both. |
-| `facebook-cover-reviews-1640x856.png` | 1640 × 856 | **Current cover.** Editorial design: the hub headline and six conditions in their tints and line icons, on linen. Same safe areas as above. |
+| `facebook-cover-independent-1640x856.png` | 1640 × 856 | **Current cover.** The wordmark, the headline "Independent research for every health purchase" and six conditions in their tints and line icons, on linen. Same safe areas as above. |
+| `facebook-cover-reviews-1640x856.png` | 1640 × 856 | Earlier editorial cover with the former headline; superseded. |
 | `facebook-page-preview.png` | — | How the two look together on a desktop page. Not for upload. |
 | `facebook-page-preview-reviews.png` | — | The same, with the reviews cover. Not for upload. |
 
@@ -46,4 +47,6 @@ License). It needs two static instances of the variable font, 600 at the
 display optical size for the wordmark and 800 at text size for the favicon;
 the commands are in the script's header.
 
-The reviews cover is `tools/facebook-cover-reviews.html`, rendered at 1640 × 856 in a browser (it loads Source Serif 4 and Inter from Google Fonts). Its icon paths and tones are copied from `src/data/reviews/icons.ts`; update both together.
+`node brand/tools/render-share-and-icons.cjs` renders the current cover (`tools/facebook-cover-independent.html`), the default share image `public/og.png` (`tools/og.html`, 1200 × 630) and the favicon PNG fallbacks in `public/` (`favicon-48.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, all drawn from `public/favicon.svg`). The two HTML files load Source Serif 4 and Inter from Google Fonts; their icon paths and tones are copied from `src/data/reviews/icons.ts`, and their headline from `hubPage.headline`. Update them together.
+
+The gift guide has its own share image and is not affected.

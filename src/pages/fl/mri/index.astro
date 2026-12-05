@@ -7,6 +7,7 @@
  */
 import Base from '../../../layouts/Base.astro';
 import Nav from '../../../components/Nav.astro';
+import PageToc from '../../../components/PageToc.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { site, footer, mriCityPage, mriFloridaHub as hub } from '../../../data/site';
 import { florida, cities, cityPath, floridaSources, floridaUpdated } from '../../../data/locations';
@@ -17,6 +18,20 @@ import '../../../styles/doc.css';
 const sources = floridaSources();
 const n = sourceIndex({ sources, slug: 'fl-mri' });
 const cite = (text: string) => citeHtml(text, n);
+
+const sectionId = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const toc = [
+  { id: 'cities', label: hub.cityTableCaption },
+  { id: 'prices', label: florida.priceHeading },
+  ...florida.sections.map((s) => ({ id: sectionId(s.heading), label: s.heading })),
+  ...(florida.quotes.length > 0 ? [{ id: 'quotes', label: hub.quotesHeading }] : []),
+  { id: 'faq', label: mriCityPage.headings.faq('Florida') },
+  { id: 'sources', label: mriCityPage.headings.sources },
+];
 
 const origin = Astro.site?.href ?? '/';
 const pageUrl = new URL(hub.path, origin).href;
@@ -130,8 +145,10 @@ const graph = {
           </ul>
         </section>
 
+        <PageToc items={toc} />
+
         <section class="sec">
-          <h2>{hub.cityTableCaption}</h2>
+          <h2 id="cities">{hub.cityTableCaption}</h2>
           <div class="table-wrap">
             <table class="wide">
               <thead>
@@ -163,7 +180,7 @@ const graph = {
         </section>
 
         <section class="sec">
-          <h2>{florida.priceHeading}</h2>
+          <h2 id="prices">{florida.priceHeading}</h2>
           <p set:html={cite(florida.priceSummary)} />
           <div class="table-wrap">
             <table>
@@ -192,7 +209,7 @@ const graph = {
         {
           florida.sections.map((s) => (
             <section class="sec">
-              <h2>{s.heading}</h2>
+              <h2 id={sectionId(s.heading)}>{s.heading}</h2>
               {s.paragraphs.map((para) => (
                 <p set:html={cite(para)} />
               ))}
@@ -203,7 +220,7 @@ const graph = {
         {
           florida.quotes.length > 0 && (
             <section class="sec">
-              <h2>{hub.quotesHeading}</h2>
+              <h2 id="quotes">{hub.quotesHeading}</h2>
               {florida.quotes.map((q) => (
                 <figure class="quote">
                   <blockquote>
@@ -222,7 +239,7 @@ const graph = {
         }
 
         <section class="sec">
-          <h2>{mriCityPage.headings.faq('Florida')}</h2>
+          <h2 id="faq">{mriCityPage.headings.faq('Florida')}</h2>
           <div class="faq-list">
             {
               florida.faqs.map((f) => (
@@ -250,7 +267,7 @@ const graph = {
       </article>
 
       <hr class="rule" />
-      <SiteFooter />
     </div>
   </main>
+  <SiteFooter />
 </Base>

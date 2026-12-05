@@ -39,7 +39,7 @@ const jsonLd = {
 
 <Base
   title={`${title}, ${reviewCopy.bioKicker.toLowerCase()} — ${site.name}`}
-  description={reviewer.bio}
+  description={reviewCopy.metaDescription(reviewer.name, reviewer.credential, reviewer.title)}
   mdPath={reviewer.path.replace(/\/$/, '.md')}
 >
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -79,9 +79,9 @@ const jsonLd = {
 
       <hr class="rule" />
 
-      <SiteFooter />
     </div>
   </main>
+  <SiteFooter />
 </Base>
 
 <style>

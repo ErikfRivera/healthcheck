@@ -42,8 +42,7 @@ const typeCount = (t: string) =>
           <span>
             {h.trustLine}
             <span class="hero-ledger">
-              <span class="tnum">{ledger.reviewed}</span> reviews published, <span class="tnum">{ledger.sources}</span> sources
-              cited, latest on <span class="tnum">{ledger.latestReviewLabel}</span>.
+              <span class="tnum">{ledger.reviewed}</span> {h.ledger.reviewed}, <span class="tnum">{ledger.sources}</span> {h.ledger.sources}, {h.ledger.latest} <span class="tnum">{ledger.latestReviewLabel}</span>.
             </span>
           </span>
         </p>

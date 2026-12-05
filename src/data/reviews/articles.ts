@@ -1010,6 +1010,9 @@ export const useCaseIntros: Record<
   },
   'cancer-screening': {
     question: 'Which cancer screening tests are worth getting?',
+    docTitle: 'Cancer screening tests: which are worth it? — HealthCheck.org',
+    metaDescription:
+      'Low-dose lung CT, whole-body MRI, skin checks and multi-cancer blood tests compared: which cancer screening tests guidelines back, and for whom.',
     answer:
       'Of the four cancer screening tests reviewed here, only low-dose lung CT has a US Preventive Services Task Force recommendation, and only for some smokers. It covers adults 50 to 80 with 20 or more pack-years who smoke or quit within the past 15 years. No major guideline body recommends whole-body MRI or a multi-cancer blood test for people without symptoms, and the Task Force found the evidence insufficient to judge routine skin checks. Each review says who should get the test and who should skip it.',
   },

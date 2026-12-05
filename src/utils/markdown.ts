@@ -159,7 +159,7 @@ export function renderHomeMarkdown(): string {
     '',
     hubPage.deck,
     '',
-    `${hubPage.trustLine} ${ledger.reviewed} reviews published, ${ledger.sources} sources cited, latest on ${ledger.latestReviewLabel}.`,
+    `${hubPage.trustLine} ${ledger.reviewed} ${hubPage.ledger.reviewed}, ${ledger.sources} ${hubPage.ledger.sources}, ${hubPage.ledger.latest} ${ledger.latestReviewLabel}.`,
     '',
     `## ${hubPage.exploreHeading}`,
     '',

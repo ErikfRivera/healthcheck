@@ -132,7 +132,7 @@ export const scansIndex = {
   path: '/scans/',
   title: 'Preventive scans compared',
   metaDescription:
-    'Twelve preventive scans and health screening tests compared: what each one looks for, its radiation dose, how long it takes, and who guidelines recommend it for.',
+    'Twelve preventive scans and health screening tests compared: what each looks for, its radiation dose, how long it takes, and who guidelines recommend it for.',
   kicker: 'The scans',
   headline: 'Which preventive scans and screening tests are worth getting?',
   answer:

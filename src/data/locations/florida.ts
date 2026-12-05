@@ -6,29 +6,29 @@ import type { FloridaMri } from './types';
  * city's own ids (the build checks).
  */
 export const florida: FloridaMri = {
-  updated: '2026-11-11',
+  updated: '2026-12-05',
   metaDescription:
-    'What an MRI costs in Florida, by city: published cash prices, hospital vs imaging-center gaps, referral and prior-authorization rules, and your price rights.',
+    'MRI cost in Florida: cash prices from $346, a city-by-city price table, why hospitals charge more, referral and prior-authorization rules, your price rights.',
   headline: 'How much does an MRI cost in Florida, and where can you get one?',
   answer:
     'A self-pay MRI in Florida costs $346 to $1,274 at the imaging centers that publish bundled cash prices on MDsave, depending on whether contrast is used: $346 to $853 without contrast and $371 to $1,274 with it. [src:fl-mdsave-wo] [src:fl-mdsave-w] Hospital outpatient departments usually charge several times more for the same scan, so where you book matters more than which city you are in. [src:fl-hcci] An MRI needs an order from a licensed clinician; insured patients usually also need prior authorization, while self-pay centers can arrange the order themselves. [src:fl-acr-mri] [src:fl-blue-prior-auth]',
   takeaways: [
     'Bundled cash prices for an MRI in Florida on MDsave run $346 to $853 without contrast, $371 to $1,274 with contrast, and $406 to $1,271 with and without contrast. [src:fl-mdsave-wo] [src:fl-mdsave-w] [src:fl-mdsave-wwo]',
-    'Across all providers, not just cash-price listings, New Choice Health puts the median MRI at $1,024 in Miami, $1,041 in Orlando and $853 in Tampa. [src:fl-nch-miami] [src:fl-nch-orlando] [src:fl-nch-tampa]',
+    'Across all providers, hospitals included, New Choice Health puts the median MRI at $1,024 on its Miami page, $1,041 in Orlando and $853 in Tampa. [src:fl-nch-miami] [src:fl-nch-orlando] [src:fl-nch-tampa]',
     'Hospital outpatient imaging costs 2 to 4 times what the same imaging costs in a physician office, according to the Health Care Cost Institute; at the most complex level the gap was $1,416 versus $387. [src:fl-hcci]',
     'Florida hospitals must post prices for at least 300 shoppable services and give a written good faith estimate within 3 business days of a request. [src:fl-stat-395-301]',
-    'If you pay without insurance and the bill is at least $400 over your good faith estimate, you can dispute it through the federal process, within 120 days of the bill. [src:fl-cms-dispute]',
+    'If you pay without insurance and the bill is at least $400 over your good faith estimate, you can dispute it through the federal process, within 120 days of the bill, for a $25 fee. [src:fl-cms-dispute]',
     'Florida Blue requires prior authorization for an MRI in an outpatient hospital or office, but not in an emergency room or during an inpatient stay. [src:fl-blue-prior-auth]',
   ],
   priceHeading: 'What does an MRI cost in Florida without insurance?',
   priceSummary:
-    'Florida MRI prices depend on three things: the body part, whether contrast is used, and above all the kind of facility. MDsave’s Florida ranges are bundled cash prices from centers that sell directly to patients, so they sit low: $346 to $853 for an MRI without contrast. [src:fl-mdsave-wo] New Choice Health’s city medians take in every provider, hospitals included, so they run higher, at $1,024 in Miami across 150 providers. [src:fl-nch-miami] Sidecar Health puts the average Florida cash price for a brain MRI at $852. [src:fl-sidecar-brain] Each city page lists the prices published by that city’s own imaging centers.',
+    'Florida MRI prices depend on three things: the body part, whether contrast is used, and above all the kind of facility. MDsave’s Florida ranges are bundled cash prices from centers that sell directly to patients, so they sit low: $346 to $853 for an MRI without contrast, with a Florida average of $498 against MDsave’s estimated national average of $900. [src:fl-mdsave-wo] New Choice Health’s city medians take in every provider, hospitals included, so they run higher, at $1,024 on its Miami page across 150 providers. [src:fl-nch-miami] Its West Palm Beach page shows the same $1,024 and the same 150 providers, so read that figure as South Florida’s, not one city’s. [src:fl-nch-wpb] Sidecar Health puts the average Florida cash price for a brain MRI at $852. [src:fl-sidecar-brain] Each city page lists the prices published by that city’s own imaging centers.',
   prices: [
-    { what: 'MRI without contrast, Florida, bundled cash price', value: '$346 to $853', sourceId: 'fl-mdsave-wo' },
+    { what: 'MRI without contrast, Florida, bundled cash price', value: '$346 to $853; $498 average; estimated national average $900', sourceId: 'fl-mdsave-wo' },
     { what: 'MRI with contrast, Florida, bundled cash price', value: '$371 to $1,274', sourceId: 'fl-mdsave-w' },
     { what: 'MRI with and without contrast, Florida, bundled cash price', value: '$406 to $1,271', sourceId: 'fl-mdsave-wwo' },
     { what: 'Brain MRI, Florida, average cash price', value: '$852', sourceId: 'fl-sidecar-brain' },
-    { what: 'MRI, Miami, median of 150 providers', value: '$1,024', sourceId: 'fl-nch-miami' },
+    { what: 'MRI, Miami and South Florida, median of 150 providers', value: '$1,024', sourceId: 'fl-nch-miami' },
     { what: 'MRI, Orlando, median of 52 providers', value: '$1,041', sourceId: 'fl-nch-orlando' },
     { what: 'MRI, Tampa, median of 70 providers', value: '$853', sourceId: 'fl-nch-tampa' },
   ],
@@ -52,7 +52,7 @@ export const florida: FloridaMri = {
       heading: 'What price information do Florida patients have a right to?',
       paragraphs: [
         'Florida patients have a right to a price before a scheduled MRI. Under Florida Statutes section 395.301, every licensed hospital must post a consumer-friendly list of standard charges for at least 300 shoppable services, meaning services that “can be scheduled by a health care consumer in advance”, or a price estimator, and must give a written good faith estimate of its charges within 3 business days of a request. [src:fl-stat-395-301] Since January 1, 2021, federal rules have also required every U.S. hospital to publish a machine-readable file of all its prices. [src:fl-cms-hpt]',
-        'If you are not using insurance, a provider usually must give you a good faith estimate if you ask or book at least 3 business days ahead. [src:fl-cms-gfe] If a provider then charges at least $400 more than its estimate, you can start a federal dispute, provided the initial bill is dated within the last 120 days. [src:fl-cms-dispute]',
+        'If you are not using insurance, a provider usually must give you a good faith estimate if you ask or book at least 3 business days ahead. [src:fl-cms-gfe] If a provider then charges at least $400 more than its estimate, you can start a federal dispute, provided the initial bill is dated within the last 120 days. Filing costs a $25 administrative fee, which is not refunded but comes off what you owe if the decision goes your way. [src:fl-cms-dispute]',
         'To compare what insurers actually pay, the state’s Florida Health Price Finder reports prices estimated from paid claims, including the patient’s deductible, coinsurance and copayments, at national, state and county level. [src:fl-price-finder] The Agency for Health Care Administration says the tool draws on more than 15 million lines of claims data from Florida insurers, organised into 291 care bundles. [src:fl-ahca-transparency]',
       ],
     },
@@ -74,7 +74,7 @@ export const florida: FloridaMri = {
   faqs: [
     {
       q: 'How much is an MRI without insurance in Florida?',
-      a: 'Bundled cash prices on MDsave run $346 to $853 for an MRI without contrast and $371 to $1,274 with contrast. Hospital prices run higher: the Health Care Cost Institute found hospital outpatient imaging costs 2 to 4 times office prices. [src:fl-mdsave-wo] [src:fl-mdsave-w] [src:fl-hcci]',
+      a: 'An MRI without insurance in Florida costs $346 to $853 without contrast and $371 to $1,274 with contrast at centers that sell bundled cash prices on MDsave. Hospital prices run higher: the Health Care Cost Institute found hospital outpatient imaging costs 2 to 4 times office prices. [src:fl-mdsave-wo] [src:fl-mdsave-w] [src:fl-hcci]',
     },
     {
       q: 'Can I get an MRI in Florida without a doctor’s referral?',
@@ -94,7 +94,7 @@ export const florida: FloridaMri = {
     },
     {
       q: 'What can I do if my MRI bill is higher than the estimate?',
-      a: 'If you paid without insurance and the bill is at least $400 over the good faith estimate, you can start the federal patient-provider dispute process, as long as the initial bill is dated within the last 120 days. [src:fl-cms-dispute]',
+      a: 'If you paid without insurance and the bill is at least $400 over the good faith estimate, you can start the federal patient-provider dispute process, as long as the initial bill is dated within the last 120 days. Filing costs a $25 non-refundable fee. [src:fl-cms-dispute]',
     },
   ],
   sources: [
@@ -104,6 +104,7 @@ export const florida: FloridaMri = {
     { id: 'fl-sidecar-brain', title: 'Cost of brain MRI in Florida', publisher: 'Sidecar Health', url: 'https://cost.sidecarhealth.com/cs/brain-mri-cost-in-florida', date: '2026' },
     { id: 'fl-nch-miami', title: 'Miami, FL MRI Cost Average', publisher: 'New Choice Health', url: 'https://www.newchoicehealth.com/places/florida/miami/mri', date: '2026' },
     { id: 'fl-nch-orlando', title: 'Orlando, FL MRI Cost Average', publisher: 'New Choice Health', url: 'https://www.newchoicehealth.com/places/florida/orlando/mri', date: '2026' },
+    { id: 'fl-nch-wpb', title: 'West Palm Beach, FL MRI Cost Average', publisher: 'New Choice Health', url: 'https://www.newchoicehealth.com/places/florida/west-palm-beach/mri', date: '2026' },
     { id: 'fl-nch-tampa', title: 'Tampa, FL MRI Cost Average', publisher: 'New Choice Health', url: 'https://www.newchoicehealth.com/places/florida/tampa/mri', date: '2026' },
     { id: 'fl-hcci', title: 'Imaging Services are the Second Most Common Outpatient Service (issue brief)', publisher: 'Health Care Cost Institute', url: 'https://healthcostinstitute.org/wp-content/uploads/2026/03/Imaging-Brief_Final.pdf', date: '2026-04' },
     { id: 'fl-uhg', title: 'Consumers Can Save More than $300 per Diagnostic Imaging Test', publisher: 'UnitedHealth Group', url: 'https://www.unitedhealthgroup.com/content/dam/UHG/PDF/2020/Diagnostic-Testing-Costs-Brief.pdf', date: '2020-11' },
@@ -127,6 +128,6 @@ export const florida: FloridaMri = {
     referral: (city) =>
       `In ${city}, as everywhere in Florida, an MRI needs an order from a licensed clinician, but not necessarily a referral from your own doctor. The American College of Radiology standard says the request “must be originated by a physician or other appropriately licensed health care provider.” [src:fl-acr-mri] If you use insurance, Florida Blue requires prior authorization before an MRI in an outpatient hospital or office [src:fl-blue-prior-auth], and Medicare pays only when the physician treating you orders the test. [src:fl-cfr-410-32] If you pay yourself, self-pay centers and full-body MRI clinics can have their own physician review the request and write the order; Prenuvo, for one, says “For US clinics, we do not require a referral.” [src:fl-prenuvo-faq]`,
     payLess: (city) =>
-      `The biggest saving on an MRI in ${city} comes from booking a freestanding imaging center rather than a hospital outpatient department: hospital outpatient imaging prices run 2 to 4 times physician-office prices nationally [src:fl-hcci], and Florida Blue tells members an MRI “will generally cost you less” at a freestanding center. [src:fl-blue-imaging] If you are paying without insurance, ask for a good faith estimate, which providers usually must give if you request one or book at least 3 business days ahead [src:fl-cms-gfe]; if the bill comes in at least $400 above it, you can dispute it. [src:fl-cms-dispute] Florida hospitals must also give a written estimate within 3 business days of a request [src:fl-stat-395-301], and the state’s Florida Health Price Finder shows what insurers actually paid, by county. [src:fl-price-finder]`,
+      `The biggest saving on an MRI in ${city} comes from booking a freestanding imaging center rather than a hospital outpatient department: hospital outpatient imaging prices run 2 to 4 times physician-office prices nationally [src:fl-hcci], and Florida Blue tells members an MRI “will generally cost you less” at a freestanding center. [src:fl-blue-imaging] If you are paying without insurance, ask for a good faith estimate, which providers usually must give if you request one or book at least 3 business days ahead [src:fl-cms-gfe]; if the bill comes in at least $400 above it, you can dispute it for a $25 fee. [src:fl-cms-dispute] Florida hospitals must also give a written estimate within 3 business days of a request [src:fl-stat-395-301], and the state’s Florida Health Price Finder shows what insurers actually paid, by county. [src:fl-price-finder]`,
   },
 };

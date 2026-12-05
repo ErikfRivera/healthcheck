@@ -129,6 +129,9 @@
 
 .doc .table-wrap {
   overflow-x: auto;
+  /* Positioned so absolutely positioned children (the visually hidden
+     column label) are clipped here instead of widening the page. */
+  position: relative;
   margin: 8px 0 0;
 }
 /* Tables keep a readable column width and scroll inside .table-wrap on

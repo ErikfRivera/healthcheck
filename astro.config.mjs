@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import { scans } from './src/data/scans/index.ts';
 import { cities, floridaUpdated } from './src/data/locations/index.ts';
 import { statsPages } from './src/data/statistics/index.ts';
-import { useCases } from './src/data/reviews/catalog.ts';
+import { useCases, hubPage } from './src/data/reviews/catalog.ts';
+import { reviewers } from './src/data/reviewers.ts';
 import { diabeticGiftGuide } from './src/data/guides/diabetic-gift-guide.ts';
 import { trustPages } from './src/data/trust.ts';
 
@@ -28,7 +29,8 @@ const site = 'https://www.healthcheck.org';
 const newest = scans.map((s) => s.updated).sort().at(-1);
 /** @type {Map<string, string | undefined>} */
 const lastmod = new Map();
-lastmod.set(`${site}/`, newest);
+// The homepage also moves when its own copy changes (hubPage.updated).
+lastmod.set(`${site}/`, [hubPage.updated, newest].sort().at(-1));
 lastmod.set(`${site}/scans/`, newest);
 for (const s of scans) lastmod.set(`${site}/scans/${s.slug}/`, s.updated);
 // The Florida MRI hub moves with the newest of its own content and its cities.
@@ -39,6 +41,16 @@ for (const p of statsPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
 lastmod.set(`${site}/${diabeticGiftGuide.slug}/`, diabeticGiftGuide.updated);
 // Trust pages (about, policies, methods) move when their text changes.
 for (const p of trustPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
+// A published condition page moves with the newest review it lists; a reviewer's
+// profile with their latest review.
+for (const u of useCases) {
+  const dates = u.items.map((i) => (i.status === 'reviewed' ? scans.find((s) => s.slug === i.scan)?.updated : undefined));
+  if (dates.every(Boolean)) lastmod.set(`${site}/reviews/${u.slug}/`, dates.sort().at(-1));
+}
+for (const r of Object.values(reviewers)) {
+  const latest = scans.filter((s) => s.reviewedBy?.reviewer === r.id).map((s) => s.reviewedBy?.date).filter(Boolean).sort().at(-1);
+  if (latest) lastmod.set(`${site}${r.path}`, latest);
+}
 
 export default defineConfig({
   site,

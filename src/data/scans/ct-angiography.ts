@@ -4,26 +4,28 @@ export const ctAngiography: Scan = {
   num: '06',
   slug: 'ct-angiography',
   title: 'CT angiography',
+  docTitle: 'Coronary CT angiography (CCTA): what it shows, accuracy',
   noun: 'a coronary CT angiogram',
   aka: [
     'coronary CT angiography (CCTA)',
     'cardiac CT angiogram',
     'CT coronary angiogram',
     'heart CT with contrast',
+    'CT angiogram of the heart',
   ],
   modality: 'CT',
   price: 'From $750 · 30 minutes',
   avg: '$1,800',
   copy: 'Contrast CT that shows the coronary arteries themselves: soft and calcified plaque and how narrowed each vessel is, graded CAD-RADS 0 to 5. A Class I test for people with chest pain; not a guideline-recommended screen for people without symptoms.',
   metaDescription:
-    'Coronary CT angiography: what it shows beyond a calcium score, who the 2021 chest pain guideline recommends it for, CAD-RADS, accuracy, radiation, cost.',
-  updated: '2026-11-06',
+    'Coronary CT angiography (CCTA): what a heart CT angiogram shows beyond a calcium score, who guidelines recommend it for, accuracy, radiation and cost.',
+  updated: '2026-12-05',
 
   answer:
-    'A coronary CT angiogram is a heart CT performed with an intravenous injection of iodine contrast that shows the coronary arteries themselves, including both soft and calcified plaque and how much each artery is narrowed. The scan takes one to two minutes inside a 20 to 60 minute visit, usually after a medication to slow the heart rate. It detects a significant blockage with about 95% sensitivity compared with invasive catheterization. The 2021 American Heart Association and American College of Cardiology chest pain guideline gives it a Class I recommendation for people with chest pain at intermediate or higher risk, but no guideline recommends it as a screening test for people without symptoms.',
+    'A coronary CT angiogram, also called coronary CT angiography or CCTA, is a heart CT performed with an intravenous injection of iodine contrast that shows the coronary arteries themselves, including both soft and calcified plaque and how much each artery is narrowed. The scan takes one to two minutes inside a 20 to 60 minute visit, usually after a medication to slow the heart rate. It detects a significant blockage with about 95% sensitivity compared with invasive catheterization. The 2021 American Heart Association and American College of Cardiology chest pain guideline gives it a Class I recommendation for people with chest pain at intermediate or higher risk, but no guideline recommends it as a screening test for people without symptoms.',
   takeaways: [
     'Unlike a calcium score, a coronary CT angiogram sees soft plaque and measures narrowing, reported on the CAD-RADS scale from 0 (no plaque) to 5 (total occlusion). [src:cadrads]',
-    'Against invasive angiography, pooled sensitivity is 95.2% and specificity 79.2% across 5,332 patients; its strength is ruling disease out, with a negative predictive value of roughly 88 to 99%. [src:haase2019]',
+    'Against invasive angiography, pooled sensitivity is 95.2% and specificity 79.2% across 5,332 patients; its strength is ruling disease out, with a negative predictive value of 97.8% at a 7% pretest probability of disease, falling to 85.0% at 67%. [src:haase2019]',
     'In the SCOT-HEART trial, adding CT angiography to standard care for stable chest pain cut coronary death or heart attack at 5 years from 3.9% to 2.3%, mainly by prompting preventive medication. [src:scotheart]',
     'The 2021 chest pain guideline makes it a Class I, Level A first-line test for intermediate-risk acute chest pain and intermediate- to high-risk stable chest pain without known disease. It is not recommended for screening asymptomatic people. [src:citoday]',
     'Radiation varies widely: RadiologyInfo lists 8.7 millisieverts, but the 2017 international PROTECTION VI registry recorded a median dose 78% lower than in 2007, with 37-fold variation between hospitals. [src:protection6]',
@@ -32,7 +34,7 @@ export const ctAngiography: Scan = {
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$253 to $3,425 cash across 57 Indiana hospitals, median $838; AI plaque analysis can add $850 [src:selfpayrates] [src:veevo]',
+    cost: '$253 to $3,425 cash across 58 Indiana hospitals, median $835 [src:selfpayrates]; $700 at one San Diego imaging group [src:sdi]; AI plaque analysis can add $850 [src:veevo]',
     duration: '20 to 60 minutes in the room; 1 to 2 minutes in the scanner [src:cleveland]',
     radiation: 'Moderate: listed at 8.7 mSv, often 2 to 4 mSv on modern scanners [src:radiologyinfo-dose]',
     contrast: 'Yes: iodinated IV contrast [src:radiologyinfo]',
@@ -121,7 +123,7 @@ export const ctAngiography: Scan = {
     { value: '78%', label: 'reduction in median radiation dose for coronary CT angiography between 2007 and 2017 across 61 hospitals in 32 countries', sourceId: 'protection6' },
     { value: '37×', label: 'variation in median dose between the lowest- and highest-dose hospitals in the same registry', sourceId: 'protection6' },
     { value: '30%', label: 'risk of contrast-associated acute kidney injury when eGFR is below 30, versus about 5% at 60 or above', sourceId: 'acr-nkf' },
-    { value: '$838', label: 'median self-pay price for coronary CT angiography with calcium score across 57 Indiana hospitals, November 2026 (range $253 to $3,425)', sourceId: 'selfpayrates' },
+    { value: '$835', label: 'median self-pay price for coronary CT angiography with calcium score across 58 Indiana hospitals, November 2026 (range $253 to $3,425)', sourceId: 'selfpayrates' },
   ],
   quotes: [
     { text: 'CCTA is useful to decide that the coronary arteries are not the cause of chest discomfort or shortness of breath.', speaker: 'Ron Blankstein, MD', role: 'author of the 2021 AHA/ACC chest pain guideline; Brigham and Women’s Hospital', sourceId: 'citoday' },
@@ -130,7 +132,7 @@ export const ctAngiography: Scan = {
     { text: 'the decision depends on your symptoms, medical history and individual risk factors.', speaker: 'Muhammad Khan, MD', role: 'cardiologist, Trinity Health Medical Group', sourceId: 'trinity' },
     { text: 'CCTA can be difficult to read if there are many areas of old, calcified (hardened) plaque.', speaker: 'RadiologyInfo.org', role: 'Radiological Society of North America and American College of Radiology', sourceId: 'radiologyinfo' },
   ],
-  cost: 'A coronary CT angiogram costs several times more than a calcium score and prices vary enormously. Hospital price-transparency files for the combined CT angiography and calcium score code (CPT 75574) across 57 Indiana hospitals showed cash prices from $253 to $3,425, with a median of $838, in November 2026. [src:selfpayrates] San Diego Imaging lists a $700 cash price, MDsave listings run from $252 to $1,447 with an estimated national average of $1,314, and the median U.S. hospital cash price is about $1,183. [src:veevo] Insurers and Medicare cover the test when ordered for symptoms under their coverage policies, not as a screening exam, so an asymptomatic self-pay patient should expect to pay the full price plus any charge for AI plaque analysis, which one practice bills at $850 extra. [src:veevo]',
+  cost: 'A coronary CT angiogram costs several times more than a calcium score and prices vary enormously. Hospital price-transparency files for the combined CT angiography and calcium score code (CPT 75574) across 58 Indiana hospitals showed cash prices from $253 to $3,425, with a median of $835, in November 2026; the same files put the U.S. median at $1,378 and Medicare’s 2026 national rate at $356. [src:selfpayrates] San Diego Imaging lists a $700 cash price. [src:sdi] MDsave listings run from $252 to $1,447 with an estimated national average of $1,314, and a separate count of 1,313 U.S. hospitals puts the median cash price at $1,183. [src:veevo] Insurers and Medicare cover the test when ordered for symptoms under their coverage policies, not as a screening exam, so an asymptomatic self-pay patient should expect to pay the full price plus any charge for AI plaque analysis, which one practice bills at $850 extra. [src:veevo]',
   faqs: [
     { q: 'What is the difference between a calcium score and a CT angiogram?', a: 'A calcium score is a non-contrast CT that counts hardened plaque and is a screening test for people who feel well. A coronary CT angiogram uses IV contrast to show the arteries themselves, including soft plaque and how narrowed each one is, and is a diagnostic test for people with symptoms. [src:stonybrook]' },
     { q: 'Who should get a coronary CT angiogram?', a: 'People with chest pain or similar symptoms at intermediate or higher risk of coronary disease who have not been diagnosed with it. The 2021 AHA/ACC chest pain guideline makes it a Class I first-line test for them. It is not a recommended screening test for people without symptoms. [src:citoday]' },
@@ -143,7 +145,7 @@ export const ctAngiography: Scan = {
     { q: 'How long does a coronary CT angiogram take?', a: 'The scan itself takes one to two minutes, but allow 20 to 60 minutes in the testing room for the IV, ECG patches and heart-rate medication, and up to one to two hours in the department if an oral beta-blocker needs time to work. [src:cleveland]' },
     { q: 'How should I prepare for a CT coronary angiogram?', a: 'No caffeine for 12 hours, no food for 4 hours, take your usual heart medications, avoid sildenafil-type drugs, and report any contrast allergy, kidney disease or possible pregnancy. Drink water afterward. [src:gateshead]' },
     { q: 'Is a coronary CT angiogram a good screening test for a healthy person?', a: 'No guideline says so. It involves contrast, more radiation than a calcium score, and frequent incidental findings, and the PROMISE trial showed no outcome benefit from routine anatomic imaging over functional testing even in symptomatic patients. For risk assessment in someone without symptoms, the calcium score is the guideline-backed test. [src:promise]' },
-    { q: 'How much does a coronary CT angiogram cost without insurance?', a: 'Published cash prices range from about $250 to over $3,400, with a median around $840 at Indiana hospitals and $1,183 nationally. Imaging centers tend to be cheaper than hospitals; San Diego Imaging lists $700. [src:selfpayrates]' },
+    { q: 'How much does a coronary CT angiogram cost without insurance?', a: 'Published cash prices range from about $250 to over $3,400, with a median of $835 across 58 Indiana hospitals. [src:selfpayrates] National medians of hospital cash prices are higher, at $1,183 in one count. [src:veevo] San Diego Imaging, an outpatient imaging group, lists $700. [src:sdi]' },
   ],
   related: ['coronary-calcium-ct', 'cardiac-mri', 'comprehensive-blood-panel'],
   sources: [
@@ -167,7 +169,8 @@ export const ctAngiography: Scan = {
     { id: 'trinity', title: 'Ask a Doc: Understanding Coronary CT Angiography', publisher: 'Trinity Health Michigan', url: 'https://www.trinityhealthmichigan.org/blog-articles/ask-doc-understanding-coronary-ct-angiography', date: '2026-09-14' },
     { id: 'stonybrook', title: 'Calcium Score vs. Coronary CT Angiogram', publisher: 'Stony Brook Medicine', url: 'https://www.stonybrookmedicine.edu/node/6953', date: '2026' },
     { id: 'gateshead', title: 'CT Coronary Angiogram: patient information', publisher: 'Gateshead Health NHS Foundation Trust', url: 'https://www.gatesheadhealth.nhs.uk/resources/ct-coronary-angiogram', date: '2025-01-15' },
-    { id: 'selfpayrates', title: 'Coronary CT angiography with calcium score (CPT 75574): Indiana hospital cash prices', publisher: 'selfpayrates.com, from hospital price-transparency files', url: 'https://selfpayrates.com/procedure/75574/indiana', date: '2026-11-02' },
+    { id: 'selfpayrates', title: 'Coronary CT angiography with calcium score (CPT 75574): Indiana hospital cash prices', publisher: 'selfpayrates.com, from hospital price-transparency files', url: 'https://selfpayrates.com/procedure/75574/indiana', date: '2026-11-29' },
+    { id: 'sdi', title: 'Cash Fee Schedule', publisher: 'San Diego Imaging Medical Group', url: 'https://www.sdimaging.com/cash-fee-schedule/', date: '2025' },
     { id: 'veevo', title: 'Coronary CT Angiogram Cost', publisher: 'Veevo Health', url: 'https://veevohealth.com/blog/coronary-ct-angiogram-cost', date: '2026-10-31' },
   ],
   schema: {

@@ -4,15 +4,16 @@ export const cardiacMri: Scan = {
   num: '05',
   slug: 'cardiac-mri',
   title: 'Cardiac MRI',
+  docTitle: 'Cardiac MRI: what it shows, accuracy and cost',
   noun: 'a cardiac MRI',
-  aka: ['heart MRI', 'cardiovascular magnetic resonance (CMR)', 'cardiac MR', 'stress perfusion MRI'],
+  aka: ['heart MRI', 'MRI of the heart', 'cardiovascular magnetic resonance (CMR)', 'cardiac MR', 'stress perfusion MRI'],
   modality: 'MRI',
   price: 'From $850 · 45 minutes',
   avg: '$2,100',
   copy: 'The reference standard for heart structure and function: chamber volumes, ejection fraction, valve flow and scar in the muscle, with no radiation. A diagnostic test for symptoms and known disease, not a guideline-backed screen; it does not image the coronary arteries well.',
   metaDescription:
-    'Cardiac MRI: what it shows (ejection fraction, scar, myocarditis), who the AHA/ACC recommend it for, accuracy, gadolinium and pacemaker safety, cost.',
-  updated: '2026-11-06',
+    'A cardiac (heart) MRI shows heart function, scar and inflammation with no radiation. Who needs one, how long it takes (30 to 90 minutes), accuracy and cost.',
+  updated: '2026-12-05',
 
   answer:
     'A cardiac MRI uses a powerful magnetic field, radio waves and a computer to produce detailed pictures of the heart’s chambers, valves, muscle and major vessels, with no radiation. It is the most accurate non-invasive test for measuring heart volumes and ejection fraction and the only one that shows scar and inflammation within the muscle itself, usually with gadolinium contrast. A scan takes 30 to 90 minutes with repeated breath-holds. It is a diagnostic test for symptoms, abnormal findings on other tests, or known heart disease; no guideline recommends it as a screening test for people who feel well, and it is not a good test for blocked coronary arteries.',
@@ -27,7 +28,7 @@ export const cardiacMri: Scan = {
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$712 to $1,221 self-pay on MDsave, averaging $879; usually insured when ordered for symptoms [src:mdsave]',
+    cost: '$719 to $1,221 self-pay on MDsave, averaging $901; usually insured when ordered for symptoms [src:mdsave]',
     duration: '30 to 90 minutes; about 45 minutes on average [src:scmr-patients]',
     radiation: 'None [src:cleveland]',
     contrast: 'Gadolinium IV contrast in most diagnostic protocols [src:cleveland]',
@@ -117,7 +118,7 @@ export const cardiacMri: Scan = {
     { value: '53 to 79%', label: 'normal left-ventricular ejection fraction in men by cardiac MRI (55 to 80% in women)', sourceId: 'scmr-normal' },
     { value: '45 minutes', label: 'average scan time, with some indications completed in 30', sourceId: 'scmr-patients' },
     { value: '15', label: 'indications for cardiac MRI in the 2021 AHA/ACC chest pain guideline, none of them screening', sourceId: 'scmr-perspective' },
-    { value: '$879', label: 'MDsave national average for cardiac MRI with and without contrast (range $712 to $1,221)', sourceId: 'mdsave' },
+    { value: '$901', label: 'MDsave national average for cardiac MRI with and without contrast (range $719 to $1,221)', sourceId: 'mdsave' },
   ],
   quotes: [
     { text: 'CE-MARC is the largest, prospective, real world evaluation of CMR and has established CMR’s high diagnostic accuracy in coronary heart disease and CMR’s superiority over SPECT. It should be adopted more widely than at present for the investigation of coronary heart disease.', speaker: 'Greenwood JP and colleagues, University of Leeds', role: 'CE-MARC trial, The Lancet, 2012', sourceId: 'cemarc' },
@@ -126,7 +127,7 @@ export const cardiacMri: Scan = {
     { text: 'A heart MRI is very accurate. It provides detailed images from different views. A cardiac MRI scan can often help providers identify disease better than other imaging types, like a CT (computed tomography).', speaker: 'Cleveland Clinic', role: 'medically reviewed page, January 2025', sourceId: 'cleveland' },
     { text: 'Research is now sorely needed to show that the appropriate use of these resources can further improve patient outcomes.', speaker: 'Robert O. Bonow, MD', role: 'Northwestern University Feinberg School of Medicine, Lancet editorial on CE-MARC', sourceId: 'healio' },
   ],
-  cost: 'A diagnostic cardiac MRI ordered for symptoms or known disease is generally an insured service. Self-pay prices: MDsave lists cardiac MRI with and without contrast at a $879 national average across 31 providers, with a range of $712 to $1,221, against an estimated $1,397 elsewhere; New Choice Health quotes a national range of $430 to $6,500 depending on hospital versus outpatient setting. [src:mdsave] Consumer screening heart scans are a different product: Prenuvo sells a 20 to 30 minute non-contrast heart health assessment for $799 that by its own description "does not diagnose heart disease or identify blocked arteries." [src:prenuvo-pricing]',
+  cost: 'A diagnostic cardiac MRI ordered for symptoms or known disease is generally an insured service. Self-pay prices checked in December 2026: MDsave lists cardiac MRI with and without contrast at a $901 national average across 30 providers, with a range of $719 to $1,221, against an estimated $1,397 elsewhere. [src:mdsave] New Choice Health puts the national average at $1,349, with a range of $955 to $2,472. [src:newchoice] Consumer screening heart scans are a different product: Prenuvo sells a 20 to 30 minute non-contrast heart health assessment for $799 that by its own description "does not diagnose heart disease or identify blocked arteries." [src:prenuvo-pricing]',
   faqs: [
     { q: 'When is a cardiac MRI needed?', a: 'To find the cause of chest pain, shortness of breath or fainting; to diagnose heart failure, cardiomyopathy, myocarditis, congenital disease, masses or valve disease; to look for scar, inflammation, iron or amyloid in the muscle; and to plan ablation or check treatment. It is ordered after a symptom or an abnormal echo, ECG or blood test, not as a routine screen. [src:cleveland]' },
     { q: 'Can a cardiac MRI show blocked arteries?', a: 'Not directly and not well. Stress perfusion MRI shows which parts of the muscle are short of blood with about 87% sensitivity, but imaging the coronary arteries themselves is harder with MRI and is rated inappropriate for chest pain work-up. A coronary calcium score or CT angiogram is the right test for the arteries. [src:auc2006]' },
@@ -139,7 +140,7 @@ export const cardiacMri: Scan = {
     { q: 'Can I have a cardiac MRI with a pacemaker or defibrillator?', a: 'Often yes. MRI-conditional devices have been available since 2011 and are scanned with device checks before and after and rhythm monitoring. Older non-conditional devices can sometimes be scanned when medically necessary under joint cardiology and radiology supervision. Bring your device card. [src:acr-mr-safety]' },
     { q: 'What does a cardiac MRI show that an echocardiogram does not?', a: 'Tissue: scar via late gadolinium enhancement, edema, iron and amyloid via mapping, and precise volumes and mass unaffected by body habitus or acoustic windows. Echo remains the first test because it is fast, cheap and bedside; MRI is used when echo leaves a question. [src:scmr-reporting]' },
     { q: 'How soon do I get cardiac MRI results?', a: 'Usually within a couple of days for a diagnostic scan; preliminary results may come sooner and a full report with all measurements can take a week or more. [src:cleveland]' },
-    { q: 'How much does a cardiac MRI cost?', a: 'MDsave self-pay prices average $879 with a range of $712 to $1,221, and hospital prices run up to $6,500. When ordered for symptoms it is normally covered by insurance. Consumer screening heart scans cost about $799 but are a different, non-diagnostic product. [src:mdsave]' },
+    { q: 'How much does a cardiac MRI cost?', a: 'MDsave self-pay prices average $901 with a range of $719 to $1,221, and New Choice Health puts the national average at $1,349. When ordered for symptoms it is normally covered by insurance. Consumer screening heart scans cost about $799 but are a different, non-diagnostic product. [src:mdsave] [src:newchoice] [src:prenuvo-pricing]' },
   ],
   related: ['coronary-calcium-ct', 'ct-angiography', 'full-body-mri'],
   sources: [
@@ -160,6 +161,7 @@ export const cardiacMri: Scan = {
     { id: 'acr-mr-safety', title: 'ACR Manual on MR Safety', publisher: 'American College of Radiology', url: 'https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/Clinical/Radiology-Safety/Manual-on-MR-Safety.pdf', date: '2024' },
     { id: 'webmd', title: 'MRI for Heart Disease', publisher: 'WebMD', url: 'https://www.webmd.com/heart-disease/diagnosing-mri', date: '2024-08-01' },
     { id: 'mdsave', title: 'Cardiac MRI for Morph with and without Contrast cost', publisher: 'MDsave', url: 'https://www.mdsave.com/procedures/cardiac-mri-for-morph-with-and-without-contrast/d786fecf', date: '2026' },
+    { id: 'newchoice', title: 'Cardiac MRI Cost and Procedure Comparison', publisher: 'New Choice Health', url: 'https://www.newchoicehealth.com/procedures/cardiac-mri', date: '2026' },
     { id: 'prenuvo-pricing', title: 'Prenuvo pricing (Heart Health Assessment)', publisher: 'Prenuvo', url: 'https://www.prenuvo.com/pricing', date: '2026' },
   ],
   schema: {

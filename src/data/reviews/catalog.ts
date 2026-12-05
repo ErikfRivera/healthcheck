@@ -241,13 +241,20 @@ export const catalogCounts = {
 const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(scan(s, t)));
 
 export const hubPage = {
+  /** <title>, without the site name. */
   title: 'Independent health product reviews',
+  /** Date the homepage's own content last changed; scans move it too. */
+  updated: '2026-12-05',
+  metaDescription:
+    'Independent, sourced, medically reviewed research on the health products and scans you pay for yourself: the evidence, the cost and who should skip it.',
   /** The homepage H1. */
   headline: 'Independent research for every health purchase',
-  deck: 'Plain, sourced reviews of the health products sold straight to consumers: devices, at-home tests, supplements, footwear and scans. Find what fits your condition, who should skip it, and what it costs.',
+  deck: 'Plain, sourced reviews of the health products and services sold straight to consumers, starting with evidence reviews of preventive scans and screening tests. Find what the evidence shows, who should skip it, and what it costs.',
   exploreHeading: 'Explore by condition',
   allLink: (name: string) => `All ${name.toLowerCase()} reviews`,
-  trustLine: 'Every published review is checked by a physician on our review panel and cites its sources.',
+  trustLine: 'Every published review is checked by a named physician and cites its sources.',
+  /** Labels for the count line under the trust line. The published pages are evidence reviews, not scored product reviews. */
+  ledger: { reviewed: 'evidence reviews published', sources: 'sources cited', latest: 'latest on' },
   latest: {
     heading: 'Latest reviews',
     lead: scanCards([['full-body-mri', 'MRI']])[0],

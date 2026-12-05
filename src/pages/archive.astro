@@ -3,6 +3,7 @@
  * Index of the restored legacy pages, grouped by section of the old site.
  * Linked from the footer only, never the main nav.
  */
+import { pageGraph } from '../utils/org';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -10,9 +11,17 @@ import { archive, site } from '../data/site';
 import { getLegacyEntries, groupBySection, legacyHref } from '../utils/legacy';
 
 const groups = groupBySection(await getLegacyEntries());
+const graph = pageGraph(Astro.site?.href ?? '/', {
+  path: '/archive/',
+  type: 'CollectionPage',
+  name: archive.index.headline,
+  description: archive.index.metaDescription,
+  trail: [[archive.index.title, '/archive/']],
+});
 ---
 
-<Base title={`${archive.index.title} — ${site.name}`} description={archive.index.body}>
+<Base title={`${archive.index.headline} — ${site.name}`} description={archive.index.metaDescription}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <Nav />
 
   <main id="main">

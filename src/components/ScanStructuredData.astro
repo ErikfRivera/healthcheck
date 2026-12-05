@@ -11,8 +11,8 @@
  * TODO(launch): no Offer/price markup until the PLACEHOLDER prices in
  * src/data are replaced with real network numbers (see README).
  */
-import { site, footer, scanPage, scansIndex, type Scan } from '../data/site';
-import { siteSummary } from '../utils/markdown';
+import { organizationNode, websiteNode } from '../utils/org';
+import { site, scanPage, scansIndex, type Scan } from '../data/site';
 import { stripCites } from '../utils/cite';
 import { reviewers } from '../data/reviewers';
 
@@ -62,22 +62,8 @@ const test: Record<string, unknown> = {
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: site.name,
-      url: origin,
-      logo: new URL('/logo.svg', origin).href,
-      description: siteSummary,
-      disambiguatingDescription: footer.disclaimer,
-    },
-    {
-      '@type': 'WebSite',
-      '@id': siteId,
-      name: site.name,
-      url: origin,
-      publisher: { '@id': orgId },
-    },
+    organizationNode(origin),
+    websiteNode(origin),
     {
       '@type': 'MedicalWebPage',
       '@id': pageId,
@@ -102,7 +88,7 @@ const graph = {
         name: s.title,
         publisher: { '@type': 'Organization', name: s.publisher },
         url: s.url,
-        datePublished: s.date,
+        ...(/^\d{4}(-\d{2}(-\d{2})?)?$/.test(s.date) ? { datePublished: s.date } : {}),
       })),
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     },

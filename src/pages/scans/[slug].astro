@@ -37,12 +37,13 @@ const related = scan.related
 
 const h = scanPage.headings;
 const noun = scan.noun;
+const ionizing = ['CT', 'X-ray'].includes(scan.modality);
 const toc = [
   { id: 'detects', label: h.detects(noun) },
   { id: 'limits', label: h.limits(noun) },
   { id: 'who-for', label: h.whoFor(noun) },
   { id: 'not-for', label: h.notFor(noun) },
-  { id: 'radiation', label: h.radiation(noun) },
+  { id: 'radiation', label: h.radiation(noun, ionizing) },
   { id: 'procedure', label: h.procedure(noun) },
   { id: 'prep', label: h.prep(noun) },
   { id: 'accuracy', label: h.accuracy(noun) },
@@ -67,7 +68,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
 ---
 
 <Base
-  title={`${scanPage.docTitle(scan.title)} — ${site.name}`}
+  title={`${scan.docTitle ?? scanPage.docTitle(scan.title)} — ${site.name}`}
   description={scan.metaDescription}
   mdPath={`/scans/${scan.slug}.md`}
   modified={scan.updated}
@@ -221,7 +222,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2 id="radiation">{h.radiation(noun)}</h2>
+          <h2 id="radiation">{h.radiation(noun, ionizing)}</h2>
           <p set:html={cite(scan.radiation)} />
         </section>
 

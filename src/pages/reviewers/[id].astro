@@ -10,6 +10,8 @@ import Nav from '../../components/Nav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { scans, site } from '../../data/site';
 import { reviewers, reviewCopy, type Reviewer } from '../../data/reviewers';
+import { trustPage, trustPath } from '../../data/trust';
+import { breadcrumbNode, organizationNode, websiteNode } from '../../utils/org';
 
 export const getStaticPaths = (() =>
   Object.values(reviewers).map((r) => ({ params: { id: r.id }, props: { reviewer: r as Reviewer } }))) satisfies GetStaticPaths;
@@ -19,11 +21,20 @@ const reviewed = scans.filter((s) => s.reviewedBy?.reviewer === reviewer.id);
 const origin = Astro.site?.href ?? '/';
 const url = new URL(reviewer.path, origin).href;
 const title = `${reviewer.name}, ${reviewer.credential}`;
-const jsonLd = {
-  '@context': 'https://schema.org',
+const orgId = new URL('#organization', origin).href;
+const latest = reviewed.map((s) => s.reviewedBy?.date).filter(Boolean).sort().at(-1);
+const description = reviewCopy.metaDescription(reviewer.name, reviewer.credential, reviewer.specialty, reviewed.length);
+const profile = {
   '@type': 'ProfilePage',
+  '@id': `${url}#webpage`,
   url,
   name: `${title} — ${reviewCopy.bioKicker} — ${site.name}`,
+  description,
+  inLanguage: 'en-US',
+  ...(latest ? { dateModified: latest } : {}),
+  isPartOf: { '@id': new URL('#website', origin).href },
+  publisher: { '@id': orgId },
+  breadcrumb: { '@id': `${url}#breadcrumb` },
   mainEntity: {
     '@type': 'Person',
     '@id': `${url}#person`,
@@ -33,13 +44,28 @@ const jsonLd = {
     description: reviewer.bio,
     url,
     sameAs: reviewer.profiles.map((p) => p.url),
+    knowsAbout: [reviewer.specialty],
+    /* The pages this person reviewed; each of those names them back as reviewedBy. */
+    subjectOf: reviewed.map((s) => ({ '@id': new URL(`/scans/${s.slug}/#webpage`, origin).href })),
   },
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    profile,
+    breadcrumbNode(origin, url, [
+      [trustPage('medical-review-board').title, trustPath('medical-review-board')],
+      [title, reviewer.path],
+    ]),
+    organizationNode(origin),
+    websiteNode(origin),
+  ],
 };
 ---
 
 <Base
   title={`${title}, ${reviewCopy.bioKicker.toLowerCase()} — ${site.name}`}
-  description={reviewCopy.metaDescription(reviewer.name, reviewer.credential, reviewer.title)}
+  description={description}
   mdPath={reviewer.path.replace(/\/$/, '.md')}
 >
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

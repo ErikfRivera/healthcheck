@@ -962,7 +962,17 @@ export const articles: Record<string, Article> = {
  * Answer-first intros for the condition pages at /reviews/<use case>/.
  * Same rules as above: general, conservative, no figures.
  */
-export const useCaseIntros: Record<string, { question: string; answer: string }> = {
+export const useCaseIntros: Record<
+  string,
+  {
+    question: string;
+    answer: string;
+    /** Page title, for a page whose content is not a set of product reviews. */
+    docTitle?: string;
+    /** Meta description; the first sentences of `answer` are used without one. */
+    metaDescription?: string;
+  }
+> = {
   diabetes: {
     question: 'Which diabetes products are worth buying?',
     answer:
@@ -999,8 +1009,11 @@ export const useCaseIntros: Record<string, { question: string; answer: string }>
       'Bone health rests on enough calcium and vitamin D, mostly from food, regular weight-bearing exercise, and a bone density (DEXA) scan when guidelines recommend one. Fall-detection devices do not prevent fractures, but they get help quickly after a fall.',
   },
   'cancer-screening': {
-    question: 'Which cancer screening tests can you buy without a referral?',
+    question: 'Which cancer screening tests are worth getting?',
+    docTitle: 'Cancer screening tests: which are worth it? — HealthCheck.org',
+    metaDescription:
+      'Low-dose lung CT, whole-body MRI, skin checks and multi-cancer blood tests compared: which cancer screening tests guidelines back, and for whom.',
     answer:
-      'Consumers can now buy whole-body MRI, low-dose lung CT, skin checks and multi-cancer blood tests directly. Only some of these are backed by screening guidelines, and only for certain people, so each review says who should get the test and who should skip it.',
+      'Of the four cancer screening tests reviewed here, only low-dose lung CT has a US Preventive Services Task Force recommendation, and only for some smokers. It covers adults 50 to 80 with 20 or more pack-years who smoke or quit within the past 15 years. No major guideline body recommends whole-body MRI or a multi-cancer blood test for people without symptoms, and the Task Force found the evidence insufficient to judge routine skin checks. Each review says who should get the test and who should skip it.',
   },
 };

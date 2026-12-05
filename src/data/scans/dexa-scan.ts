@@ -4,6 +4,7 @@ export const dexaScan: Scan = {
   num: '07',
   slug: 'dexa-scan',
   title: 'DEXA scan',
+  docTitle: 'DEXA scan (bone density test): what it shows, accuracy, cost',
   noun: 'a DEXA scan',
   aka: [
     'DXA scan',
@@ -17,11 +18,11 @@ export const dexaScan: Scan = {
   avg: '$225',
   copy: 'Measures bone mineral density at the hip and spine to diagnose osteoporosis, and can measure body fat and lean mass. The lowest-dose X-ray test in medicine.',
   metaDescription:
-    'DEXA scan: what it measures, who the USPSTF says to screen, T-score and Z-score thresholds, radiation dose, body composition accuracy and cost.',
+    'A DEXA scan (bone density test) measures bone density and body composition. Who should get one, T-score ranges, radiation dose, accuracy and cost.',
   updated: '2026-11-06',
 
   answer:
-    'A DEXA scan (dual-energy X-ray absorptiometry, also written DXA) is a low-dose X-ray test that measures bone mineral density, usually at the lower spine and hip, and is the reference standard for diagnosing osteoporosis. The same machine can also measure whole-body fat mass, lean mass and bone. A central scan takes 10 to 30 minutes and delivers less radiation than a day of natural background exposure.',
+    'A DEXA scan (dual-energy X-ray absorptiometry, also written DXA and often called a bone density test) is a low-dose X-ray test that measures bone mineral density, usually at the lower spine and hip, and is the reference standard for diagnosing osteoporosis. The same machine can also measure whole-body fat mass, lean mass and bone. A central scan takes 10 to 30 minutes and delivers less radiation than a day of natural background exposure.',
   takeaways: [
     'The U.S. Preventive Services Task Force recommends bone density screening for all women 65 and older and for younger postmenopausal women at increased fracture risk (both Grade B). Evidence for men is rated insufficient. [src:uspstf]',
     'Results are reported as a T-score. Minus 1.0 or higher is normal, between minus 1.0 and minus 2.5 is low bone mass (osteopenia), and minus 2.5 or lower is osteoporosis. [src:bhof]',
@@ -33,7 +34,7 @@ export const dexaScan: Scan = {
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$64 to $432 for bone density on MDsave, averaging $145; body composition from $39 [src:mdsave] [src:bodyspec]',
+    cost: '$64 to $432 for bone density on MDsave, averaging $145; body composition from $39.95 [src:mdsave] [src:bodyspec]',
     duration: '10 to 30 minutes for a spine-and-hip scan; about 7 to 12 minutes for body composition [src:radiologyinfo]',
     radiation: 'Very low: 0.001 mSv (spine and hip) to 0.003 mSv (whole body) [src:hps]',
     contrast: 'None',
@@ -135,7 +136,7 @@ export const dexaScan: Scan = {
   prep: [
     'Eat normally on the day of the scan, but do not take calcium supplements for at least 24 hours beforehand. [src:radiologyinfo]',
     'Wear loose, comfortable clothing without metal zippers, buttons or belts; you may be asked to change into a gown. [src:radiologyinfo]',
-    'Tell the center if you have had a barium study or a contrast injection recently, or if you could be pregnant. [src:cleveland]',
+    'Tell the center if you have had a barium study or a contrast injection recently, or if you could be pregnant. [src:radiologyinfo] [src:cleveland]',
     'For body composition, standardize food, fluids and exercise before every scan so repeat measurements are comparable; water and glycogen both shift lean-mass readings. [src:viken2025]',
   ],
   accuracy: [
@@ -199,7 +200,7 @@ export const dexaScan: Scan = {
       sourceId: 'hps',
     },
   ],
-  cost: 'Published self-pay prices for a bone density DEXA scan in the United States run from $64 to $432 on the MDsave marketplace, with a $145 average against an estimated $335 national average. [src:mdsave] Healthline puts out-of-pocket costs at $160 to $1,130 or more, with hospitals at the top of that range. [src:healthline] Body-composition DEXA from dedicated providers is cheaper: BodySpec lists scans from $39 and DexaFit Denver lists $99, noting that hospital and imaging-center body-composition scans typically run $250 to $435. [src:bodyspec] Medicare Part B covers a bone mass measurement at no cost every 24 months for eligible beneficiaries. [src:medicare]',
+  cost: 'Published self-pay prices for a bone density DEXA scan in the United States run from $64 to $432 on the MDsave marketplace, with a $145 average against an estimated $335 national average. [src:mdsave] Healthline puts out-of-pocket costs at $160 to $1,130 or more, with hospitals at the top of that range. [src:healthline] Body-composition DEXA from dedicated providers is cheaper: BodySpec advertises scans from $39.95 [src:bodyspec] and DexaFit Denver lists $99, noting that scans at hospitals and imaging centers in the Denver area typically run $250 to $435. [src:dexafit] Medicare Part B covers a bone mass measurement at no cost every 24 months for eligible beneficiaries. [src:medicare]',
   faqs: [
     {
       q: 'Who needs a DEXA scan?',
@@ -218,8 +219,12 @@ export const dexaScan: Scan = {
       a: 'About 0.001 millisieverts for a spine-and-hip scan and 0.003 for a whole-body scan. A chest X-ray is about 0.1 millisieverts and a year of natural background radiation in the U.S. is about 3 millisieverts, so a DEXA scan is roughly a day of background exposure. [src:hps]',
     },
     {
-      q: 'Can I take calcium before a DEXA scan?',
-      a: 'No. Stop calcium supplements for at least 24 hours before the scan, because undissolved tablets in the gut can be read as bone. Food is otherwise fine. [src:radiologyinfo]',
+      q: 'How much does a DEXA scan cost?',
+      a: 'A bone density DEXA scan costs $64 to $432 self-pay on the MDsave marketplace, with a $145 average, and Healthline puts out-of-pocket costs at $160 to $1,130 or more. Body-composition DEXA scans from dedicated providers start at $39.95 at BodySpec and $99 at DexaFit Denver. Medicare Part B covers a bone mass measurement at no cost every 24 months for people who qualify. [src:mdsave] [src:healthline] [src:bodyspec] [src:dexafit] [src:medicare]',
+    },
+    {
+      q: 'What should you not do before a DEXA scan?',
+      a: 'Do not take calcium supplements for at least 24 hours before a DEXA scan, because undissolved tablets in the gut can be read as bone. Food is otherwise fine. [src:radiologyinfo]',
     },
     {
       q: 'How often should you get a DEXA scan?',
@@ -267,7 +272,7 @@ export const dexaScan: Scan = {
     { id: 'viken2025', title: 'Acute water intake alters DXA estimates of lean tissue mass', publisher: 'Viken JS et al. Frontiers in Physiology 16', url: 'https://doi.org/10.3389/fphys.2025.1724047', date: '2025' },
     { id: 'kelly2009', title: 'Dual Energy X-Ray Absorptiometry Body Composition Reference Values from NHANES', publisher: 'Kelly TL, Wilson KE, Heymsfield SB. PLoS One 4(9):e7038', url: 'https://doi.org/10.1371/journal.pone.0007038', date: '2009' },
     { id: 'ros', title: 'Bone density scan (DEXA/DXA)', publisher: 'Royal Osteoporosis Society', url: 'https://theros.org.uk/information-and-support/diagnosis-and-testing/bone-density-scan-dexa-dxa/', date: '2026-10-15' },
-    { id: 'mdsave', title: 'DEXA Scan (Bone Density Scan) cost', publisher: 'MDsave', url: 'https://www.mdsave.com/procedures/dexa-scan-bone-density-scan/d48afd', date: '2025-10-01' },
+    { id: 'mdsave', title: 'DEXA Scan (Bone Density Scan) cost', publisher: 'MDsave', url: 'https://www.mdsave.com/procedures/dexa-scan-bone-density-scan/d48afd', date: '2026' },
     { id: 'healthline', title: 'DEXA Scan: Purpose, Procedure, Risks, Results', publisher: 'Healthline', url: 'https://www.healthline.com/health/dexa-scan', date: '2024-08-06' },
     { id: 'bodyspec', title: 'DEXA Scan San Francisco', publisher: 'BodySpec', url: 'https://www.bodyspec.com/dexa-scan-san-francisco', date: '2026' },
     { id: 'dexafit', title: 'DEXA Scan Cost in Denver', publisher: 'DexaFit Denver', url: 'https://www.denver.dexafit.com/dexa-scan-cost-denver', date: '2026' },

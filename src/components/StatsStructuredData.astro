@@ -9,9 +9,9 @@
  * BreadcrumbList and a FAQPage. No reviewedBy until a medical reviewer has
  * actually read the page.
  */
+import { organizationNode, websiteNode } from '../utils/org';
 import type { StatsPage } from '../data/statistics/types';
-import { site, footer, statsCopy } from '../data/site';
-import { siteSummary } from '../utils/markdown';
+import { statsCopy } from '../data/site';
 import { stripCites } from '../utils/cite';
 
 interface Props {
@@ -36,16 +36,8 @@ const firstPublished = page.changelog.at(-1)?.date ?? page.updated;
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: site.name,
-      url: origin,
-      logo: new URL('/logo.svg', origin).href,
-      description: siteSummary,
-      disambiguatingDescription: footer.disclaimer,
-    },
-    { '@type': 'WebSite', '@id': siteId, name: site.name, url: origin, publisher: { '@id': orgId } },
+    organizationNode(origin),
+    websiteNode(origin),
     {
       '@type': 'WebPage',
       '@id': pageId,

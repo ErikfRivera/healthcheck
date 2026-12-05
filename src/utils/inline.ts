@@ -15,3 +15,17 @@ export function inlineHtml(text: string): string {
 
 /** Plain text, for meta descriptions and JSON-LD. */
 export const inlineText = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1');
+
+/**
+ * A meta description from longer copy: whole sentences up to `max`
+ * characters, so a search snippet never ends mid-thought.
+ */
+export function metaTrim(text: string, max = 160): string {
+  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text];
+  let out = '';
+  for (const s of sentences) {
+    if (out && (out + s).trim().length > max) break;
+    out += s;
+  }
+  return out.trim();
+}

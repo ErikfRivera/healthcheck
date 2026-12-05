@@ -27,7 +27,7 @@ const typeCount = (t: string) =>
   t === 'Preventive scans' ? ledger.reviewed : allItems.filter((i) => i.status === 'draft' && i.type === t).length;
 ---
 
-<Base title={`${h.title} — ${site.name}`} description={h.deck} mdPath="/index.md">
+<Base title={`${h.title} — ${site.name}`} description={h.metaDescription} mdPath="/index.md">
   <StructuredData slot="head" />
   <ReviewsNav />
 
@@ -42,8 +42,7 @@ const typeCount = (t: string) =>
           <span>
             {h.trustLine}
             <span class="hero-ledger">
-              <span class="tnum">{ledger.reviewed}</span> reviews published, <span class="tnum">{ledger.sources}</span> sources
-              cited, latest on <span class="tnum">{ledger.latestReviewLabel}</span>.
+              <span class="tnum">{ledger.reviewed}</span> {h.ledger.reviewed}, <span class="tnum">{ledger.sources}</span> {h.ledger.sources}, {h.ledger.latest} <span class="tnum">{ledger.latestReviewLabel}</span>.
             </span>
           </span>
         </p>

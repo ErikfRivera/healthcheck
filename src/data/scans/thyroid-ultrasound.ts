@@ -27,7 +27,7 @@ export const thyroidUltrasound: Scan = {
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$100 to $1,000 in provider charges, plus any office-visit copay [src:healthline]',
+    cost: '$116 to $495 self-pay on MDsave, averaging $220; provider charges of $100 to $1,000 plus any office-visit copay per Healthline [src:mdsave] [src:healthline]',
     duration: 'About 30 minutes [src:cleveland]',
     radiation: 'None [src:radiologyinfo]',
     contrast: 'None',
@@ -125,6 +125,7 @@ export const thyroidUltrasound: Scan = {
     { q: 'What does TI-RADS 3 mean?', a: 'Mildly suspicious, with roughly a 5% chance of cancer. ACR recommends biopsy only if the nodule is 2.5 cm or larger, and follow-up ultrasound at 1, 3 and 5 years if it is 1.5 cm or larger. Smaller TR3 nodules need nothing further. [src:tirads]' },
     { q: 'Do I need a biopsy for a TI-RADS 4 nodule?', a: 'Only if it measures 1.5 cm or more under ACR TI-RADS, which puts TR4 cancer risk at 5% to 20%. Between 1 and 1.5 cm it is followed with ultrasound at 1, 2, 3 and 5 years. The American Thyroid Association uses a 1 cm threshold for intermediate-suspicion patterns, so recommendations can differ between radiologists. [src:tirads]' },
     { q: 'Why wait a year and rescan instead of biopsying a nodule?', a: 'Because nodules below the biopsy size threshold are very unlikely to cause harm, ultrasound over-measures them, and a nodule that is stable for five years can be considered benign in behavior. Surveillance avoids biopsies that mostly find nothing. [src:tirads]' },
+    { q: 'How much does a thyroid ultrasound cost?', a: 'A thyroid ultrasound costs $116 to $495 self-pay on the MDsave marketplace, where it is listed as a head and neck ultrasound, with a $220 average. Healthline reports provider charges from $100 to $1,000 plus an office-visit copay. [src:mdsave] [src:healthline]' },
     { q: 'How long does a thyroid ultrasound take?', a: 'About 30 minutes from start to finish. You lie on your back with your neck extended while a sonographer moves a gel-covered probe over the front of your neck. [src:cleveland]' },
     { q: 'Do you need to fast or prepare for a thyroid ultrasound?', a: 'No. There is no special preparation; eat, drink and take medication as normal, and remove necklaces before the exam. [src:cleveland]' },
     { q: 'Can a thyroid ultrasound tell if my thyroid is overactive or underactive?', a: 'No. Ultrasound shows structure, not function. Hypothyroidism and hyperthyroidism are diagnosed with blood tests for TSH and thyroid hormones, and sometimes a radioactive iodine uptake scan. [src:radiologyinfo]' },

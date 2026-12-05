@@ -87,7 +87,7 @@ export const scanPage = {
   factsLabel: 'At a glance',
   factLabels: {
     cost: 'Published self-pay price',
-    duration: 'Time in the scanner',
+    duration: 'Time it takes',
     radiation: 'Radiation',
     contrast: 'Contrast',
     prep: 'Preparation',
@@ -99,12 +99,15 @@ export const scanPage = {
     limits: (noun: string) => `What does ${noun} not detect?`,
     whoFor: (noun: string) => `Who should get ${noun}?`,
     notFor: (noun: string) => `Who should not get ${noun}?`,
-    radiation: (noun: string) => `How much radiation does ${noun} involve?`,
+    /** Tests with no ionizing radiation get a yes-or-no question. */
+    radiation: (noun: string, ionizing = true) =>
+      ionizing ? `How much radiation does ${noun} involve?` : `Does ${noun} use radiation?`,
     procedure: (noun: string) => `What happens during ${noun}?`,
     prep: (noun: string) => `How do you prepare for ${noun}?`,
     accuracy: (noun: string) => `How accurate is ${noun}?`,
     results: (noun: string) => `How are the results of ${noun} reported?`,
-    stats: (noun: string) => `Key statistics on ${noun.replace(/^(a|an) /, '').replace(/ screening$/, '')} screening`,
+    /** No "screening" suffix: several of these tests are not screening tests and their pages say so. */
+    stats: (noun: string) => `Key statistics: ${noun.replace(/^(a|an) /, '')}`,
     quotes: 'What the guidelines and experts say',
     cost: (noun: string) => `How much does ${noun} cost?`,
     faq: (noun: string) => `Common questions about ${noun}`,
@@ -121,7 +124,7 @@ export const scanPage = {
     `This page draws on ${m.sources} sources from ${m.publishers} publishers, including ${m.guidelines} guideline positions from ${m.bodies.join(', ')}. Every figure is cited to its source, quotes are verbatim, and prices are as published by the cited providers, marketplaces and reports. Content last reviewed ${m.updated}.`,
   /** Line under the cost paragraph, pointing at the network price above it. */
   costNote:
-    'HealthCheck prices are "from" prices for the scan and the radiologist read at partner imaging centers, and vary by center and location.',
+    'Prices are published self-pay prices from the cited providers and marketplaces, and vary by center and location.',
   ctaLabel: 'Compare all twelve scans',
   /** Lead-in for the sourced price line shown under the answer while
    *  `site.showPricing` is off. */
@@ -135,9 +138,9 @@ export const scansIndex = {
   path: '/scans/',
   title: 'Preventive scans compared',
   metaDescription:
-    'Compare the 12 preventive scans and screening tests on HealthCheck.org: what each one detects, radiation dose, time, preparation, and which guidelines recommend it.',
+    'Twelve preventive scans and health screening tests compared: what each looks for, its radiation dose, how long it takes, and who guidelines recommend it for.',
   kicker: 'The scans',
-  headline: 'Which preventive scan is right for you?',
+  headline: 'Which preventive scans and screening tests are worth getting?',
   answer:
     'The preventive scan with the strongest evidence depends on your age, sex and risk factors, not on which scan sees the most. Guideline bodies recommend low-dose lung CT for heavy current and former smokers aged 50 to 80, bone density testing for women 65 and older, an abdominal aortic ultrasound for men 65 to 75 who have ever smoked, and a coronary calcium scan when a statin decision is uncertain. Whole-body MRI and multi-cancer blood tests are not recommended by any major guideline body for people without symptoms, although they are sold to them. The table compares all twelve.',
   /** Heading over the comparison table, so the table is its own quotable section. */
@@ -224,7 +227,7 @@ export const mriCityPage = {
     cost: (city: string) => `How much does an MRI cost in ${city}?`,
     where: (city: string) => `Where can you get an MRI in ${city}?`,
     hospitals: (city: string) => `Which hospitals in ${city} offer MRI?`,
-    open: (city: string) => `Where can you get an open or wide-bore MRI in ${city}?`,
+    open: (city: string) => `Where can you get an open, stand-up or wide-bore MRI in ${city}?`,
     fullBody: (city: string) => `Can you get a full-body MRI in ${city}?`,
     referral: (city: string) => `Do you need a referral for an MRI in ${city}?`,
     payLess: (city: string) => `How can you pay less for an MRI in ${city}?`,
@@ -251,7 +254,7 @@ export const mriCityPage = {
 export const mriFloridaHub = {
   path: '/fl/mri/',
   title: 'MRI in Florida',
-  docTitle: `MRI in Florida: prices by city, referrals and your price rights — ${site.name}`,
+  docTitle: `MRI cost in Florida: prices by city and your price rights — ${site.name}`,
   kicker: 'MRI in Florida',
   cityColumns: ['City', 'County', 'Published MRI prices', 'Imaging centers listed'],
   cityTableCaption: 'Florida cities with an MRI guide',
@@ -359,8 +362,8 @@ export const footer = {
 export const advertise = {
   path: '/advertise/',
   title: 'Advertise with us',
-  metaDescription: 'Work with HealthCheck.org to reach readers who are researching a health product, scan or test before they buy.',
-  deck: 'HealthCheck readers arrive while they are researching a health product, scan or test, often just before they buy. We carry a small amount of advertising, always labeled and kept apart from our reviews.',
+  metaDescription: 'Advertise on HealthCheck.org to reach readers researching a health product, scan or test. Advertising is labeled and cannot buy coverage, a rating or a ranking.',
+  deck: 'HealthCheck is written for people researching a health product, scan or test before they buy. We carry a small amount of advertising, always labeled and kept apart from our reviews.',
   /** What advertising cannot buy. Shown above the contact panel. */
   limits: 'Advertising never buys coverage, a rating or a place in a ranking, and advertisers do not see reviews before they are published.',
   policyLink: { label: 'Read the advertising policy', href: '/advertising-policy/' },
@@ -384,6 +387,9 @@ export const archive = {
   kicker: 'Archive',
   /** Appended to each archived page's <title>. */
   titleSuffix: `Archive — ${site.name}`,
+  /** Archive page title: the site name is dropped when it would push the title past what a result shows. */
+  docTitle: (title: string) =>
+    `${title} — Archive — ${site.name}`.length <= 60 ? `${title} — Archive — ${site.name}` : `${title} — Archive`,
   /** Kicker label per section of the old site, e.g. "Archive · Press release". */
   sectionLabels: {
     page: 'Nutrition',
@@ -409,6 +415,7 @@ export const archive = {
     title: 'Archive',
     headline: 'Archived pages',
     body: 'Older pages, kept as they were. They are no longer updated.',
+    metaDescription: 'An index of older pages kept at their original addresses: nutrition pages, press releases, blog posts and recipes. They are no longer updated.',
   },
   /** Prefix for a press release's date line, e.g. "Released 06-18-2014". */
   releasedLabel: 'Released',

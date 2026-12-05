@@ -5,29 +5,29 @@ export const comprehensiveBloodPanel: Scan = {
   slug: 'comprehensive-blood-panel',
   title: 'Comprehensive blood panel',
   noun: 'a comprehensive blood panel',
-  aka: ['preventive biomarker panel', 'annual blood work', 'advanced lipid panel with ApoB and Lp(a)', 'metabolic health panel', 'longevity blood test'],
+  aka: ['full blood panel', 'comprehensive blood test', 'preventive biomarker panel', 'annual blood work', 'advanced lipid panel with ApoB and Lp(a)', 'metabolic health panel', 'longevity blood test'],
   modality: 'Blood test',
   price: 'From $199 · Results in 3 days',
   avg: '$460',
   copy: 'Dozens of biomarkers from one draw: lipids with ApoB and Lp(a), HbA1c and fasting insulin, hs-CRP, liver, kidney, thyroid, blood count, ferritin and vitamin D. Screening and tracking, not diagnosis; some markers carry strong guideline support and others none.',
   metaDescription:
-    'Comprehensive blood panel: what is included, which markers the USPSTF, ADA and NLA recommend, ApoB, Lp(a), HbA1c and hs-CRP thresholds, fasting, cost.',
-  updated: '2026-11-06',
+    'Comprehensive blood panel: what a full blood panel includes, which markers guidelines back, ApoB, Lp(a) and HbA1c thresholds, fasting, and cost.',
+  updated: '2026-12-05',
 
   answer:
     'A comprehensive blood panel is a bundle of routine and advanced laboratory tests run on one or two tubes of blood to screen for and track cardiometabolic, liver, kidney, thyroid, blood-count and nutritional problems before symptoms appear. A typical preventive panel includes a lipid panel often extended with apolipoprotein B and lipoprotein(a), hemoglobin A1c and fasting insulin, high-sensitivity C-reactive protein, a comprehensive metabolic panel, a complete blood count, thyroid-stimulating hormone, ferritin, vitamin D and, for men, PSA. The draw takes under five minutes after an 8 to 12 hour fast. It is a screening and monitoring tool, not a diagnosis: abnormal results need confirmation and a clinician, and the guideline support behind each marker ranges from strong to none.',
   takeaways: [
     'The guideline-backed core: diabetes screening with HbA1c or fasting glucose for adults 35 to 70 who are overweight (USPSTF Grade B, 2021), a lipid panel to drive the statin decision (USPSTF Grade B for 10-year risk of 10% or more, 2022), and a one-time lipoprotein(a) measurement in every adult (National Lipid Association, 2024). [src:uspstf-diabetes]',
     'The markers with weaker footing: TSH and vitamin D screening in people without symptoms both carry a USPSTF Grade I (insufficient evidence), and PSA is an individual decision at 55 to 69 (Grade C) and not recommended at 70 and over (Grade D). [src:uspstf-thyroid]',
-    'Thresholds that matter: HbA1c 5.7 to 6.4% is prediabetes and 6.5% or higher is diabetes (confirm with a repeat test); Lp(a) at 125 nmol/L or 50 mg/dL and above is high risk; hs-CRP above 3.0 mg/L is increased cardiovascular risk. [src:ada]',
-    'About 1 in 5 people have elevated Lp(a), which is roughly 70 to 90% genetic and rarely changes with lifestyle. [src:nla]',
+    'Thresholds that matter: HbA1c 5.7 to 6.4% is prediabetes and 6.5% or higher is diabetes (confirm with a repeat test); Lp(a) at 125 nmol/L or 50 mg/dL and above is high risk; hs-CRP above 3.0 mg/L is increased cardiovascular risk. [src:ada] [src:nla] [src:mlabs]',
+    'About 1 in 5 people have elevated Lp(a), which is roughly 70 to 90% genetic and rarely changes with lifestyle. [src:nla] [src:aha-lpa]',
     'ApoB counts every artery-clogging particle; in 13,015 statin-treated adults, high ApoB with low LDL carried 49% higher heart attack risk. [src:johannesen2021]',
     'Results are not diagnoses: "If any of your levels are abnormal, it doesn’t always mean you have a medical condition that needs treatment." Vendor "optimal ranges" are not guideline thresholds. [src:medlineplus-cbc]',
   ],
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$29 to $169 per test at Labcorp OnDemand, bundles from $189; Function Health $365 a year [src:labcorp] [src:function]',
+    cost: '$29 to $169 per test at Labcorp OnDemand, bundled panels $99 to $399; Function Health $365 a year [src:labcorp] [src:function]',
     duration: 'Blood draw under 5 minutes; 1 to 2 tubes [src:medlineplus-cbc]',
     radiation: 'None',
     contrast: 'None',
@@ -95,7 +95,7 @@ export const comprehensiveBloodPanel: Scan = {
   ],
   accuracy: [
     'The question for a blood panel is not whether the lab measures accurately, which it does, but whether a single value means what it appears to mean. The clearest example is ApoB versus LDL. In 13,015 Danish adults on statins followed for a median of eight years, those with ApoB above the median but LDL cholesterol below it had a hazard ratio of 1.49 for heart attack and 1.21 for death, while the reverse pattern of high LDL with low ApoB carried no excess risk; the particle count, not the cholesterol content, predicted events. [src:johannesen2021] Lipoprotein(a) is similarly stable and informative, with 70 to more than 90% of its variation genetically determined. [src:aha-lpa]',
-    'For diabetes, the tests are reliable but the ADA still demands two of them: "For all three tests, risk is continuous", and a single HbA1c of 6.5% is a flag, not a diagnosis. [src:ada] Diabetes screening earns its Grade B because the payoff is proven: statin therapy prompted by lipid testing cut heart attacks by 33% (relative risk 0.67) and death by 8% (relative risk 0.92) across 18 primary-prevention trials of 85,816 people. [src:uspstf-statin]',
+    'For diabetes, the tests are reliable but the ADA still demands two of them: "For all three tests, risk is continuous", and a single HbA1c of 6.5% is a flag, not a diagnosis. [src:ada] Diabetes screening earns its Grade B because the payoff is proven: statin therapy prompted by lipid testing cut heart attacks by 33% (relative risk 0.67, in 12 primary-prevention trials of 76,498 people) and death from any cause by 8% (relative risk 0.92, in 18 trials of 85,816 people). [src:uspstf-statin]',
     'The weakest links are the markers screened without strong evidence. PSA-based screening of men 55 to 69 prevents about 1.3 prostate cancer deaths per 1,000 men over 13 years at the cost of more than 15% experiencing a false positive and 20 to 50% of detected cancers being overdiagnosed. [src:uspstf-psa] For vitamin D, 5% of Americans have levels under 12 ng/mL and 18% between 12 and 19, but because no cutoff defines deficiency, "Screening may misclassify persons" in either direction. [src:uspstf-vitd] No peer-reviewed study has measured the overall sensitivity or specificity of a bundled direct-to-consumer panel; accuracy is per analyte and depends on confirmation.',
   ],
   results: {
@@ -112,7 +112,7 @@ export const comprehensiveBloodPanel: Scan = {
       ['25-hydroxyvitamin D', '20 ng/mL', 'Meets the needs of 97.5% of people; deficiency risk begins below 12 to 20', 'National Academy of Medicine via USPSTF, 2021'],
       ['10-year ASCVD risk (from lipids)', '10% or higher with a risk factor', 'Statin recommended, age 40 to 75', 'USPSTF, 2022'],
     ],
-    note: 'Lp(a) is reported in either nmol/L or mg/dL depending on the lab, and the two are not interchangeable; "Ask your provider which kind of measurement they’re using." Vendor dashboards often add narrower "optimal" ranges that are not guideline thresholds. [src:cleveland-lpa]',
+    note: 'Lp(a) is reported in either nmol/L or mg/dL depending on the lab, and the two are not interchangeable; "Ask your provider which kind of measurement they’re using." Vendor dashboards often add narrower "optimal" ranges that are not guideline thresholds. [src:cleveland-lpa] Each threshold comes from the body named in the last column. [src:ada] [src:nla] [src:mlabs] [src:uspstf-thyroid] [src:uspstf-vitd] [src:uspstf-statin]',
     sourceId: 'ada',
   },
   stats: [
@@ -132,9 +132,11 @@ export const comprehensiveBloodPanel: Scan = {
     { text: 'Screening offers a small potential benefit of reducing the chance of death from prostate cancer in some men. However, many men will experience potential harms of screening, including false-positive results that require additional testing and possible prostate biopsy; overdiagnosis and overtreatment; and treatment complications, such as incontinence and erectile dysfunction.', speaker: 'U.S. Preventive Services Task Force', role: 'final recommendation statement on prostate cancer screening, May 2018', sourceId: 'uspstf-psa' },
     { text: 'In these cases, the respect for patient’s autonomy must not preclude the principles of non-maleficence (as an individual concern) and justice (as a societal concern), as wrong test interpretation can generate confusion, anxiety, inappropriate social behavior, useless medical examinations and considerable cost increase.', speaker: 'Federico Pennestri and Giuseppe Banfi', role: 'Clinical Chemistry and Laboratory Medicine, 2024', sourceId: 'pennestri2024' },
   ],
-  cost: 'Preventive blood panels are priced either as bundles or test by test. Function Health charges $365 a year for "160+ lab tests" drawn twice a year at Quest locations, HSA and FSA eligible. [src:function] InsideTracker charges $489 for a membership plus a 54-biomarker test and $340 for member re-tests. [src:insidetracker] Labcorp OnDemand sells individual tests without a membership: a lipid panel for $59, comprehensive metabolic panel $49, complete blood count $29, HbA1c $39, insulin resistance test $89, hs-CRP $69, ferritin $59, vitamin D $99, PSA $69, thyroid (TSH and free T4) $89, a heart panel with ApoB for $169, and bundled panels at $189 (Comprehensive Health Test) and $399 (Advanced Health Panel, 65 or more markers). [src:labcorp] The guideline-recommended core is also covered by most insurance as preventive care when ordered by your physician.',
+  cost: 'Preventive blood panels are priced either as bundles or test by test. Function Health charges $365 a year for "160+ lab tests" drawn twice a year at Quest locations, HSA and FSA eligible. [src:function] InsideTracker charges $489 for a membership plus a 54-biomarker test and $340 for member re-tests. [src:insidetracker] Labcorp OnDemand sells individual tests without a membership: a lipid panel for $59, comprehensive metabolic panel $49, complete blood count $29, HbA1c $39, insulin resistance test $89, hs-CRP $69, ferritin $59, vitamin D $99, PSA $69, thyroid (TSH and free T4) $89, a heart panel with ApoB for $169, and standalone lipoprotein(a) and ApoB tests for $49 and $69. Its bundled panels start at $99 for the Standard Health Test, described as "screenings commonly ordered at an annual physical", and run to $399 for the Advanced Health Panel of 65 or more markers. [src:labcorp] In between, the $189 Comprehensive Health Test combines a comprehensive metabolic panel, a complete blood count, a lipid panel, HbA1c and a urinalysis, with results one day after the sample reaches the lab. [src:labcorp-cht] The guideline-recommended core is also covered by most insurance as preventive care when ordered by your physician.',
   faqs: [
     { q: 'What is included in a comprehensive blood panel?', a: 'The core is a complete blood count, a 14-analyte comprehensive metabolic panel covering liver, kidney, electrolytes and glucose, a lipid panel, HbA1c and TSH. Premium panels add ApoB, lipoprotein(a), hs-CRP, fasting insulin, ferritin, vitamin D, hormones and, for men, PSA. [src:cleveland-cmp]' },
+    { q: 'Is a comprehensive blood panel the same as a comprehensive metabolic panel (CMP)?', a: 'No. A comprehensive metabolic panel is one 14-analyte test covering liver, kidney, electrolytes, glucose, calcium and proteins. A comprehensive blood panel is a bundle that includes the CMP alongside a complete blood count, a lipid panel, HbA1c and TSH, and often more. [src:cleveland-cmp]' },
+    { q: 'How much does a comprehensive blood panel cost without insurance?', a: 'A comprehensive blood panel costs $99 to $399 as a one-time bundle at Labcorp OnDemand, where the $189 Comprehensive Health Test covers a metabolic panel, blood count, lipids, HbA1c and urinalysis. Single tests run $29 to $169. Membership programs charge by the year: Function Health is $365, and InsideTracker is $489 for a membership with a 54-biomarker test. [src:labcorp] [src:labcorp-cht] [src:function] [src:insidetracker]' },
     { q: 'Do I need to fast for blood work?', a: 'For lipids, glucose and insulin, yes: 8 to 12 hours with plain water only, no coffee, juice or gum, and keep taking your medications. A CBC, HbA1c or TSH alone needs no fasting. [src:medlineplus-fasting]' },
     { q: 'What is ApoB and is it better than LDL?', a: 'Apolipoprotein B is a count of every cholesterol-carrying particle that can enter the artery wall. Researchers argue it "more accurately measures the atherogenic risk" than LDL cholesterol, and in statin-treated adults high ApoB with low LDL carried 49% higher heart attack risk. [src:sniderman2019]' },
     { q: 'Should everyone get a lipoprotein(a) test?', a: 'Once, yes, according to the National Lipid Association’s 2024 statement. Lp(a) is almost entirely inherited, elevated in about one adult in five, invisible on a standard lipid panel, and 125 nmol/L (50 mg/dL) or higher marks high risk. It rarely needs repeating. [src:nla]' },
@@ -170,6 +172,7 @@ export const comprehensiveBloodPanel: Scan = {
     { id: 'function', title: 'Function Health pricing', publisher: 'Function Health', url: 'https://www.functionhealth.com/pricing', date: '2026' },
     { id: 'insidetracker', title: 'InsideTracker store', publisher: 'InsideTracker', url: 'https://store.insidetracker.com/', date: '2026' },
     { id: 'labcorp', title: 'Explore Our Lab Tests', publisher: 'Labcorp OnDemand', url: 'https://www.ondemand.labcorp.com/lab-tests', date: '2026' },
+    { id: 'labcorp-cht', title: 'Comprehensive Health Test', publisher: 'Labcorp OnDemand', url: 'https://www.ondemand.labcorp.com/lab-tests/comprehensive-health-screening', date: 'accessed 2026-12' },
   ],
   schema: {
     type: 'BloodTest',

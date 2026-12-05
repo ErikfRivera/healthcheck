@@ -3,6 +3,12 @@
  * (Ahrefs, US, 2026-12-01: 200 searches a month, KD 56; cluster with
  * "heart attack statistics by year", "by age", "survival rate statistics",
  * "heart attack stats" and "snow shoveling heart attack statistics").
+ * Re-checked 2026-12-05: the questions with the most demand that this page
+ * can answer are "heart attack survival rate" (1,000 a month, KD 8),
+ * "average age of heart attack" (250), "how common are heart attacks" (200),
+ * "what percentage of heart attacks are fatal" (150) and "how many people
+ * die from heart attacks each year" (100); the survival, deaths and FAQ
+ * sections are worded for them.
  *
  * Every number below must appear in the stored quote of a fact it names
  * (heart-attack-facts.ts); the build fails otherwise. Sentences name the
@@ -20,10 +26,10 @@ export const heartAttackStatistics: StatsPage = {
     alternateName: 'Heart attack',
     sameAs: ['https://www.wikidata.org/wiki/Q12152', 'https://meshb.nlm.nih.gov/record/ui?ui=D009203'],
   },
-  title: 'Heart Attack Statistics 2026: Verified US and Global Data',
+  title: 'Heart attack statistics 2026: verified US and global data',
   metaDescription:
-    'Heart attack statistics traced to CDC, AHA and peer-reviewed sources: how many happen, deaths, survival, symptoms, risk factors, heart scans, triggers and cost.',
-  updated: '2026-12-01',
+    'Heart attack statistics traced to CDC, AHA and peer-reviewed sources: how many happen, deaths by year, survival by age, symptoms, risk factors, scans and cost.',
+  updated: '2026-12-05',
   nextReview: {
     date: '2027-02-15',
     trigger:
@@ -38,6 +44,7 @@ export const heartAttackStatistics: StatsPage = {
     'ha-inc-002',
     'ha-mort-005',
     'ha-mort-007',
+    'ha-mort-029',
     'ha-mort-015',
     'ha-inc-010',
     'ha-risk-001',
@@ -60,7 +67,7 @@ export const heartAttackStatistics: StatsPage = {
           value: '605,000',
           text: 'About 605,000 Americans have a first heart attack and 200,000 have a recurrent heart attack each year, according to the American Heart Association’s 2026 statistics update, which bases the estimate on data from 2005 to 2014. [src:aha2026]',
           facts: ['ha-inc-001'],
-          context: 'Roughly one heart attack in four happens to someone who has already had one.',
+          context: 'The AHA counts repeat heart attacks separately from first ones.',
         },
         {
           id: 'ha-inc-002',
@@ -99,6 +106,19 @@ export const heartAttackStatistics: StatsPage = {
           facts: ['ha-inc-007'],
           context: 'Among women in this cohort, silent heart attacks outnumbered recognized ones.',
         },
+        {
+          id: 'ha-inc-025',
+          text: 'Of 9 million US adults hospitalized with a heart attack from 2005 to 2019, 72% had an NSTEMI and 28% a STEMI, the type that shows ST-segment elevation on an ECG, according to an analysis of the National Inpatient Sample in Current Problems in Cardiology. [src:ashraf2023]',
+          facts: ['ha-inc-025'],
+          context: 'Hospital records only, so heart attacks that never reach a hospital are not in this split.',
+        },
+        {
+          id: 'ha-inc-026',
+          value: '48.6% / 31.7%',
+          text: 'At age 40, the lifetime risk of developing coronary heart disease was 48.6% for men and 31.7% for women, and at age 70 it was 34.9% and 24.2%, among 7,733 Framingham Heart Study participants first examined in 1971 to 1975, according to a 1999 study in The Lancet. [src:lloydjones1999]',
+          facts: ['ha-inc-026'],
+          context: 'This is coronary heart disease, which counts angina and coronary death as well as heart attack, in one community examined half a century ago. We found no newer US lifetime figure for heart attack alone.',
+        },
       ],
     },
     {
@@ -116,7 +136,7 @@ export const heartAttackStatistics: StatsPage = {
         },
         {
           id: 'ha-inc-011',
-          text: 'Men are about twice as likely as women to have had a heart attack: 4.5% of US men vs 2.1% of US women aged 20 and older (NHANES 2017–2020), according to the American Heart Association. [src:aha2025]',
+          text: 'Men are more likely than women to have had a heart attack: 4.5% of US men vs 2.1% of US women aged 20 and older (NHANES 2017–2020), according to the American Heart Association. [src:aha2025]',
           facts: ['ha-inc-011', 'ha-inc-010'],
         },
         {
@@ -133,6 +153,23 @@ export const heartAttackStatistics: StatsPage = {
           id: 'ha-inc-014',
           text: 'Having had a heart attack is rare before middle age and common after 75: in 2025, 0.3% of US adults aged 18–44, 3.3% of those 45–64, 5.9% of those 65–74 and 8.8% of those 75 and older reported one, according to CDC’s National Health Interview Survey. [src:nhis2025]',
           facts: ['ha-inc-014', 'ha-inc-012'],
+        },
+        {
+          id: 'ha-inc-027',
+          text: 'In 2025, 3.1% of White adults, 2.1% of Black adults, 1.7% of Hispanic adults and 1.6% of Asian adults in the US said a doctor had told them they had a heart attack, according to CDC’s National Health Interview Survey. [src:nhis2025]',
+          facts: ['ha-inc-027'],
+          context: 'Race groups are single-race as the survey labels them. The dataset gives no estimate for American Indian, Alaska Native or Pacific Islander adults.',
+        },
+        {
+          id: 'ha-inc-029',
+          text: 'Having had a heart attack is more common outside cities: 4.3% of US adults in nonmetropolitan counties reported one in 2025, against 2.1% in large central metro counties, according to CDC’s National Health Interview Survey. [src:nhis2025]',
+          facts: ['ha-inc-029'],
+        },
+        {
+          id: 'ha-inc-028',
+          text: 'The share of US adults who report ever having had a heart attack has barely moved year to year: 3.1% in 2019, 3% in every year from 2020 to 2024 and 2.8% in 2025, according to CDC’s National Health Interview Survey. [src:nhis2025]',
+          facts: ['ha-inc-028'],
+          context: 'The survey’s margins of error overlap across all seven years, so this is not evidence of a fall.',
         },
         {
           id: 'ha-inc-015',
@@ -213,8 +250,8 @@ export const heartAttackStatistics: StatsPage = {
       id: 'deaths',
       heading: 'How many people die of heart attacks each year?',
       answer:
-        'Heart attack was the underlying cause of 93,345 US deaths in 2023, and coronary heart disease, the artery disease behind most heart attacks, of 349,470. [src:aha2026] Heart disease of all kinds remained the leading cause of death in the US in 2024, with 683,491 deaths. [src:nchs-db548]',
-      answerFacts: ['ha-mort-005', 'ha-mort-004', 'ha-mort-001'],
+        'Heart attack was the underlying cause of 93,345 US deaths in 2023, down from 103,905 in 2022. [src:aha2026] [src:aha2025] Coronary heart disease, the artery disease behind most heart attacks, was the underlying cause of 349,470 deaths in 2023. [src:aha2026] Heart disease of all kinds remained the leading cause of death in the US in 2024, with 683,491 deaths. [src:nchs-db548]',
+      answerFacts: ['ha-mort-005', 'ha-mort-030', 'ha-mort-004', 'ha-mort-001'],
       stats: [
         {
           id: 'ha-mort-005',
@@ -222,6 +259,28 @@ export const heartAttackStatistics: StatsPage = {
           text: 'Heart attack (myocardial infarction) was the underlying cause of 93,345 US deaths in 2023, an age-adjusted rate of 21.9 per 100,000, according to the American Heart Association’s 2026 statistics update. [src:aha2026]',
           facts: ['ha-mort-005'],
           context: 'Death certificates code many heart attack deaths as chronic ischemic heart disease or sudden death, so this undercounts heart attack’s full toll.',
+        },
+        {
+          id: 'ha-mort-030',
+          text: 'Heart attack deaths in the US fell from 109,199 in 2020 and 109,097 in 2021 to 103,905 in 2022 and 93,345 in 2023, according to four successive editions of the American Heart Association’s statistics update. [src:aha2023] [src:aha2024] [src:aha2025] [src:aha2026]',
+          facts: ['ha-mort-032', 'ha-mort-031', 'ha-mort-030', 'ha-mort-005'],
+          context: 'Counts of deaths with heart attack as the underlying cause, all ages.',
+        },
+        {
+          id: 'ha-mort-any-2022',
+          text: 'Heart attack was mentioned somewhere on the death certificate in 151,312 US deaths in 2022, against 103,905 in which it was the underlying cause, according to the American Heart Association’s 2025 statistics update. [src:aha2025]',
+          facts: ['ha-mort-030'],
+        },
+        {
+          id: 'ha-mort-034',
+          text: 'In 2022, 79% of US coronary heart disease deaths, 294,458 in all, occurred out of hospital or in a hospital emergency department, according to the American Heart Association. [src:aha2025]',
+          facts: ['ha-mort-034'],
+          context: 'This is all coronary heart disease, not heart attack alone.',
+        },
+        {
+          id: 'ha-mort-035',
+          text: 'A heart attack death in the US in 2022 cost an estimated average of 14.6 years of life, according to the American Heart Association. [src:aha2025]',
+          facts: ['ha-mort-035'],
         },
         {
           id: 'ha-mort-004',
@@ -247,7 +306,7 @@ export const heartAttackStatistics: StatsPage = {
         },
         {
           id: 'ha-mort-023',
-          text: 'US men die of heart attack at nearly twice the rate of women: 29.5 vs 15.4 deaths per 100,000 (age-adjusted) in 2023, according to the American Heart Association. [src:aha2026-males]',
+          text: 'US men die of heart attack at a higher rate than women: 29.5 vs 15.4 deaths per 100,000 (age-adjusted) in 2023, according to the American Heart Association. [src:aha2026-males]',
           facts: ['ha-mort-023'],
         },
         {
@@ -263,7 +322,7 @@ export const heartAttackStatistics: StatsPage = {
       ],
       chart: {
         id: 'chart-chd-death-rates',
-        title: 'Black men die of coronary heart disease at more than twice the rate of White women',
+        title: 'Coronary heart disease death rates run from 58.7 per 100,000 for White women to 131.5 for Black men',
         alt: 'Bar chart of US age-adjusted coronary heart disease death rates per 100,000 in 2023: Black men 131.5, White men 119.0, Black women 70.0, White women 58.7, all people 82.2.',
         unit: 'Deaths per 100,000, age-adjusted, 2023',
         max: 140,
@@ -277,6 +336,20 @@ export const heartAttackStatistics: StatsPage = {
         sourceLine: 'AHA 2026 fact sheets, NCHS deaths for 2023',
         facts: ['ha-mort-022', 'ha-mort-028'],
         sourceId: 'aha2026-black',
+      },
+      table: {
+        caption: 'Heart attack deaths by year, United States (underlying cause and any mention on the death certificate)',
+        columns: ['Year', 'Underlying cause', 'Any mention', 'AHA edition'],
+        rows: [
+          ['2018', '108,610', '147,965', '2021'],
+          ['2020', '109,199', '158,724', '2023'],
+          ['2021', '109,097', '162,350', '2024'],
+          ['2022', '103,905', '151,312', '2025'],
+          ['2023', '93,345', 'Not in the fact sheet', '2026'],
+        ],
+        note: 'Each row is from the mortality section of that year’s American Heart Association statistics update. One year is missing between the first two rows because the edition that reported it could not be read in full. [src:aha2021] [src:aha2023] [src:aha2024] [src:aha2025] [src:aha2026]',
+        facts: ['ha-mort-033', 'ha-mort-032', 'ha-mort-031', 'ha-mort-030', 'ha-mort-005'],
+        sourceId: 'aha2025',
       },
     },
     {
@@ -341,11 +414,40 @@ export const heartAttackStatistics: StatsPage = {
     },
     {
       id: 'survival',
-      heading: 'What are the chances of surviving a heart attack?',
+      heading: 'What is the heart attack survival rate?',
       answer:
-        'Most people who reach a hospital with a heart attack survive it. About 11.9% of Medicare heart attack patients die within 30 days of admission, the national rate for July 2022 to June 2025, according to the Centers for Medicare & Medicaid Services. [src:cms-mort] That is down from 20.0% in 1995. [src:jacc2026] The greater danger is before the hospital: cardiac arrest outside a hospital, often triggered by a heart attack, is survived to discharge by about one person in ten. [src:cares2025-national]',
-      answerFacts: ['ha-mort-015', 'ha-mort-014', 'ha-risk-016'],
+        'Most people who have a heart attack survive it. About 14% die of it, on the American Heart Association’s estimate from 2005 to 2014 data. [src:aha2025] Among Medicare patients admitted to a hospital, 11.9% die within 30 days, the national rate for July 2022 to June 2025 [src:cms-mort], down from 20.0% in 1995. [src:jacc2026] Survival falls with age: within 1 year of a first heart attack, 3% to 10% of people aged 45 to 64 die and 19% to 31% of those 75 and older, depending on sex and race. [src:aha2025] The greater danger is before the hospital: cardiac arrest outside a hospital, often triggered by a heart attack, is survived to discharge by about one person in ten. [src:cares2025-national]',
+      answerFacts: ['ha-mort-029', 'ha-mort-015', 'ha-mort-014', 'ha-mort-036', 'ha-risk-016'],
       stats: [
+        {
+          id: 'ha-mort-029',
+          value: '14%',
+          text: 'About 14% of people in the US who have a heart attack die of it, according to the American Heart Association’s tabulation of ARIC community surveillance data for 2005 to 2014. For coronary events, a wider measure that also counts deaths from coronary heart disease, the share is about 35%. [src:aha2025]',
+          facts: ['ha-mort-029', 'ha-inc-009'],
+          context: 'From the same 2005 to 2014 data as the 805,000 estimate, so it is not a current measurement. The source does not say over what period deaths were counted.',
+        },
+        {
+          id: 'ha-mort-036',
+          text: 'Within 1 year of a first heart attack, 18% of men and 23% of women aged 45 and older die, based on pooled data from six US cohort studies for 1995 to 2012, according to the American Heart Association’s 2025 statistics update. [src:aha2025]',
+          facts: ['ha-mort-036'],
+          context: 'The AHA notes that women have heart attacks at older ages than men, which is part of the gap.',
+        },
+        {
+          id: 'ha-mort-037',
+          text: 'Within 5 years of a first heart attack, 36% of men and 47% of women aged 45 and older die, according to the same pooled cohort data for 1995 to 2012. [src:aha2025]',
+          facts: ['ha-mort-037'],
+          context: 'Deaths from any cause.',
+        },
+        {
+          id: 'ha-mort-038',
+          text: 'Median survival after a first heart attack at age 45 or older is 8.2 years for men and 5.5 years for women, according to the American Heart Association’s 2025 statistics update. [src:aha2025]',
+          facts: ['ha-mort-038'],
+        },
+        {
+          id: 'ha-mort-039',
+          text: 'Within 5 years of a first heart attack, 16% of men and 22% of women aged 45 and older develop heart failure, according to the American Heart Association’s 2025 statistics update. [src:aha2025]',
+          facts: ['ha-mort-039'],
+        },
         {
           id: 'ha-mort-015',
           value: '11.9%',
@@ -396,6 +498,29 @@ export const heartAttackStatistics: StatsPage = {
           facts: ['ha-risk-016'],
         },
       ],
+      table: {
+        caption: 'Heart attack survival by age: share who die within 1 and 5 years of a first heart attack (pooled US cohorts, 1995–2012)',
+        columns: ['Age at first heart attack', 'Group', 'Die within 1 year', 'Die within 5 years'],
+        rows: [
+          ['45 and older', 'Men', '18%', '36%'],
+          ['45 and older', 'Women', '23%', '47%'],
+          ['45 to 64', 'White men', '3%', '11%'],
+          ['45 to 64', 'White women', '5%', '17%'],
+          ['45 to 64', 'Black men', '9%', '16%'],
+          ['45 to 64', 'Black women', '10%', '28%'],
+          ['65 to 74', 'White men', '14%', '25%'],
+          ['65 to 74', 'White women', '18%', '30%'],
+          ['65 to 74', 'Black men', '22%', '33%'],
+          ['65 to 74', 'Black women', '21%', '44%'],
+          ['75 and older', 'White men', '27%', '55%'],
+          ['75 and older', 'White women', '29%', '60%'],
+          ['75 and older', 'Black men', '19%', '61%'],
+          ['75 and older', 'Black women', '31%', '64%'],
+        ],
+        note: 'An unpublished NHLBI tabulation of six cohort studies, printed in the American Heart Association’s 2025 statistics update without confidence intervals or group sizes, so single cells should be read with caution. Deaths are from any cause. [src:aha2025]',
+        facts: ['ha-mort-036', 'ha-mort-037'],
+        sourceId: 'aha2025',
+      },
     },
     {
       id: 'symptoms',
@@ -466,7 +591,7 @@ export const heartAttackStatistics: StatsPage = {
       ],
       chart: {
         id: 'chart-symptom-awareness',
-        title: 'Only a third of Asian adults knew all five heart attack symptoms',
+        title: '33.5% of Asian adults knew all five heart attack symptoms, against 54.8% of White adults',
         alt: 'Bar chart of the share of US adults who knew all five heart attack symptoms in 2017, adjusted: White 54.8%, women 54.4%, men 45.6%, Black 43.1%, Hispanic 38.9%, Asian 33.5%.',
         unit: '% knowing all five symptoms, 2017',
         max: 60,
@@ -552,6 +677,11 @@ export const heartAttackStatistics: StatsPage = {
           id: 'ha-risk-021',
           text: '9.9% of US adults smoked cigarettes in 2024 and 7.0% used e-cigarettes, according to NCHS analysis of the National Health Interview Survey. [src:nchs-hestat115]',
           facts: ['ha-risk-021'],
+        },
+        {
+          id: 'ha-risk-026',
+          text: '13.8% of US adults aged 20 and older reported having a parent or sibling who had a heart attack or angina before age 50, based on NHANES 2017 to 2020 data tabulated in the American Heart Association’s 2025 statistics update. [src:aha2025]',
+          facts: ['ha-risk-026'],
         },
         {
           id: 'ha-risk-024',
@@ -644,7 +774,7 @@ export const heartAttackStatistics: StatsPage = {
       ],
       chart: {
         id: 'chart-cac-event-rates',
-        title: 'Men with a calcium score above 300 had six times the 10-year event rate of men scoring zero',
+        title: 'Men’s 10-year event rate rose from 3.0% with a calcium score of 0 to 18.2% with a score above 300',
         alt: 'Bar chart of 10-year hard cardiovascular event rates in MESA men by coronary calcium score: 3.0% at 0, 8.0% at 1 to 100, 14.4% at 101 to 300, 18.2% above 300.',
         unit: '10-year event rate, men',
         max: 20,
@@ -881,9 +1011,19 @@ export const heartAttackStatistics: StatsPage = {
       question: 'Why do heart attack death counts and rates differ between sources?',
       body: [
         'The AHA counts 93,345 heart attack deaths in 2023, an age-adjusted rate of 21.9 per 100,000 people of all ages. [src:aha2026] The Stanford-led JAHA study counts 108,651 in 2022 and gives a rate of 40 per 100,000, but its rates are calculated only for adults aged 25 and older. [src:king2025] JACC’s statistics report gives 41.4 per 100,000 for 2021, from a different underlying analysis. [src:jacc2026]',
+        'The counts differ in the same year too: for 2022 the AHA reports 103,905 heart attack deaths at all ages, fewer than the JAHA study’s 108,651 among adults 25 and older. [src:aha2025] [src:king2025] We could not establish the reason from the published methods, so the two series should not be spliced.',
         'Rates built on different age ranges and standard populations cannot be compared with each other, so these are not a trend. Within any one source, the direction is consistent: a steep long-term fall, then a stall around the pandemic.',
       ],
-      facts: ['ha-mort-005', 'ha-mort-008', 'ha-mort-007', 'ha-mort-012'],
+      facts: ['ha-mort-005', 'ha-mort-008', 'ha-mort-007', 'ha-mort-012', 'ha-mort-030'],
+    },
+    {
+      id: 'conflict-survival',
+      question: 'What share of people survive a heart attack? Why sources give different rates',
+      body: [
+        'The answer depends on who is counted and for how long. About 14% of people who have a heart attack die of it, in the American Heart Association’s tabulation of community data for 2005 to 2014. [src:aha2025] Among Medicare patients admitted to a hospital, 11.9% die within 30 days, the rate for July 2022 to June 2025. [src:cms-mort] Counting only deaths before discharge, in-hospital mortality among Medicare patients was 7.3% in 2014. [src:jacc2026]',
+        'Over a longer window the share rises: 18% of men and 23% of women aged 45 and older die within 1 year of a first heart attack and 36% and 47% within 5 years, in pooled cohort data for 1995 to 2012. [src:aha2025] None of these is the single survival rate. A figure quoted without its population and its time window cannot be compared with another.',
+      ],
+      facts: ['ha-mort-029', 'ha-mort-015', 'ha-mort-014', 'ha-mort-036', 'ha-mort-037'],
     },
     {
       id: 'conflict-prevalence',
@@ -906,7 +1046,7 @@ export const heartAttackStatistics: StatsPage = {
       id: 'conflict-chest-pain-visits',
       question: 'How many emergency visits are for chest pain: 6.5 million or 8.4 million?',
       body: [
-        'The AHA/ACC chest pain guideline says more than 6.5 million US emergency visits a year are for chest pain. [src:aha-chestpain2021] CDC’s 2022 survey counts 8,354 thousand visits where chest pain and related symptoms were the main reason given. [src:nhamcs2022] The guideline relied on older survey years and a narrower definition; the CDC table is the newer count.',
+        'The American Heart Association’s announcement of the AHA/ACC chest pain guideline says more than 6.5 million US emergency visits a year are due to chest pain, without giving the data year. [src:aha-chestpain2021] CDC’s 2022 survey counts 8,354 thousand visits where chest pain and related symptoms were the main reason given. [src:nhamcs2022] The CDC table is the newer count and states its year and definition.',
       ],
       facts: ['ha-scan-022', 'ha-scan-021'],
     },
@@ -991,7 +1131,7 @@ export const heartAttackStatistics: StatsPage = {
     'We started from the questions people ask about heart attacks, taken from keyword research and the pages that rank for "heart attack statistics", then searched for the organization that collected each number: the CDC’s National Center for Health Statistics, the American Heart Association’s statistical update, the Centers for Medicare & Medicaid Services, the World Health Organization and peer-reviewed studies. [src:aha2026] [src:nchs-db548] [src:cms-mort] [src:who-ha] Statistics found on other stats pages, blogs or aggregators were used only to find the original, never cited.',
     'Every statistic is backed by a stored, verbatim passage from the primary source, and an automated check confirms that each number in each sentence appears in that passage before the page can be published. Where we could not reach a source’s own text, or the wording came to us second-hand, we left the figure out. Each sentence names its source, population and data year, and uses the source’s own verbs: observational studies show associations, not causes.',
     'Each source is graded on a four-step scale (below). Survey sponsors are named in the sentence. Where credible sources disagree, we show both numbers and explain why rather than picking one. Widely repeated numbers that could not be traced, or that are out of date, are listed under myths with what the primary source actually says.',
-    'HealthCheck.org is a marketplace for preventive scans, including the coronary calcium scan and CT angiography discussed on this page. The trial results for those scans are reported in full, including the trials that found no benefit. Nothing on this page is medical advice.',
+    'HealthCheck.org is an independent, reader-supported publisher. It publishes guides to preventive scans, including the coronary calcium scan and CT angiography discussed on this page, and may earn a commission from some links on the site. The trial results for those scans are reported in full, including the trials that found no benefit. Nothing on this page is medical advice.',
   ],
 
   faqs: [
@@ -1002,22 +1142,42 @@ export const heartAttackStatistics: StatsPage = {
     },
     {
       q: 'How many people die from heart attacks each year?',
-      a: 'Heart attack was the underlying cause of 93,345 US deaths in 2023, and coronary heart disease of 349,470. [src:aha2026] Heart disease of all types caused 683,491 deaths in 2024. [src:nchs-db548]',
-      facts: ['ha-mort-005', 'ha-mort-004', 'ha-mort-001'],
+      a: 'Heart attack was the underlying cause of 93,345 US deaths in 2023, down from 103,905 in 2022 and 109,097 in 2021. [src:aha2026] [src:aha2025] [src:aha2024] Coronary heart disease was the underlying cause of 349,470 deaths in 2023. [src:aha2026] Heart disease of all types caused 683,491 deaths in 2024. [src:nchs-db548]',
+      facts: ['ha-mort-005', 'ha-mort-030', 'ha-mort-031', 'ha-mort-004', 'ha-mort-001'],
     },
     {
       q: 'What is the survival rate for a heart attack?',
-      a: 'About 11.9% of Medicare patients hospitalized for a heart attack die within 30 days, so most survive the first month. [src:cms-mort] Survival is much lower when a heart attack causes cardiac arrest outside a hospital: 10.5% survive to discharge. [src:cares2025-national]',
-      facts: ['ha-mort-015', 'ha-risk-016'],
+      a: 'Most people survive. About 14% of people who have a heart attack die of it, on the American Heart Association’s estimate from 2005 to 2014 data. [src:aha2025] Among Medicare patients admitted to a hospital, 11.9% die within 30 days. [src:cms-mort] Survival is much lower when a heart attack causes cardiac arrest: 10.5% of people whose heart stops outside a hospital survive to discharge. [src:cares2025-national]',
+      facts: ['ha-mort-029', 'ha-mort-015', 'ha-risk-016'],
     },
     {
-      q: 'At what age do most heart attacks happen?',
+      q: 'What percentage of heart attacks are fatal?',
+      a: 'About 14% of people who have a heart attack die of it, according to the American Heart Association’s tabulation of 2005 to 2014 data. [src:aha2025] Looking further out, 18% of men and 23% of women aged 45 and older die within 1 year of a first heart attack, from any cause, in pooled cohort data for 1995 to 2012. [src:aha2025]',
+      facts: ['ha-mort-029', 'ha-mort-036'],
+    },
+    {
+      q: 'What is the heart attack survival rate by age?',
+      a: 'Survival falls with age. Within 1 year of a first heart attack, 3% of White men and 10% of Black women aged 45 to 64 die, against 27% and 31% at 75 and older, in pooled US cohort data for 1995 to 2012. [src:aha2025] Within 5 years, 55% to 64% of those aged 75 and older die, depending on sex and race. [src:aha2025]',
+      facts: ['ha-mort-036', 'ha-mort-037'],
+    },
+    {
+      q: 'How common are heart attacks?',
+      a: 'About 805,000 happen in the US each year, on the American Heart Association’s estimate from 2005 to 2014 data. [src:aha2025] In 2025, 2.8% of US adults said a doctor had told them they had a heart attack. [src:nhis2025]',
+      facts: ['ha-inc-002', 'ha-inc-012'],
+    },
+    {
+      q: 'What are the odds of having a heart attack in your lifetime?',
+      a: 'The best-known estimate is for coronary heart disease, which includes angina and coronary death as well as heart attack: at age 40, the lifetime risk was 48.6% for men and 31.7% for women in the Framingham Heart Study. [src:lloydjones1999] It comes from people first examined in 1971 to 1975, so it may not describe adults today.',
+      facts: ['ha-inc-026'],
+    },
+    {
+      q: 'What is the average age for a heart attack?',
       a: 'The average age at a first heart attack is 65.6 for men and 72.0 for women. [src:aha2026] Having had one rises from 0.3% of adults under 45 to 8.8% of those 75 and older. [src:nhis2025]',
       facts: ['ha-inc-008', 'ha-inc-014'],
     },
     {
       q: 'Are heart attacks more common in men or women?',
-      a: 'Men. 4.5% of US men and 2.1% of US women have had a heart attack, and men die of heart attack at nearly twice the rate of women (29.5 vs 15.4 per 100,000 in 2023). [src:aha2025] [src:aha2026-males]',
+      a: 'Men. 4.5% of US men and 2.1% of US women have had a heart attack, and men die of heart attack at a higher rate than women (29.5 vs 15.4 per 100,000 in 2023). [src:aha2025] [src:aha2026-males]',
       facts: ['ha-inc-011', 'ha-mort-023', 'ha-inc-010'],
     },
     {
@@ -1038,6 +1198,10 @@ export const heartAttackStatistics: StatsPage = {
   ],
 
   changelog: [
+    {
+      date: '2026-12-05',
+      note: 'Added heart attack deaths by year for 2018 to 2023, the share of heart attacks that are fatal, deaths within 1 and 5 years of a first heart attack by age, sex and race, median survival, heart failure after a heart attack, the STEMI and NSTEMI split, lifetime risk of coronary heart disease, family history, and CDC survey figures by race, by urban or rural county and by year. Added a section on why survival rates differ between sources. Reworded six sentences and chart titles that stated a ratio the source does not print. Corrected the description of HealthCheck.org in the methodology: it is an independent publisher, not a marketplace.',
+    },
     {
       date: '2026-12-01',
       note: 'First published, with figures from the AHA 2026 statistics update fact sheets, final 2024 and provisional 2025 NCHS mortality data, and CMS rates for 2022–2025.',

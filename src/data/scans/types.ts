@@ -76,6 +76,8 @@ export interface Scan {
   /** URL segment for the scan's page (`/scans/<slug>`). Stable — do not rename. */
   slug: string;
   title: string;
+  /** Full <title>, when the search term differs from the page name. Defaults to `scanPage.docTitle(title)`. */
+  docTitle?: string;
   /** The title with an article, for sentence templates: "a coronary calcium scan". */
   noun: string;
   /** Synonyms and clinical names people search for. Rendered visibly and as alternateName. */

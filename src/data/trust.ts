@@ -200,8 +200,8 @@ export const trustPages: TrustPage[] = [
     slug: 'about',
     title: 'About HealthCheck',
     metaDescription:
-      'HealthCheck.org is an independent publisher that researches, tests and rates health products and services. Who owns it, how it is funded and how it works.',
-    deck: `${org.mission} We are an independent publisher: we sell no products of our own, and no company can pay for a review or a ranking.`,
+      'HealthCheck.org is an independent publisher of sourced, medically reviewed research on health purchases. Who owns it, how it is funded and what it publishes.',
+    deck: 'HealthCheck is an independent publisher of sourced, medically reviewed research on the health products and services people buy for themselves. We sell no products of our own, and no company can pay for a review or a ranking.',
     updated: UPDATED,
     sections: [
       {
@@ -247,7 +247,7 @@ export const trustPages: TrustPage[] = [
     title: 'Mission, vision and values',
     metaDescription:
       'The HealthCheck mission: independent research for every health purchase. Our vision, the seven values we work by, and the things we will never do.',
-    deck: org.mission,
+    deck: `Our mission: ${org.mission}${status.testedProducts === 0 ? ' No product has been tested or scored yet; [how we test](/how-we-test/#status) says what has been published so far.' : ''}`,
     updated: UPDATED,
     sections: [
       {
@@ -290,7 +290,7 @@ export const trustPages: TrustPage[] = [
           {
             list: [
               'Editors decide what to cover, how to score it and how to rank it. Scores and rankings are then locked.',
-              'Only after the lock does the business side add affiliate links. It cannot see drafts or scores before then.',
+              'Only after the lock does the business side add affiliate links. It cannot see drafts or scores before then. [How we make money](/how-we-make-money/) explains those links.',
               'A locked score or ranking can be reopened only by an editor, and the change is logged.',
               'Editors cannot see what any product pays in commission.',
               'If the best option has no affiliate program, we recommend it and link to it anyway.',
@@ -310,10 +310,10 @@ export const trustPages: TrustPage[] = [
               '**Medical review.** A licensed professional matched to the topic reads the final text and signs off with a date.',
               '**Fact check.** Someone other than the writer checks every claim against its source, and every price and specification.',
               '**Compliance.** Disclosures, claims language and FDA status are checked.',
-              '**Editorial lock.** Scores and rankings are fixed.',
+              '**Editorial lock.** Scores and rankings are fixed against the [published rubric](/how-we-test/#criteria).',
               '**Links.** The business side adds affiliate links.',
               '**Pre-publication checks,** listed below, then publication.',
-              '**Re-review** on a schedule, and whenever something changes.',
+              '**Re-review** on [a schedule](#freshness), and whenever something changes.',
             ],
             ordered: true,
           },
@@ -350,9 +350,9 @@ export const trustPages: TrustPage[] = [
           {
             list: [
               'A named author and a named medical reviewer, both current, with the review dated after the last change of substance.',
-              'The affiliate disclosure above the first outbound link, and a “Paid link” label on every paid button.',
+              'The [affiliate disclosure](/how-we-make-money/#affiliate) above the first outbound link, and a “Paid link” label on every paid button.',
               'A source and an evidence grade for every claim about efficacy or safety.',
-              'For a review or roundup: at least one dated test session with evidence, the hours tested, and the rubric version.',
+              'For a review or roundup: at least one dated test session with [evidence](/how-we-test/#evidence), the hours tested, and the rubric version.',
               'Prices and offers checked within the last 30 days.',
               'No score or ranking changed after the lock without a logged editor decision.',
               'A year in the title only if the page changed in substance within the last 90 days.',
@@ -371,10 +371,17 @@ export const trustPages: TrustPage[] = [
         blocks: [{ table: { columns: ['Page type', 'Re-checked'], rows: reviewCadence } }],
       },
       {
+        id: 'corrections',
+        heading: 'How are errors corrected?',
+        blocks: [
+          { p: 'An error of substance is corrected with a dated note at the top of the page and added to a public log. Every report is triaged within two business days. The [corrections page](/corrections/) says how to report an error and lists what has been corrected.' },
+        ],
+      },
+      {
         id: 'conflicts',
         heading: 'How are conflicts of interest handled?',
         blocks: [
-          { p: 'Writers, testers and reviewers declare any financial tie to a company in the category they cover. A person with such a tie does not work on that category, and declared interests are shown on their profile.' },
+          { p: 'Writers, testers and reviewers declare any financial tie to a company in the category they cover. A person with such a tie does not work on that category, and declared interests are shown on their profile. The [team page](/team/) and the [medical review board](/medical-review-board/) link to each profile.' },
         ],
       },
       {
@@ -393,8 +400,8 @@ export const trustPages: TrustPage[] = [
     slug: 'how-we-test',
     title: 'How we test and score',
     metaDescription:
-      'The HealthCheck scoring rubric: five weighted criteria, the score a recommendation needs, the evidence grades and what is measured in each category.',
-    deck: `Every scored review uses one published rubric: five criteria, each scored from 0 to 10 and weighted, giving an overall score out of 10. This is rubric version ${rubric.version}, in effect from ${fmt(rubric.effective)}.`,
+      'The HealthCheck scoring rubric for product reviews: five weighted criteria, evidence grades A to D and the score a recommendation needs. No product scored yet.',
+    deck: `Every scored review uses one published rubric: five criteria, each scored from 0 to 10 and weighted, giving an overall score out of 10. This is rubric version ${rubric.version}, in effect from ${fmt(rubric.effective)}.${status.testedProducts === 0 ? ' No product has been tested or scored under it yet.' : ''}`,
     updated: UPDATED,
     sections: [
       {
@@ -402,7 +409,7 @@ export const trustPages: TrustPage[] = [
         heading: 'What has HealthCheck tested so far?',
         blocks: [
           { p: status.line },
-          { p: 'The scan pages published so far are evidence reviews: they report what guidelines and studies say, with every figure cited, and they carry no score.' },
+          { p: 'The [scan pages](/scans/) published so far are evidence reviews: they report what guidelines and studies say, with every figure cited, and they carry no score.' },
         ],
       },
       {
@@ -426,7 +433,7 @@ export const trustPages: TrustPage[] = [
         heading: 'How are health claims graded?',
         blocks: [
           { table: { columns: ['Grade', 'What the evidence is'], rows: rubric.evidenceGrades.map((g) => [g.grade, g.meaning]) } },
-          { p: 'We grade the claim, not the brand: a company repeating a claim does not make it better supported. These grades are separate from the source confidence tiers on our statistics pages, which rate how a number was collected.' },
+          { p: 'We grade the claim, not the brand: a company repeating a claim does not make it better supported. These grades are separate from the source confidence tiers on our statistics pages, which rate how a number was collected. The [editorial policy](/editorial-policy/#sourcing) ranks the sources we rely on.' },
         ],
       },
       {
@@ -441,7 +448,7 @@ export const trustPages: TrustPage[] = [
         id: 'purchase',
         heading: 'How are products bought and tested?',
         blocks: [
-          { p: 'A tester buys the product or books the service as an ordinary customer, with our money and without saying who they work for. They follow a written protocol for the category and record what happens at each step.' },
+          { p: 'A tester buys the product or books the service as an ordinary customer, with our money and without saying who they work for. They follow a written protocol for the category and record what happens at each step. The [editorial policy](/editorial-policy/#purchasing) covers products a company sends without charge.' },
         ],
       },
       {
@@ -474,8 +481,8 @@ export const trustPages: TrustPage[] = [
     slug: 'how-we-make-money',
     title: 'How we make money',
     metaDescription:
-      'HealthCheck is funded by affiliate commissions and a small amount of labeled advertising. What that means, what it cannot buy, and how paid links are marked.',
-    deck: 'HealthCheck earns money when readers buy through some of the links on our pages, and from a small amount of labeled advertising. Neither can buy a review, a rating or a ranking.',
+      'How HealthCheck.org is funded: affiliate commissions and a small amount of labeled advertising. What neither can buy, and how paid links are marked.',
+    deck: `HealthCheck earns money when readers buy through some of the links on our pages, and from a small amount of labeled advertising. Neither can buy a review, a rating or a ranking.${org.affiliatePrograms.length ? '' : ` As of ${fmt(UPDATED)}, no affiliate program is listed.`}`,
     updated: UPDATED,
     sections: [
       {
@@ -516,7 +523,7 @@ export const trustPages: TrustPage[] = [
         heading: 'What does HealthCheck not sell?',
         blocks: [
           { list: ['Products of our own. We have no house brand and will not start one.', 'Reviews, ratings or places in a ranking.', 'Sponsored reviews.', 'Sections of the site for other companies to publish in.', 'Listings. A clinic or imaging center cannot pay to be listed or to be ranked higher.'] },
-          { p: 'A provider may ask us to correct a fact in its listing. That is free, and it does not change where the provider appears.' },
+          { p: 'A provider may ask us to [correct a fact](/corrections/) in its listing. That is free, and it does not change where the provider appears. The full list of what we will never do is on the [mission page](/mission/#never).' },
         ],
       },
     ],
@@ -570,9 +577,9 @@ export const trustPages: TrustPage[] = [
   },
   {
     slug: 'corrections',
-    title: 'Corrections',
+    title: 'Corrections policy',
     metaDescription:
-      'How to report an error on HealthCheck.org, how quickly we respond, how corrections are marked, and the public log of every substantive correction.',
+      'How to report an error on HealthCheck.org, how quickly we respond, how corrections are marked, and the public log of every correction of substance.',
     deck: 'If something on HealthCheck is wrong, tell us. We triage every report within two business days, correct errors of substance with a dated note on the page, and list each one here.',
     updated: UPDATED,
     sections: [
@@ -591,7 +598,7 @@ export const trustPages: TrustPage[] = [
             list: [
               'Every report is triaged within two business days.',
               'An error of substance, such as a wrong figure, price, guideline position or safety statement, is corrected with a dated note at the top of the page saying what changed, and is added to the log below.',
-              'A page corrected on a medical point goes back to its medical reviewer.',
+              'A page corrected on a medical point goes back to its [medical reviewer](/medical-review-board/).',
               'Typos and broken links are fixed without a note.',
               'We do not quietly delete a claim we got wrong.',
             ],
@@ -623,7 +630,7 @@ export const trustPages: TrustPage[] = [
             list: [
               '**Research triage.** Finding and sorting studies, guidelines and regulatory records for an editor to read.',
               '**Drafting.** Producing and tightening drafts from the sources and test notes an editor supplies.',
-              '**Checking.** Comparing a page against its sources and against the pre-publication checks, and flagging pages due for re-review.',
+              '**Checking.** Comparing a page against its sources and against the [pre-publication checks](/editorial-policy/#checks), and flagging pages due for re-review.',
             ],
           },
         ],
@@ -635,8 +642,8 @@ export const trustPages: TrustPage[] = [
           {
             list: [
               '**Testing.** Products are bought and used by people.',
-              '**Scoring.** Scores are set by editors against the published rubric.',
-              '**Medical sign-off.** A licensed professional reads the final text. AI is never credited as an author or a reviewer.',
+              '**Scoring.** Scores are set by editors against the [published rubric](/how-we-test/).',
+              '**Medical sign-off.** A licensed professional reads the final text, as the [editorial policy](/editorial-policy/#medical-review) sets out. AI is never credited as an author or a reviewer.',
               '**Customer reviews.** We do not generate reviews or testimonials.',
               '**Images presented as evidence.** Test photographs are real photographs.',
             ],
@@ -673,7 +680,7 @@ export const trustPages: TrustPage[] = [
         heading: 'What does a medical review cover?',
         blocks: [
           { p: reviewCopy.scope },
-          { p: 'The reviewer approves the final text and the date of that approval is printed on the page. A change of substance sends the page back for review.' },
+          { p: 'The reviewer approves the final text and the date of that approval is printed on the page. A change of substance sends the page back for review. The [editorial policy](/editorial-policy/#medical-review) says where medical review sits among the steps a page goes through.' },
         ],
       },
       {
@@ -694,8 +701,8 @@ export const trustPages: TrustPage[] = [
   },
   {
     slug: 'team',
-    title: 'Team',
-    metaDescription: 'The people behind HealthCheck.org: its owner and the licensed professionals who review its pages.',
+    title: 'The HealthCheck team',
+    metaDescription: 'The people behind HealthCheck.org: its owner, the medical reviewers who check its pages, and how writers and testers are credited.',
     deck: 'The people responsible for HealthCheck. Former contributors stay listed and are marked as such.',
     updated: UPDATED,
     sections: [
@@ -724,8 +731,8 @@ export const trustPages: TrustPage[] = [
   },
   {
     slug: 'contact',
-    title: 'Contact',
-    metaDescription: 'How to reach HealthCheck.org: editorial questions, corrections, press, and partnerships and advertising.',
+    title: 'Contact HealthCheck',
+    metaDescription: 'How to contact HealthCheck.org: separate inboxes for editorial questions, corrections, press, and partnerships and advertising.',
     deck: 'Each kind of message has its own inbox. Partnerships and advertising are separate so that commercial mail never reaches the people who write and score reviews.',
     updated: UPDATED,
     sections: [
@@ -734,6 +741,7 @@ export const trustPages: TrustPage[] = [
         heading: 'Who should you write to?',
         blocks: [
           { table: { columns: ['For', 'Email', 'Use it for'], rows: org.contacts.map((c) => [c.label, `[${c.email}](mailto:${c.email})`, c.use]) } },
+          { p: 'The [corrections page](/corrections/) explains what happens after you report an error, and [advertise with us](/advertise/) what advertising can and cannot buy.' },
           { p: 'HealthCheck cannot answer questions about your own health. Please see a clinician.' },
         ],
       },

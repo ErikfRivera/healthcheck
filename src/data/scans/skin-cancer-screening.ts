@@ -11,24 +11,24 @@ export const skinCancerScreening: Scan = {
   avg: '$240',
   copy: 'A head-to-toe skin exam by a dermatologist with a dermatoscope for melanoma, basal and squamous cell cancers. Melanoma caught while localized has a 5-year survival over 99%; the USPSTF rates population screening "insufficient evidence", not against.',
   metaDescription:
-    'Skin cancer screening: what a full-body skin exam involves, who should have one, USPSTF and AAD positions, melanoma survival by stage, cost.',
-  updated: '2026-11-06',
+    'Skin cancer screening: what a full-body skin exam involves, who should have one, what the USPSTF and AAD say, and the cost without insurance.',
+  updated: '2026-12-05',
 
   answer:
     'A skin cancer screening is a head-to-toe visual examination of the skin by a clinician, ideally a board-certified dermatologist, looking for melanoma and for basal and squamous cell carcinomas, usually with a handheld magnifier called a dermatoscope. It takes 10 to 15 minutes, involves no radiation or needles, and any suspicious spot is biopsied in the same visit because "Biopsy of a suspicious lesion is needed to definitively diagnose skin cancer". The U.S. Preventive Services Task Force rates the evidence for screening people without symptoms or risk factors as insufficient (Grade I), while the Skin Cancer Foundation and many dermatologists recommend an annual exam, especially for people with many moles, fair skin, heavy sun exposure, or a personal or family history of skin cancer.',
   takeaways: [
-    'Melanoma found while still localized has a 5-year relative survival above 99%; regional spread drops that to 76% and distant spread to 36%. About 77% of melanomas are diagnosed localized. [src:acs-survival]',
+    'Melanoma found while still localized has a 5-year relative survival above 99%; regional spread drops that to 76% and distant spread to 36%. About 77% of melanomas are diagnosed localized. [src:acs-survival] [src:seer]',
     'The USPSTF (2023) concluded the evidence is insufficient to assess the balance of benefits and harms of visual skin examination to screen asymptomatic adolescents and adults (Grade I). That is not a recommendation against screening, and it does not apply to people with a suspicious spot or a history of skin cancer. [src:uspstf]',
     'No U.S. professional body formally recommends population skin screening; the American Academy of Dermatology says the Task Force "is not recommending against skin cancer screenings", and the Skin Cancer Foundation recommends a yearly dermatologist exam. [src:aad-statement]',
     'A dermatoscope matters: in a Cochrane review of 42,788 lesions, in-person dermoscopy plus visual inspection raised sensitivity for melanoma from 76% to 92% at the same specificity. [src:cochrane]',
     'Most melanomas are found by patients, not screening exams, so the ABCDE rule and monthly self-checks are part of the strategy. [src:uspstf]',
-    'No radiation, no needles unless a biopsy is taken. Published self-pay prices run roughly $100 to $350 for the exam, plus $150 to $400 for a biopsy. [src:coloderm]',
+    'No radiation, no needles unless a biopsy is taken. Published self-pay prices run roughly $100 to $350 for the exam, plus $150 to $400 for a biopsy. [src:coloderm] [src:mira]',
   ],
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
     cost: '$100 to $350 for the exam; a biopsy adds $150 to $400 before insurance [src:coloderm] [src:mira]',
-    duration: '10 to 15 minutes if nothing suspicious is found [src:cleveland]',
+    duration: '10 to 15 minutes if nothing suspicious is found [src:scf] [src:cleveland]',
     radiation: 'None [src:cleveland]',
     contrast: 'None',
     prep: 'Remove makeup, nail polish, bandages and jewelry; wear hair loose [src:cleveland]',
@@ -37,7 +37,7 @@ export const skinCancerScreening: Scan = {
   },
 
   detects: [
-    { item: 'Melanoma', note: 'The skin cancer that "causes the most skin cancer deaths" though it "constitutes 1% of skin cancer". Dermatologists check the scalp, back, buttocks, behind the ears and between the toes, and the nails, palms and soles where acral melanoma appears as a dark streak or irregular area. [src:uspstf]' },
+    { item: 'Melanoma', note: 'The skin cancer that "constitutes 1% of skin cancer" but "causes more skin cancer deaths than keratinocyte carcinoma". Dermatologists check the scalp, back, buttocks, behind the ears and between the toes, and the nails, palms and soles where acral melanoma appears as a dark streak or irregular area. [src:uspstf]' },
     { item: 'Basal cell and squamous cell carcinoma', note: 'Together called keratinocyte carcinoma, these are far more common than melanoma and rarely fatal, but can cause "severe tissue loss, metastasis, and death" when neglected. [src:aad-statement]' },
     { item: 'Precancers and atypical moles', note: 'Actinic keratoses and dysplastic nevi, which can be treated or watched before a cancer develops. [src:iqwig]' },
     { item: 'Spots that need a biopsy', note: 'The exam’s output is a decision: "A screening can tell you whether the spot needs a biopsy, which is the only way to confirm a skin cancer diagnosis." [src:coloderm]' },
@@ -46,10 +46,10 @@ export const skinCancerScreening: Scan = {
 
   limits: [
     'A skin cancer screening does not diagnose. A visual exam, even with dermoscopy, has "modest sensitivity and specificity for detecting melanoma", and only a biopsy confirms cancer. [src:uspstf]',
-    'Skin cancer screening has not been shown to save lives in a U.S. population. The Task Force found "inadequate evidence that screening for skin cancer through visual skin examination" reduces illness or death, and the German program that cut melanoma deaths by about half in one state offers "strong evidence, but not absolute proof". [src:katalinic2012]',
+    'Skin cancer screening has not been shown to save lives in a U.S. population. The Task Force found "inadequate evidence that screening for skin cancer through visual skin examination" reduces illness or death, [src:uspstf] and the German program that cut melanoma deaths by about half in one state offers "strong evidence, but not absolute proof". [src:katalinic2012]',
     'A skin exam cannot see internal melanomas of the eye, mouth, nose or genital tract, which look different and are outside a skin exam. [src:acs-signs]',
     'Most melanomas are not caught at screening: "the majority of melanomas are detected either by the patient discovering the lesion and reporting it to their clinician or by the clinician finding it incidentally." [src:uspstf]',
-    'False positives have a cost. Harms include "cosmetic harms (eg, scarring) from diagnostic workup, psychosocial harms (eg, worry) from the screening process, and overdiagnosis leading to overtreatment." At 80% specificity, dermoscopy modeling still produced 176 false positives per 1,000 lesions biopsied. [src:cochrane]',
+    'False positives have a cost. Harms include "cosmetic harms (eg, scarring) from diagnostic workup, psychosocial harms (eg, worry) from the screening process, and overdiagnosis leading to overtreatment." [src:uspstf] At 80% specificity, dermoscopy modeling still produced 176 false positives per 1,000 lesions biopsied. [src:cochrane]',
     'Smartphone apps are not a substitute: the American Cancer Society notes "there are still concerns about their accuracy, and more research is needed". [src:acs-detection]',
   ],
 
@@ -73,9 +73,9 @@ export const skinCancerScreening: Scan = {
   procedure: [
     'You undress to a gown. "It is unlikely you will be told to remove your underwear, unless you have indicated that a spot on your genitalia concerns you." [src:scf]',
     'The dermatologist inspects every part of the body, "from the top of your scalp to the bottoms of your feet", including the scalp, behind the ears, back, buttocks, between the toes, and the nails, palms and soles. [src:cleveland]',
-    'For any spot of interest, they use "a bright light or hand-held magnification tool called a dermatoscope to look at skin lesions in more detail", applying the ABCDE criteria and the "ugly duckling" test for a mole that looks unlike its neighbors. [src:cleveland]',
+    'For any spot of interest, they use "a bright light or hand-held magnification tool called a dermatoscope to look at skin lesions in more detail", [src:cleveland] applying the ABCDE criteria and the "ugly duckling" test for a mole that looks unlike its neighbors. [src:uspstf]',
     'If a lesion is suspicious, they photograph it for your record and usually perform a shave or punch biopsy under local anesthetic in the same visit, "a simple procedure that can typically be done right then and there in the office". [src:cleveland]',
-    'A normal exam takes about 10 minutes for someone with no history of atypical moles and no more than 15 minutes if nothing suspicious is found. [src:scf]',
+    'A normal exam takes about 10 minutes for someone with no history of atypical moles and no more than 15 minutes if nothing suspicious is found. [src:scf] [src:cleveland]',
     'Biopsy results return in "a few days but could take up to a week or longer". If cancer is confirmed, the dermatologist explains the type and treatment options, which for melanoma usually means surgical removal with a margin of normal skin. [src:cleveland]',
   ],
   prep: [
@@ -87,7 +87,7 @@ export const skinCancerScreening: Scan = {
   accuracy: [
     'The exam’s accuracy depends on the tool and the examiner. A Cochrane review of 104 studies and 42,788 lesions found that adding dermoscopy to in-person visual inspection made diagnosis far more accurate, with a relative diagnostic odds ratio of 4.7; at a fixed specificity of 80%, sensitivity rose from 76% to 92%, and at a fixed sensitivity of 80%, specificity rose from 75% to 95%. In a modeled 1,000 lesions with 12% melanoma prevalence, that meant 19 fewer melanomas missed. Accuracy was highest for "expert consultants" and experienced users. [src:cochrane] An earlier meta-analysis of nine clinical studies put the relative odds ratio for dermoscopy over the naked eye at 15.6. [src:vestergaard2008]',
     'Whether screening saves lives is the open question. In the German SCREEN project, 360,288 people in Schleswig-Holstein were screened in 2003 and 2004, invasive melanoma incidence rose 34% during screening, and by 2008 and 2009 melanoma mortality had fallen 47% in men and 49% in women while neighboring regions stayed flat; the authors called this "strong evidence, but not absolute proof". [src:katalinic2012] The U.S. Preventive Services Task Force nonetheless judged the evidence insufficient for a U.S. population, and Germany’s own health technology institute says "it’s not possible to say whether fewer people die of skin cancer as a result." [src:iqwig]',
-    'The strongest argument for early detection is the stage gradient. Five-year relative survival for melanoma is above 99% when localized, 76% with regional spread and 36% with distant metastasis, and 77% of melanomas are currently caught localized. [src:acs-survival] Dermatologists perform screening exams far more often than other clinicians: 81.3% of dermatologists versus 59.6% of family physicians and 56.4% of internists in survey data. [src:uspstf]',
+    'The strongest argument for early detection is the stage gradient. Five-year relative survival for melanoma is above 99% when localized, 76% with regional spread and 36% with distant metastasis, and 77% of melanomas are currently caught localized. [src:acs-survival] [src:seer] Dermatologists perform screening exams far more often than other clinicians: 81.3% of dermatologists versus 59.6% of family physicians and 56.4% of internists in survey data. [src:uspstf]',
   ],
   results: {
     title: 'Melanoma five-year relative survival by stage at diagnosis (SEER, 2015 to 2021)',
@@ -98,7 +98,7 @@ export const skinCancerScreening: Scan = {
       ['Distant', 'Spread to distant organs', '5%', '36%'],
       ['All stages combined', '', '100%', '95%'],
     ],
-    note: 'Melanoma is estimated to cause 112,000 new invasive cases and 8,510 deaths in the United States in 2026. Clinicians screen using the ABCDE rule: Asymmetry, Border irregularity, Color variation, Diameter over 6 mm (though melanomas can be smaller) and Evolving. [src:aad-abcde]',
+    note: 'Survival figures are the American Cancer Society’s, for people diagnosed from 2015 to 2021; the share of cases at each stage is from the National Cancer Institute’s SEER program, and the remaining cases are unstaged. [src:seer] Melanoma is estimated to cause 112,000 new invasive cases and 8,510 deaths in the United States in 2026. [src:acs-stats] Clinicians screen using the ABCDE rule: Asymmetry, Border irregularity, Color variation, Diameter over 6 mm (though melanomas can be smaller) and Evolving. [src:aad-abcde]',
     sourceId: 'acs-survival',
   },
   stats: [
@@ -118,7 +118,7 @@ export const skinCancerScreening: Scan = {
     { text: 'The current data represent strong evidence, but not absolute proof, that the skin cancer screening program produced a reduction in melanoma mortality in Schleswig-Holstein.', speaker: 'Katalinic A and colleagues, University Hospital Schleswig-Holstein', role: 'Cancer, 2012', sourceId: 'katalinic2012' },
     { text: 'Skin cancer is highly treatable when diagnosed early. Melanoma accounts for the vast majority of skin cancer deaths, and nonmelanoma skin cancers such as basal cell carcinoma and squamous cell carcinoma can have potentially devastating effects, including severe tissue loss, metastasis, and death.', speaker: 'Terrence Cronin Jr., MD, FAAD', role: 'president, American Academy of Dermatology, April 2023', sourceId: 'aad-statement' },
   ],
-  cost: 'A skin cancer screening is one of the cheaper preventive visits, and the exam price is often not the whole bill. OnSpot Dermatology lists a self-pay screening at $200 for new patients and $150 for established patients, with biopsies billed separately. [src:onspot] Colorado Dermatology Center puts a standard full-body exam at $100 to $250, biopsies at $150 to $400 before insurance, and notes the pathology lab fee is usually separate. [src:coloderm] A July 2026 survey of 24 practices in New York, Houston, Los Angeles and Miami found full-body exam prices of $225 to $350 with a median of $295. [src:mira] Insurance often bills the visit as a specialist office visit with a copay rather than as a no-cost preventive service, and the American Academy of Dermatology’s free screening program has performed more than 2.9 million checks. [src:coloderm]',
+  cost: 'A skin cancer screening is one of the cheaper preventive visits, and the exam price is often not the whole bill. OnSpot Dermatology lists a self-pay screening at $200 for new patients and $150 for established patients, with biopsies billed separately. [src:onspot] Colorado Dermatology Center puts a standard full-body exam at $100 to $250, biopsies at $150 to $400 before insurance, and notes the pathology lab fee is usually separate. [src:coloderm] A July 2026 review of posted cash prices at 24 dermatology practices in New York, Houston, Los Angeles and Miami found four that list a full-body skin exam as its own service, at $225 to $350 with a median of $295. [src:mira] With insurance, a plan that does not treat the screening as a preventive benefit bills it as an office visit with a copay, coinsurance or deductible. [src:coloderm] The exam can also be free: the American Academy of Dermatology’s skin cancer check program has performed more than 2.9 million free checks since 1985 and lists upcoming events on its website. [src:aad-free]',
   faqs: [
     { q: 'How often should you get a skin cancer screening?', a: 'The USPSTF says the evidence is insufficient to set a schedule for average-risk adults. The Skin Cancer Foundation and Cleveland Clinic dermatologists recommend once a year for all adults and more often for people at higher risk, with a monthly self-exam in between. [src:scf]' },
     { q: 'What happens during a full-body skin exam?', a: 'You change into a gown, and the dermatologist checks your skin from scalp to soles, including the nails, with a bright light and a dermatoscope. Any suspicious spot is photographed and usually biopsied under local anesthetic in the same visit. The exam takes 10 to 15 minutes. [src:cleveland]' },
@@ -127,9 +127,10 @@ export const skinCancerScreening: Scan = {
     { q: 'What are the ABCDEs of melanoma?', a: 'Asymmetry (one half unlike the other), Border (irregular, scalloped or poorly defined), Color (varying shades of tan, brown, black, white, red or blue), Diameter (usually over 6 mm, about a pencil eraser, though melanomas can be smaller) and Evolving (changing in size, shape or color, or looking different from your other moles). [src:aad-abcde]' },
     { q: 'How accurate is a dermatologist at spotting melanoma?', a: 'With a dermatoscope, about 92% sensitive at 80% specificity in the Cochrane meta-analysis, versus 76% with the naked eye. Accuracy is highest for experienced dermatologists. The exam decides who needs a biopsy; the biopsy makes the diagnosis. [src:cochrane]' },
     { q: 'Does skin cancer screening save lives?', a: 'Probably in high-risk people, unproven for everyone. A German state that screened 360,288 people saw melanoma deaths fall 47 to 49% while neighbors stayed flat, but the USPSTF found no evidence applicable to a U.S. population and Germany’s own evaluators say a mortality benefit cannot be confirmed. [src:katalinic2012]' },
-    { q: 'What is the survival rate for melanoma?', a: 'Over 99% at five years when it is found localized, which is how 77% of melanomas are diagnosed. Survival falls to 76% with regional spread and 36% with distant spread. Finding it early is the entire point of the exam. [src:acs-survival]' },
+    { q: 'What is the survival rate for melanoma?', a: 'Over 99% at five years when it is found localized, which is how 77% of melanomas are diagnosed. Survival falls to 76% with regional spread and 36% with distant spread. Finding it early is the entire point of the exam. [src:acs-survival] [src:seer]' },
     { q: 'What happens if the dermatologist finds something?', a: 'A biopsy, usually in the same visit, under local anesthetic. Results take a few days to a week or more. If it is cancer, the dermatologist explains the type and treatment; melanoma is treated by removing the tumor with a margin of normal skin, sometimes with a sentinel lymph node biopsy. [src:cleveland]' },
-    { q: 'How much does a skin cancer screening cost without insurance?', a: 'Roughly $100 to $250 at many practices, $150 to $200 at OnSpot Dermatology, and $225 to $350 at surveyed big-city practices. Biopsies add $150 to $400 plus a pathology fee. The AAD runs free screening events. [src:coloderm]' },
+    { q: 'How much does a skin cancer screening cost without insurance?', a: 'A skin cancer screening costs roughly $100 to $250 without insurance at many practices, $150 to $200 at OnSpot Dermatology, and $225 to $350 at four big-city practices that post a full-body exam price. A biopsy adds $150 to $400, and the pathology fee is usually separate. [src:coloderm] [src:onspot] [src:mira]' },
+    { q: 'Where can I get a free skin cancer screening?', a: 'The American Academy of Dermatology runs a free skin cancer check program, in which volunteer dermatologists have performed more than 2.9 million checks since 1985. Its website has a search tool for upcoming free checks near you. [src:aad-free]' },
     { q: 'Do I have to take my underwear off for a skin exam?', a: 'Usually not, unless you have a spot in that area you want checked. You can keep underwear on and move it briefly if the dermatologist needs to see the skin beneath. [src:scf]' },
     { q: 'How should I prepare for a skin check?', a: 'Remove makeup and nail polish, take off bandages and jewelry, wear your hair loose, do a self-exam beforehand and bring notes or phone photos of any changing spots. [src:cleveland]' },
   ],
@@ -140,6 +141,7 @@ export const skinCancerScreening: Scan = {
     { id: 'aad-abcde', title: 'What to look for: ABCDEs of melanoma', publisher: 'American Academy of Dermatology', url: 'https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes', date: '2026' },
     { id: 'aad-stats', title: 'Skin cancer statistics', publisher: 'American Academy of Dermatology', url: 'https://www.aad.org/media/stats-skin-cancer', date: '2026' },
     { id: 'acs-survival', title: 'Survival Rates for Melanoma Skin Cancer', publisher: 'American Cancer Society', url: 'https://www.cancer.org/cancer/types/melanoma-skin-cancer/detection-diagnosis-staging/survival-rates-for-melanoma-skin-cancer-by-stage.html', date: '2026-08-12' },
+    { id: 'seer', title: 'Cancer Stat Facts: Melanoma of the Skin', publisher: 'National Cancer Institute, Surveillance, Epidemiology, and End Results (SEER) Program', url: 'https://seer.cancer.gov/statfacts/html/melan.html', date: 'accessed 2026-12' },
     { id: 'acs-stats', title: 'Key Statistics for Melanoma Skin Cancer', publisher: 'American Cancer Society', url: 'https://www.cancer.org/cancer/types/melanoma-skin-cancer/about/key-statistics.html', date: '2026-08-12' },
     { id: 'acs-detection', title: 'Early Detection, Diagnosis, and Staging of Melanoma Skin Cancer', publisher: 'American Cancer Society', url: 'https://www.cancer.org/cancer/types/melanoma-skin-cancer/detection-diagnosis-staging/detection.html', date: '2026-08-12' },
     { id: 'acs-signs', title: 'Signs and Symptoms of Melanoma Skin Cancer', publisher: 'American Cancer Society', url: 'https://www.cancer.org/cancer/types/melanoma-skin-cancer/detection-diagnosis-staging/signs-and-symptoms.html', date: '2026-08-12' },
@@ -150,6 +152,7 @@ export const skinCancerScreening: Scan = {
     { id: 'cleveland', title: 'What To Expect During a Full-Body Skin Cancer Screening', publisher: 'Cleveland Clinic Health Essentials', url: 'https://health.clevelandclinic.org/skin-cancer-screening-what-to-expect-during-a-full-body-skin-exam', date: '2024-07-22' },
     { id: 'scf', title: 'Annual Exams', publisher: 'Skin Cancer Foundation', url: 'https://www.skincancer.org/early-detection/annual-exams/', date: '2023-10' },
     { id: 'scf-facts', title: 'Skin Cancer Facts & Statistics', publisher: 'Skin Cancer Foundation', url: 'https://www.skincancer.org/skin-cancer-information/skin-cancer-facts/', date: '2026-01-14' },
+    { id: 'aad-free', title: 'Free skin cancer checks', publisher: 'American Academy of Dermatology', url: 'https://www.aad.org/public/public-health/skin-cancer-screenings', date: '2026' },
     { id: 'onspot', title: 'How Much Does a Skin Cancer Screening Cost Without Insurance?', publisher: 'OnSpot Dermatology', url: 'https://onspotdermatology.com/skin-education/skin-cancer-screening-cost', date: '2026' },
     { id: 'coloderm', title: 'Skin Cancer Screening Cost Without Insurance: Prices, Free Options and More', publisher: 'Colorado Dermatology Center', url: 'https://coloderm.com/blog/skin-cancer-screening-cost-without-insurance-prices-free-options-and-more/', date: '2026-08-05' },
     { id: 'mira', title: 'How Much Does a Dermatologist Visit Cost Without Insurance in 2026?', publisher: 'Mira', url: 'https://www.talktomira.com/post/how-much-does-a-dermatologist-visit-cost', date: '2026-07-10' },

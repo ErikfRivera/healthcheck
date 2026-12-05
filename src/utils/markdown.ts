@@ -159,7 +159,7 @@ export function renderHomeMarkdown(): string {
     '',
     hubPage.deck,
     '',
-    `${hubPage.trustLine} ${ledger.reviewed} reviews published, ${ledger.sources} sources cited, latest on ${ledger.latestReviewLabel}.`,
+    `${hubPage.trustLine} ${ledger.reviewed} ${hubPage.ledger.reviewed}, ${ledger.sources} ${hubPage.ledger.sources}, ${hubPage.ledger.latest} ${ledger.latestReviewLabel}.`,
     '',
     `## ${hubPage.exploreHeading}`,
     '',
@@ -252,7 +252,7 @@ export function renderScanMarkdown(scan: Scan): string {
     '',
     scan.notFor.map((l) => `- ${c(l)}`).join('\n'),
     '',
-    `## ${h.radiation(noun)}`,
+    `## ${h.radiation(noun, ['CT', 'X-ray'].includes(scan.modality))}`,
     '',
     c(scan.radiation),
     '',
@@ -511,25 +511,36 @@ export function renderLegacyMarkdown(entry: LegacyEntry): string {
 export async function renderLlmsTxt(origin: URL | undefined): Promise<string> {
   const abs = (path: string) => (origin ? new URL(path, origin).href : path);
   const legacy = await getLegacyPages();
+  const line = (p: Page) => `- [${p.title}](${abs(p.mdPath)}): ${p.blurb}`;
+  const under = (prefix: string) => pages.filter((p) => p.path.startsWith(prefix));
+  const trustPaths = new Set(trustPages.map((t) => trustPath(t.slug)));
+  /* Condition pages with every review published; drafts are left out, as in the sitemap. */
+  const conditions = useCases
+    .filter((u) => u.items.every((i) => i.status === 'reviewed'))
+    .map((u) => `- [${u.name} reviews](${abs(`/reviews/${u.slug}/`)}): ${u.blurb}.`);
+  const section = (heading: string, lines: string[]) => (lines.length ? [`## ${heading}`, '', lines.join('\n'), ''] : []);
   return [
     `# ${site.name}`,
     '',
     `> ${siteSummary}`,
     '',
-    '## Pages',
+    `Pages are linked to their Markdown versions where one exists. Statistics and guideline positions are cited to their sources on each page. ${footer.disclaimer}`,
     '',
-    pages.map((p) => `- [${p.title}](${abs(p.mdPath)}): ${p.blurb}`).join('\n'),
+    ...section('Start here', [line(pages[0]), ...conditions]),
+    ...section('Preventive scans and screening tests', under('/scans/').map(line)),
+    ...section('MRI prices in Florida', under('/fl/mri/').map(line)),
+    ...section(
+      'Data and guides',
+      pages.filter((p) => statsPages.some((sp) => p.path === `/${sp.slug}/`) || p.path === `/${diabeticGiftGuide.slug}/`).map(line),
+    ),
+    ...section('About HealthCheck: ownership, funding, methods and policies', pages.filter((p) => trustPaths.has(p.path)).map(line)),
+    ...section('Medical reviewers', under('/reviewers/').map(line)),
+    /* "Optional" is the llms.txt convention for links a reader short on context can skip. */
+    '## Optional',
     '',
-    `## ${archive.index.headline}`,
+    `> ${archive.index.headline}. ${legacyNotice}`,
     '',
-    `> ${legacyNotice}`,
-    '',
-    legacy.map((p) => `- [${p.title}](${abs(p.mdPath)}): ${p.blurb}`).join('\n'),
-    '',
-    '## Notes',
-    '',
-    `- ${footer.disclaimer}`,
-    '- Prices are as published by the cited providers on the date shown and vary by location.',
+    legacy.map(line).join('\n'),
     '',
   ].join('\n');
 }

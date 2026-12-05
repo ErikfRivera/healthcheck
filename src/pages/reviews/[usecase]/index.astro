@@ -12,6 +12,8 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { site } from '../../../data/site';
 import { useCases, toCard } from '../../../data/reviews/catalog';
 import { useCaseIntros } from '../../../data/reviews/articles';
+import { organizationNode, websiteNode } from '../../../utils/org';
+import { metaTrim } from '../../../utils/inline';
 
 export const getStaticPaths = (() =>
   useCases.map((useCase) => {
@@ -21,6 +23,7 @@ export const getStaticPaths = (() =>
   })) satisfies GetStaticPaths;
 
 const { useCase, intro } = Astro.props;
+const description = intro.metaDescription ?? metaTrim(intro.answer);
 const cards = useCase.items.map(toCard);
 const hasDrafts = useCase.items.some((i) => i.status === 'draft');
 const origin = Astro.site?.href ?? '/';
@@ -34,9 +37,10 @@ const graph = {
       '@id': `${url}#webpage`,
       url,
       name: intro.question,
-      description: intro.answer,
+      description,
       inLanguage: 'en-US',
       isPartOf: { '@id': new URL('#website', origin).href },
+      publisher: { '@id': new URL('#organization', origin).href },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: {
         '@type': 'ItemList',
@@ -57,11 +61,13 @@ const graph = {
         { '@type': 'ListItem', position: 2, name: useCase.name, item: url },
       ],
     },
+    organizationNode(origin),
+    websiteNode(origin),
   ],
 };
 ---
 
-<Base title={`${useCase.name} product reviews — ${site.name}`} description={intro.answer} noindex={hasDrafts}>
+<Base title={intro.docTitle ?? `${useCase.name} product reviews — ${site.name}`} description={description} noindex={hasDrafts}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <ReviewsNav current={useCase.slug} />
 

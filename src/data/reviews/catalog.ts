@@ -241,7 +241,7 @@ export const catalogCounts = {
 const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(scan(s, t)));
 
 export const hubPage = {
-  title: 'Independent health product and scan reviews',
+  title: 'Independent health product reviews',
   /** The homepage H1. */
   headline: 'Independent research for every health purchase',
   deck: 'Plain, sourced reviews of the health products sold straight to consumers: devices, at-home tests, supplements, footwear and scans. Find what fits your condition, who should skip it, and what it costs.',

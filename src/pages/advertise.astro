@@ -1,0 +1,96 @@
+---
+/** /advertise/: the footer's "Advertise with us" page. Copy is `advertise` in src/data/site.ts. */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { advertise as a, site } from '../data/site';
+---
+
+<Base title={`${a.title} — ${site.name}`} description={a.metaDescription}>
+  <Nav />
+  <main id="main">
+    <div class="page">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">{a.breadcrumbHome}</a></li>
+          <li aria-current="page">{a.title}</li>
+        </ol>
+      </nav>
+      <article class="adv">
+        <h1>{a.title}</h1>
+        <p class="adv-deck">{a.deck}</p>
+        <div class="adv-panel">
+          <h2>{a.contactHeading}</h2>
+          <p>{a.contactBody}</p>
+          <a class="btn btn-primary" href={`mailto:${a.email}`}>{a.emailLabel}</a>
+          <a class="adv-email" href={`mailto:${a.email}`}>{a.email}</a>
+        </div>
+      </article>
+      <hr class="rule" />
+      <SiteFooter />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .crumbs {
+    padding: 28px 0 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-70);
+  }
+  .crumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--ink-64);
+  }
+  .crumbs a {
+    color: inherit;
+  }
+  .adv {
+    padding: 40px 0 72px;
+    max-width: 72ch;
+  }
+  .adv h1 {
+    font-size: clamp(34px, 4.4vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .adv-deck {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-78);
+    margin: 0 0 40px;
+  }
+  .adv-panel {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+  }
+  .adv-panel h2 {
+    flex: 1 1 100%;
+    font-size: 25px;
+    margin: 0;
+  }
+  .adv-panel p {
+    flex: 1 1 100%;
+    margin: 0 0 8px;
+    color: var(--ink-78);
+  }
+  .adv-email {
+    font-size: 15px;
+  }
+</style>

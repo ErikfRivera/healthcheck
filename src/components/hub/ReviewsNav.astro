@@ -3,7 +3,8 @@
  * Nav for the reviews hub (the homepage) and every page under /reviews/:
  * logo, section links, and a sub-nav of the conditions we cover.
  */
-import { site } from '../../data/site';
+import Nav from '../Nav.astro';
+import { navCopy } from '../../data/site';
 import { useCases } from '../../data/reviews/catalog';
 
 interface Props {
@@ -13,15 +14,7 @@ interface Props {
 const { current } = Astro.props;
 ---
 
-<nav class="nav">
-  <a class="nav-brand" href="/"><img src="/logo.svg" alt={site.name} width="182" height="32" /></a>
-  <span class="nav-links">
-    <a href="/#explore">Conditions</a>
-    <a href="/#types">Product types</a>
-    <a href="/#standard">How we review</a>
-  </span>
-  <a class="btn btn-primary" href="/#explore">Browse reviews</a>
-</nav>
+<Nav cta={navCopy.reviewsCta} />
 <div class="subnav">
   <div class="page subnav-inner">
     <span class="subnav-label">Reviews</span>
@@ -36,10 +29,6 @@ const { current } = Astro.props;
 </div>
 
 <style>
-  .nav-brand img {
-    height: 32px;
-    width: auto;
-  }
   .subnav {
     border-bottom: var(--rule) solid var(--color-divider);
     overflow-x: auto;

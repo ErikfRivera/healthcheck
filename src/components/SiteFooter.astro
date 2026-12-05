@@ -1,31 +1,206 @@
 ---
-import { archive, footer, mriFloridaHub } from '../data/site';
+/**
+ * The site footer: a full-width linen band with the logo, a line about the
+ * site and four columns of links, the medical disclaimer, then a dark strip
+ * with the copyright and the company links. The disclaimer must stay on
+ * every page (BRAND.md §1). Link labels come from the data files.
+ *
+ * It sits inside `.page` on every page, so the two bands reach the viewport
+ * edges with a box-shadow spread clipped to the band's own height.
+ */
+import { advertise, archive, footer, mriFloridaHub, scans, scansIndex, site } from '../data/site';
 import { statsPages } from '../data/statistics';
 import { diabeticGiftGuide } from '../data/guides/diabetic-gift-guide';
+import { useCases } from '../data/reviews/catalog';
+import { reviewers } from '../data/reviewers';
+
+const company = [
+  { label: footer.howWeReview, href: '/#standard' },
+  ...Object.values(reviewers).map((r) => ({ label: `${r.name}, ${r.credential}`, href: r.path })),
+  { label: advertise.title, href: advertise.path },
+  { label: archive.footerLink, href: archive.index.path },
+];
+
+const columns = [
+  {
+    heading: footer.columns.reviews,
+    links: useCases.map((u) => ({ label: u.name, href: `/reviews/${u.slug}/` })),
+  },
+  {
+    heading: footer.columns.scans,
+    links: scans.map((sc) => ({ label: sc.title, href: `/scans/${sc.slug}/` })),
+  },
+  {
+    heading: footer.columns.guides,
+    links: [
+      { label: scansIndex.title, href: scansIndex.path },
+      { label: mriFloridaHub.footerLink, href: mriFloridaHub.path },
+      ...statsPages.map((p) => ({ label: p.footerLink, href: `/${p.slug}/` })),
+      { label: diabeticGiftGuide.footerLink, href: `/${diabeticGiftGuide.slug}/` },
+    ],
+  },
+  { heading: footer.columns.company, links: company },
+];
 ---
 
 <footer class="site-footer">
-  {footer.disclaimer} {footer.copyright}{' · '}<a href={mriFloridaHub.path}>{mriFloridaHub.footerLink}</a>{' · '}{
-    statsPages.map((p) => (
-      <>
-        <a href={`/${p.slug}/`}>{p.footerLink}</a>{' · '}
-      </>
-    ))
-  }<a href={`/${diabeticGiftGuide.slug}/`}>{diabeticGiftGuide.footerLink}</a>{' · '}<a
-    href={archive.index.path}>{archive.footerLink}</a
-  >
+  <div class="footer-main">
+    <a class="footer-logo" href="/"><img src="/logo.svg" alt={site.name} width="227" height="40" loading="lazy" /></a>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-tagline">{footer.tagline}</p>
+        <a class="btn btn-primary" href={advertise.path}>{advertise.title}</a>
+      </div>
+      {
+        columns.map((col) => (
+          <nav class="footer-col" aria-label={col.heading}>
+            <h2>{col.heading}</h2>
+            <ul>
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+    <p class="footer-disclaimer">{footer.disclaimer}</p>
+  </div>
+  <div class="footer-strip">
+    <p>{footer.copyright}</p>
+    <ul>
+      {
+        company.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </footer>
 
 <style>
   .site-footer {
-    padding: 56px 0;
-    font-size: 13px;
-    line-height: 24px;
-    color: var(--ink-70);
-    max-width: 72ch;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-text);
+  }
+  /* Full-bleed bands from inside the page frame. */
+  .footer-main,
+  .footer-strip {
+    clip-path: inset(0 -100vmax);
+  }
+  .footer-main {
+    background: var(--color-surface);
+    box-shadow: 0 0 0 100vmax var(--color-surface);
+    padding: 56px 0 40px;
+  }
+  .footer-strip {
+    /* Painted above the linen band so no seam shows where the two meet. */
+    position: relative;
+    background: var(--color-text);
+    box-shadow: 0 0 0 100vmax var(--color-text);
+    color: var(--color-bg);
+    padding: 24px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 40px;
+    font-size: 14px;
   }
 
-  .site-footer a {
+  .footer-logo {
+    display: inline-block;
+  }
+  .footer-logo img {
+    height: 40px;
+    width: auto;
+  }
+  .footer-top {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+    gap: 40px clamp(20px, 3vw, 48px);
+  }
+  .footer-tagline {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: 21px;
+    line-height: 1.3;
+    margin: 0 0 20px;
+    max-width: 22ch;
+  }
+  .footer-col h2 {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0 0 14px;
+  }
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .footer-col a {
+    color: var(--ink-78);
+    text-decoration: none;
+  }
+  .footer-col a:hover {
+    color: var(--color-support);
+    text-decoration: underline;
+  }
+  .footer-disclaimer {
+    margin: 48px 0 0;
+    padding-top: 24px;
+    border-top: var(--rule) solid var(--color-line);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-70);
+  }
+
+  .footer-strip p {
+    margin: 0;
+  }
+  .footer-strip ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .footer-strip a {
     color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .footer-strip a:hover {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1000px) {
+    .footer-top {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+    .footer-tagline {
+      max-width: 30ch;
+    }
+  }
+  @media (max-width: 640px) {
+    .footer-top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

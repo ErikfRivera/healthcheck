@@ -169,7 +169,7 @@ const jsonLd = {
               <div class="gg-offer-title">{g.top.offer.title}</div>
               <div class="gg-offer-sub">{g.top.offer.before}<b>{g.top.offer.code}</b>{g.top.offer.after}</div>
             </div>
-            <div class="gg-btns"><a href={g.top.cta.href} class="gg-btn" {...ext}>{g.top.cta.label}</a></div>
+            <div class="gg-btns"><a href={g.top.cta.href} class="gg-btn" {...ext}><svg class="gg-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>{g.top.cta.label}</a></div>
             <div class="gg-note">{g.top.note}</div>
           </div>
         </div>
@@ -184,7 +184,7 @@ const jsonLd = {
               <div class="gg-wrap gg-col">
                 <h3 class="gg-pname">{p.name}</h3>
                 {p.body.map((b) => <p class="gg-pbody">{b}</p>)}
-                <div class="gg-btns"><a href={p.cta.href} class="gg-btn" {...ext}>{p.cta.label}</a></div>
+                <div class="gg-btns"><a href={p.cta.href} class="gg-btn" {...ext}><svg class="gg-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>{p.cta.label}</a></div>
               </div>
             </div>
           </section>
@@ -233,7 +233,7 @@ const jsonLd = {
               <div class="gg-offer-title">{g.bottomLine.offer.title}</div>
               <div class="gg-offer-sub">{g.bottomLine.offer.before}<b>{g.bottomLine.offer.code}</b>{g.bottomLine.offer.after}</div>
             </div>
-            <div class="gg-btns"><a href={g.bottomLine.cta.href} class="gg-btn" {...ext}>{g.bottomLine.cta.label}</a></div>
+            <div class="gg-btns"><a href={g.bottomLine.cta.href} class="gg-btn" {...ext}><svg class="gg-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>{g.bottomLine.cta.label}</a></div>
           </div>
         </div>
       </section>
@@ -323,8 +323,9 @@ const jsonLd = {
   .gg-offer-sub { font-size: 15px; line-height: 1.5; color: #5f584f; }
   .gg-offer-sub b { color: #1e1c19; }
   .gg-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-  .gg a.gg-btn { flex: 1 1 220px; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 10px; background: #b5431c; color: #fff; font-family: Figtree, system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
-  .gg a.gg-btn:hover { color: #fff; filter: brightness(0.92); }
+  .gg article a.gg-btn, .gg a.gg-btn { flex: 1 1 220px; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 10px; background: #b5431c; color: #fff; font-family: Figtree, system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
+  .gg-arrow { flex: none; margin-right: 8px; }
+  .gg article a.gg-btn:hover, .gg a.gg-btn:hover { color: #fff; filter: brightness(0.92); }
   .gg-note { font-size: 14px; line-height: 1.5; color: #5f584f; }
 
   /* faq */

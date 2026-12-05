@@ -54,7 +54,8 @@ export const diabeticGiftGuide = {
     name: 'Circufiber Infrared Diabetic Socks',
     image: img('circufiber-crew-diabetic-socks.jpg'),
     alt: 'Circufiber crew diabetic socks in black with grey cushioned soles, shown with the six pairs in a 6-pack',
-    reviews: '1,078 reviews',
+    /** Circufiber's own customer rating: shown on the page and in the Product markup. */
+    rating: { value: 4.5, count: 1078, label: '4.5 out of 5 stars', text: '★ 4.5 · 1,078 reviews' },
     chips: ['Fabric clinically studied at Yale', 'APMA Seal of Acceptance', 'Made in the USA, knit in North Carolina'],
     body: [
       'Socks are usually the gift you apologize for. These are the exception. They’re made for people with diabetes, with a non-binding cuff, a cushioned sole and moisture-wicking yarn, and they’re knit in North Carolina.',

@@ -77,6 +77,9 @@ const jsonLd = {
           image: abs(p.image),
           brand: { '@type': 'Brand', name: p.brand },
           url: p.cta.href,
+          ...('rating' in p && {
+            aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating.value, bestRating: 5, reviewCount: p.rating.count },
+          }),
         },
       })),
     },
@@ -151,7 +154,7 @@ const jsonLd = {
           <div class="gg-media"><img class="gg-pimg" loading="lazy" decoding="async" src={g.top.image} alt={g.top.alt} width="1600" height="1200" /></div>
           <div class="gg-wrap gg-col">
             <h3 class="gg-pname">{g.top.name}</h3>
-            <div class="gg-meta">{g.top.reviews}</div>
+            <div class="gg-meta" aria-label={`${g.top.rating.label}, ${g.top.rating.count.toLocaleString('en-US')} reviews`}>{g.top.rating.text}</div>
             <div class="gg-chips">{g.top.chips.map((c) => <span class="gg-chip">{c}</span>)}</div>
             {g.top.body.map((p) => <p class="gg-pbody">{p}</p>)}
             <div class="gg-offer">

@@ -4,7 +4,7 @@ export const coronaryCalciumCt: Scan = {
   num: '03',
   slug: 'coronary-calcium-ct',
   title: 'Coronary calcium CT',
-  docTitle: 'Coronary calcium scan (calcium score test): who it’s for and cost',
+  docTitle: 'Coronary calcium scan (calcium score test): who needs it',
   noun: 'a coronary calcium scan',
   aka: [
     'coronary artery calcium (CAC) score',

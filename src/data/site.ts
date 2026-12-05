@@ -72,10 +72,13 @@ export { scans } from './scans';
  * templated on each scan's `noun` ("a DEXA scan") so every H2 names the
  * entity and matches how people actually ask.
  */
+/** The jump-link list near the top of long pages (PageToc.astro). */
+export const pageToc = { label: 'On this page' };
+
 export const scanPage = {
+  /** The <title>: short enough (under 60 characters for every scan) to show whole in results. */
+  docTitle: (title: string) => `${title}: what it detects, accuracy and cost`,
   kicker: 'Preventive scan',
-  /** <title>. No site name: search results show it separately, and these run long. */
-  docTitle: (title: string) => `${title}: what it detects, who it’s for and cost`,
   breadcrumb: { home: 'Home', scans: 'Scans' },
   alsoCalled: 'Also called',
   updatedLabel: 'Updated',
@@ -215,7 +218,7 @@ export const mriCityPage = {
   breadcrumb: { home: 'Home', hub: 'MRI in Florida' },
   title: (city: string) => `MRI in ${city}, Florida`,
   /** <title>: the page's question in the words people search with. */
-  docTitle: (city: string) => `MRI in ${city}, FL: prices, imaging centers and open MRI`,
+  docTitle: (city: string) => `MRI in ${city}, FL: prices, imaging centers and open MRI — ${site.name}`,
   alsoCovers: 'Also covers',
   updatedLabel: 'Updated',
   sourcesLabel: 'sources',
@@ -251,7 +254,7 @@ export const mriCityPage = {
 export const mriFloridaHub = {
   path: '/fl/mri/',
   title: 'MRI in Florida',
-  docTitle: 'MRI cost in Florida: prices by city, referrals and price rights',
+  docTitle: `MRI cost in Florida: prices by city and your price rights — ${site.name}`,
   kicker: 'MRI in Florida',
   cityColumns: ['City', 'County', 'Published MRI prices', 'Imaging centers listed'],
   cityTableCaption: 'Florida cities with an MRI guide',
@@ -386,7 +389,7 @@ export const archive = {
   titleSuffix: `Archive — ${site.name}`,
   /** Archive page title: the site name is dropped when it would push the title past what a result shows. */
   docTitle: (title: string) =>
-    `${title} — Archive — ${site.name}`.length <= 65 ? `${title} — Archive — ${site.name}` : `${title} — Archive`,
+    `${title} — Archive — ${site.name}`.length <= 60 ? `${title} — Archive — ${site.name}` : `${title} — Archive`,
   /** Kicker label per section of the old site, e.g. "Archive · Press release". */
   sectionLabels: {
     page: 'Nutrition',

@@ -12,6 +12,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
 import ReviewsNav from '../../../components/hub/ReviewsNav.astro';
 import ReviewCard from '../../../components/hub/ReviewCard.astro';
+import PageToc from '../../../components/PageToc.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import Disclosure from '../../../components/Disclosure.astro';
 import { rubric } from '../../../data/trust';
@@ -35,6 +36,27 @@ const related = useCase.items.filter((i) => i.status !== 'draft' || i.slug !== i
 /** "Best TENS units for back pain" → "TENS units for back pain", for headings. */
 const bare = item.title.replace(/^(Best |Do )/, '').replace(/( work)?\?$/, '');
 const noun = /^[A-Z][a-z]/.test(bare) ? bare[0].toLowerCase() + bare.slice(1) : bare;
+/** Every H2 names the product, so a section still makes sense quoted alone. */
+const heads = {
+  picks: `Our picks for ${noun}`,
+  criteria: `How did we evaluate ${noun}?`,
+  whoFor: `Who should use ${noun}?`,
+  notFor: `Who should skip ${noun}?`,
+  doctor: 'When should you see a doctor?',
+  cost: `How much should you expect to pay for ${noun}?`,
+  faq: `Common questions about ${noun}`,
+  sources: 'Sources this review will cite',
+};
+const toc = [
+  { id: 'picks', label: heads.picks },
+  { id: 'how-we-chose', label: heads.criteria },
+  { id: 'who-for', label: heads.whoFor },
+  { id: 'who-should-skip', label: heads.notFor },
+  { id: 'see-a-doctor', label: heads.doctor },
+  { id: 'cost', label: heads.cost },
+  { id: 'faq', label: heads.faq },
+  { id: 'sources', label: heads.sources },
+];
 const updatedLabel = new Date(DRAFT_UPDATED).toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
@@ -109,8 +131,10 @@ const graph = {
           <ul class="list">{a.takeaways.map((t) => <li>{t}</li>)}</ul>
         </section>
 
+        <PageToc items={toc} />
+
         <section id="picks">
-          <h2>Our picks for {noun}</h2>
+          <h2>{heads.picks}</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -133,7 +157,7 @@ const graph = {
         </section>
 
         <section id="how-we-chose">
-          <h2>How did we choose?</h2>
+          <h2>{heads.criteria}</h2>
           <dl class="criteria">
             {
               a.criteria.map((c) => (
@@ -147,27 +171,27 @@ const graph = {
         </section>
 
         <section id="who-for">
-          <h2>Who should use {noun}?</h2>
+          <h2>{heads.whoFor}</h2>
           <ul class="list">{a.whoFor.map((t) => <li>{t}</li>)}</ul>
         </section>
 
         <section id="who-should-skip">
-          <h2>Who should skip it?</h2>
+          <h2>{heads.notFor}</h2>
           <ul class="list">{a.notFor.map((t) => <li>{t}</li>)}</ul>
         </section>
 
         <section id="see-a-doctor">
-          <h2>When should you see a doctor?</h2>
+          <h2>{heads.doctor}</h2>
           <p>{a.doctor}</p>
         </section>
 
         <section id="cost">
-          <h2>How much does it cost?</h2>
+          <h2>{heads.cost}</h2>
           <p>{a.cost}</p>
         </section>
 
         <section id="faq">
-          <h2>Frequently asked questions</h2>
+          <h2>{heads.faq}</h2>
           {
             a.faqs.map((f) => (
               <div class="faq">
@@ -179,7 +203,7 @@ const graph = {
         </section>
 
         <section id="sources">
-          <h2>Sources this review will cite</h2>
+          <h2>{heads.sources}</h2>
           <ul class="list list--plain">{a.sources.map((s) => <li>{s}</li>)}</ul>
           <p class="note">The finished review links each statement to the page it came from.</p>
         </section>
@@ -195,9 +219,9 @@ const graph = {
       }
 
       <hr class="rule" />
-      <SiteFooter />
     </div>
   </main>
+  <SiteFooter />
 </Base>
 
 <style>

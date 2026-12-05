@@ -82,12 +82,12 @@ const graph = {
         <p class="answer">{intro.answer}</p>
       </header>
       <section aria-label={`${useCase.name} reviews`}>
-        <div class="row">{cards.map((c) => <ReviewCard c={c} />)}</div>
+        <div class="row">{cards.map((c) => <ReviewCard c={c} level={2} />)}</div>
       </section>
       <hr class="rule" />
-      <SiteFooter />
     </div>
   </main>
+  <SiteFooter />
 </Base>
 
 <style>

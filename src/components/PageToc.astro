@@ -1,0 +1,60 @@
+---
+/**
+ * "On this page": jump links to a page's H2 sections, in the raw HTML, placed
+ * after the answer and key takeaways. Readers and answer engines both use it
+ * to reach one section of a long page. The label is not a heading, so it stays
+ * out of the outline it lists.
+ */
+import { pageToc } from '../data/site';
+
+interface Props {
+  items: { id: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="page-toc" aria-label={pageToc.label}>
+  <p class="kicker">{pageToc.label}</p>
+  <ol>
+    {items.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}
+  </ol>
+</nav>
+
+<style>
+  .page-toc {
+    max-width: 72ch;
+    margin-top: 40px;
+    padding: 24px 0;
+    border-top: var(--rule) solid var(--color-divider);
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  .page-toc .kicker {
+    margin: 0 0 12px;
+  }
+  .page-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 40px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .page-toc li {
+    break-inside: avoid;
+    padding: 4px 0;
+  }
+  .page-toc a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 3px;
+  }
+  .page-toc a:hover {
+    color: var(--color-support);
+  }
+  @media (max-width: 640px) {
+    .page-toc ol {
+      columns: 1;
+    }
+  }
+</style>

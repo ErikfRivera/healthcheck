@@ -12,6 +12,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
 import Nav from '../../../components/Nav.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import PageToc from '../../../components/PageToc.astro';
 import CityStructuredData from '../../../components/CityStructuredData.astro';
 import { scans, mriCityPage as p, mriFloridaHub } from '../../../data/site';
 import { cities, citySources, cityPath, cityMdPath, sharedPassages } from '../../../data/locations';
@@ -28,6 +29,21 @@ const cite = (text: string) => citeHtml(text, n);
 const shared = sharedPassages(city);
 const h = p.headings;
 const name = city.city;
+
+const toc = [
+  { id: 'cost', label: h.cost(name) },
+  { id: 'where', label: h.where(name) },
+  { id: 'hospitals', label: h.hospitals(name) },
+  ...(city.openMri ? [{ id: 'open', label: h.open(name) }] : []),
+  { id: 'full-body', label: h.fullBody(name) },
+  { id: 'referral', label: h.referral(name) },
+  { id: 'pay-less', label: h.payLess(name) },
+  ...(city.quotes.length > 0 ? [{ id: 'quotes', label: h.quotes }] : []),
+  { id: 'faq', label: h.faq(name) },
+  { id: 'other-cities', label: h.otherCities },
+  { id: 'scans', label: h.scans },
+  { id: 'sources', label: h.sources },
+];
 
 const others = cities.filter((c) => c.slug !== city.slug);
 const related = p.relatedScans
@@ -89,8 +105,10 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
           </ul>
         </section>
 
+        <PageToc items={toc} />
+
         <section class="sec">
-          <h2>{h.cost(name)}</h2>
+          <h2 id="cost">{h.cost(name)}</h2>
           <p set:html={cite(city.priceSummary)} />
           <div class="table-wrap">
             <table>
@@ -117,7 +135,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.where(name)}</h2>
+          <h2 id="where">{h.where(name)}</h2>
           <p set:html={cite(city.providersSummary)} />
           <div class="table-wrap">
             <table class="wide">
@@ -150,7 +168,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.hospitals(name)}</h2>
+          <h2 id="hospitals">{h.hospitals(name)}</h2>
           <ul class="prose-list">
             {
               city.hospitals.map((ho) => (
@@ -168,32 +186,32 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
         {
           city.openMri && (
             <section class="sec">
-              <h2>{h.open(name)}</h2>
+              <h2 id="open">{h.open(name)}</h2>
               <p set:html={cite(city.openMri)} />
             </section>
           )
         }
 
         <section class="sec">
-          <h2>{h.fullBody(name)}</h2>
+          <h2 id="full-body">{h.fullBody(name)}</h2>
           <p set:html={cite(city.fullBody)} />
           <p><a href="/scans/full-body-mri/">{p.fullBodyLink}</a></p>
         </section>
 
         <section class="sec">
-          <h2>{h.referral(name)}</h2>
+          <h2 id="referral">{h.referral(name)}</h2>
           <p set:html={cite(shared.referral)} />
         </section>
 
         <section class="sec">
-          <h2>{h.payLess(name)}</h2>
+          <h2 id="pay-less">{h.payLess(name)}</h2>
           <p set:html={cite(shared.payLess)} />
         </section>
 
         {
           city.quotes.length > 0 && (
             <section class="sec">
-              <h2>{h.quotes}</h2>
+              <h2 id="quotes">{h.quotes}</h2>
               {city.quotes.map((q) => (
                 <figure class="quote">
                   <blockquote>
@@ -212,7 +230,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
         }
 
         <section class="sec">
-          <h2>{h.faq(name)}</h2>
+          <h2 id="faq">{h.faq(name)}</h2>
           <div class="faq-list">
             {
               city.faqs.map((f) => (
@@ -226,7 +244,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.otherCities}</h2>
+          <h2 id="other-cities">{h.otherCities}</h2>
           <ul class="link-grid">
             {
               others.map((c) => (
@@ -241,7 +259,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.scans}</h2>
+          <h2 id="scans">{h.scans}</h2>
           <ul class="link-grid">
             {
               related.map((s) => (
@@ -268,7 +286,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
       </article>
 
       <hr class="rule" />
-      <SiteFooter />
     </div>
   </main>
+  <SiteFooter />
 </Base>

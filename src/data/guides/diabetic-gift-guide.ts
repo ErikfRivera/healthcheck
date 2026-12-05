@@ -29,8 +29,10 @@ export const diabeticGiftGuide = {
   slug: 'diabetic-gift-guide',
   title: '6 Best Gifts for People With Diabetes in 2026',
   metaDescription:
-    'Thoughtful, useful gifts for someone with diabetes, from comfortable diabetic socks to an insulin cooling wallet, a diabetes cookbook, a medical ID bracelet, a Fitbit and a supply backpack.',
+    'Six useful gifts for someone with diabetes: diabetic socks, an insulin cooling wallet, a diabetes cookbook, a medical ID bracelet, a Fitbit and a supply backpack.',
   kicker: 'Gift guide',
+  /** One sentence under the H1 that answers the title on its own. */
+  dek: 'Our top pick is Circufiber Infrared Diabetic Socks. Five more gifts cover travel, home cooking, peace of mind, staying active and everyday carry.',
   updated: '2026-12-04',
   updatedLabel: 'Updated Dec 4, 2026',
   breadcrumbHome: 'Home',
@@ -51,8 +53,13 @@ export const diabeticGiftGuide = {
   intro: [
     'If someone you love has diabetes, you’ve probably stood in a store aisle second-guessing everything. Chocolate feels thoughtless. A glucose meter feels like a reminder they never asked for. And anything labeled “sugar-free” can land like a comment on what they eat.',
     'The gifts that land best usually aren’t about diabetes at all. They take a little friction out of an ordinary day: supplies that travel without fuss, a cookbook that doesn’t read like a diet, socks that feel good after hours on their feet.',
-    'So we kept this list short and held every pick to three rules. They’d use it every week. It works for type 1 or type 2. And it doesn’t come with a lecture.',
   ],
+  /** The three rules every pick had to meet, set out as their own section so "best" has its criteria beside it. */
+  criteria: {
+    heading: 'How we chose these gifts',
+    lead: 'We kept this list short and held every pick to three rules.',
+    rules: ['They’d use it every week.', 'It works for type 1 or type 2.', 'It doesn’t come with a lecture.'],
+  },
   quicklookHeading: 'Our picks at a glance',
 
   /** The first pick, set apart on the page. */
@@ -144,7 +151,7 @@ export const diabeticGiftGuide = {
     },
   ] satisfies GiftPick[],
 
-  faqHeading: 'Questions',
+  faqHeading: 'Questions about gifts for people with diabetes',
   faq: [
     {
       q: 'What is a good small gift for someone with diabetes?',

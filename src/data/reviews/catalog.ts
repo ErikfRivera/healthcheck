@@ -242,7 +242,7 @@ const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(sc
 
 export const hubPage = {
   /** <title>, without the site name. */
-  title: 'Independent health product reviews and research',
+  title: 'Independent health product reviews',
   /** Date the homepage's own content last changed; scans move it too. */
   updated: '2026-12-05',
   metaDescription:

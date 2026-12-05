@@ -274,7 +274,7 @@ export const trustPages: TrustPage[] = [
     slug: 'editorial-policy',
     title: 'Editorial policy',
     metaDescription:
-      'How HealthCheck stays independent: the wall between editorial and business, anonymous purchasing, medical review, sourcing standards and pre-publication checks.',
+      'How HealthCheck stays independent: the wall between editorial and business, medical review, sourcing standards and the checks every page must pass.',
     deck: 'Editorial decisions at HealthCheck are made by editors, on the evidence, before the business side sees them. This page sets out the rules, and what a page must pass before it is published.',
     updated: UPDATED,
     sections: [

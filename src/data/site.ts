@@ -365,7 +365,7 @@ export const advertise = {
  * src/content/legacy/; see legacy/README.md.
  */
 export const legacyNotice =
-  "An archived page from the former Health Check nutrition program site. Kept because other sites still link here. Not part of HealthCheck.org's imaging services.";
+  'An older page, kept as it was. It is no longer updated.';
 
 export const archive = {
   kicker: 'Archive',
@@ -395,7 +395,7 @@ export const archive = {
     path: '/archive',
     title: 'Archive',
     headline: 'Archived pages',
-    body: 'Pages from the former Health Check nutrition program site, restored at their original addresses because other sites still link to them. They are kept as they were and are not part of HealthCheck.org’s imaging services.',
+    body: 'Older pages, kept as they were. They are no longer updated.',
   },
   /** Prefix for a press release's date line, e.g. "Released 06-18-2014". */
   releasedLabel: 'Released',

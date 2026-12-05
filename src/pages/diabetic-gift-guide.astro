@@ -1,0 +1,309 @@
+---
+/**
+ * /diabetic-gift-guide/: a gift guide written by Circufiber. Copy is in
+ * src/data/guides/diabetic-gift-guide.ts. The article keeps its own look
+ * (Barlow Semi Condensed and Figtree on warm neutrals) inside the site's
+ * header and footer; every class is prefixed `gg-` so nothing leaks either way.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/site';
+import { diabeticGiftGuide as g } from '../data/guides/diabetic-gift-guide';
+
+const url = new URL(`/${g.slug}/`, Astro.site).href;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const items = [g.top, ...g.picks];
+const ext = { target: '_blank', rel: 'noopener sponsored' };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: g.title,
+      description: g.metaDescription,
+      image: abs(g.hero.image),
+      dateModified: g.updated,
+      author: { '@type': 'Organization', name: g.author, url: g.authorUrl },
+      publisher: { '@type': 'Organization', name: site.name, url: abs('/') },
+      mainEntityOfPage: url,
+    },
+    {
+      '@type': 'ItemList',
+      name: g.title,
+      itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${url}#item${i + 1}` })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: g.breadcrumbHome, item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: g.title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={`${g.title} — ${site.name}`} description={g.metaDescription} ogImage={g.hero.image} modified={g.updated}>
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="page"><Nav /></div>
+
+  <main id="main" class="gg">
+    <article>
+      <section class="gg-hero">
+        <div class="gg-wrap">
+          <span class="gg-kicker">{g.kicker}</span>
+          <h1>{g.title}</h1>
+          <div class="gg-byline">
+            <div class="gg-avatar" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+            </div>
+            <span>{g.byline} · <time datetime={g.updated}>{g.updatedLabel}</time><br />{g.disclosure}</span>
+          </div>
+        </div>
+        <div class="gg-media gg-hero-media">
+          <img class="gg-heroimg" src={g.hero.image} alt={g.hero.alt} width="2400" height="1256" fetchpriority="high" />
+        </div>
+        <div class="gg-wrap">
+          {g.intro.map((p) => <p class="gg-intro">{p}</p>)}
+        </div>
+      </section>
+
+      <section class="gg-quick">
+        <div class="gg-wrap">
+          <h2>{g.quicklookHeading}</h2>
+          <div class="gg-list">
+            {
+              items.map((p, i) => (
+                <a class="gg-qrow" href={`#item${i + 1}`}>
+                  <span class:list={['gg-num', { 'gg-num--top': i === 0 }]}>{i + 1}</span>
+                  <span class="gg-qtext">
+                    <span class="gg-qlabel">{p.label}</span>
+                    <span class="gg-qname">{p.shortName}</span>
+                  </span>
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F584F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="item1" class="gg-band">
+        <div class="gg-stack">
+          <div class="gg-wrap gg-row"><span class="gg-plabel gg-plabel--top">{g.top.badge}</span></div>
+          <div class="gg-media"><img class="gg-pimg" loading="lazy" decoding="async" src={g.top.image} alt={g.top.alt} width="1600" height="1200" /></div>
+          <div class="gg-wrap gg-col">
+            <h3 class="gg-pname">{g.top.name}</h3>
+            <div class="gg-meta">{g.top.reviews}</div>
+            <div class="gg-chips">{g.top.chips.map((c) => <span class="gg-chip">{c}</span>)}</div>
+            {g.top.body.map((p) => <p class="gg-pbody">{p}</p>)}
+            <div class="gg-offer">
+              <div class="gg-offer-title">{g.top.offer.title}</div>
+              <div class="gg-offer-sub">{g.top.offer.before}<b>{g.top.offer.code}</b>{g.top.offer.after}</div>
+            </div>
+            <div class="gg-btns"><a href={g.top.cta.href} class="gg-btn" {...ext}>{g.top.cta.label}</a></div>
+            <div class="gg-note">{g.top.note}</div>
+          </div>
+        </div>
+      </section>
+
+      {
+        g.picks.map((p, i) => (
+          <section id={`item${i + 2}`} class:list={['gg-prod', { 'gg-prod--first': i === 0, 'gg-prod--last': i === g.picks.length - 1 }]}>
+            <div class="gg-stack">
+              <div class="gg-wrap gg-row"><span class="gg-plabel">{i + 2} · {p.label}</span></div>
+              <div class="gg-media"><img class="gg-pimg gg-pimg--contain" loading="lazy" decoding="async" src={p.image} alt={p.alt} width="800" height="600" /></div>
+              <div class="gg-wrap gg-col">
+                <h3 class="gg-pname">{p.name}</h3>
+                {p.body.map((b) => <p class="gg-pbody">{b}</p>)}
+                <div class="gg-btns"><a href={p.cta.href} class="gg-btn" {...ext}>{p.cta.label}</a></div>
+              </div>
+            </div>
+          </section>
+        ))
+      }
+
+      <section id="faq" class="gg-faq">
+        <div class="gg-wrap">
+          <h2>{g.faqHeading}</h2>
+          <div class="gg-list">
+            {
+              g.faq.map((f) => (
+                <details>
+                  <summary>
+                    <span>{f.q}</span>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1C19" stroke-width="2" stroke-linecap="round"><path class="gg-plus-v" d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="bottomline" class="gg-band gg-bottom">
+        <div class="gg-stack">
+          <div class="gg-wrap gg-col gg-col--tight">
+            <span class="gg-kicker">{g.bottomLine.kicker}</span>
+            <h2 class="gg-bottom-h">{g.bottomLine.heading}</h2>
+          </div>
+          <div class="gg-media"><img class="gg-pimg" loading="lazy" decoding="async" src={g.top.image} alt={g.bottomLine.alt} width="1600" height="1200" /></div>
+          <div class="gg-wrap gg-col gg-col--loose">
+            <div class="gg-points">
+              {
+                g.bottomLine.points.map((pt) => (
+                  <div class="gg-point">
+                    <span class="gg-point-label">{pt.label}</span>
+                    <span class="gg-point-text">{pt.text}</span>
+                  </div>
+                ))
+              }
+            </div>
+            {g.bottomLine.body.map((p) => <p class="gg-pbody">{p}</p>)}
+            <div class="gg-offer">
+              <div class="gg-offer-title">{g.bottomLine.offer.title}</div>
+              <div class="gg-offer-sub">{g.bottomLine.offer.before}<b>{g.bottomLine.offer.code}</b>{g.bottomLine.offer.after}</div>
+            </div>
+            <div class="gg-btns"><a href={g.bottomLine.cta.href} class="gg-btn" {...ext}>{g.bottomLine.cta.label}</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gg-disclaimer">
+        <div class="gg-wrap"><p>{g.disclaimer}</p></div>
+      </section>
+    </article>
+
+    <div class="page">
+      <hr class="rule" />
+      <SiteFooter />
+    </div>
+
+    <div class="gg-sticky">
+      <div class="gg-sticky-in">
+        <div class="gg-sticky-text"><b>{g.sticky.brand}</b>{g.sticky.offer}<br /><span>{g.sticky.sub}</span></div>
+        <a href={g.sticky.cta.href} class="gg-btn gg-btn--sticky" {...ext}>{g.sticky.cta.label}</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .gg article {
+    font-family: Figtree, system-ui, sans-serif;
+    color: #2b2824;
+    background: #fff;
+  }
+  .gg article :is(h1, h2, h3) {
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    font-weight: 700;
+    color: #1e1c19;
+    letter-spacing: -0.005em;
+  }
+  .gg article a { color: #1f3a5c; }
+  .gg article a:hover { color: #142740; }
+  .gg article :focus-visible { outline-color: #1f3a5c; }
+
+  .gg-wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; width: 100%; }
+  .gg-media { max-width: 640px; margin: 0 auto; width: 100%; }
+  .gg-stack { display: flex; flex-direction: column; gap: 20px; }
+  .gg-row { display: flex; }
+  .gg-col { display: flex; flex-direction: column; gap: 14px; }
+  .gg-col--tight { gap: 8px; }
+  .gg-col--loose { gap: 16px; }
+
+  /* hero */
+  .gg-hero { padding: 28px 0 8px; }
+  .gg-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1f3a5c; }
+  .gg h1 { margin: 14px 0 16px; font-size: clamp(36px, 8.5vw, 54px); line-height: 1.04; }
+  .gg-byline { display: flex; gap: 12px; align-items: center; font-size: 15px; line-height: 1.45; color: #5f584f; }
+  .gg-avatar { width: 44px; height: 44px; border-radius: 50%; background: #e4dccf; flex: none; display: flex; align-items: center; justify-content: center; }
+  .gg-hero-media { margin-top: 24px; }
+  .gg-heroimg { width: 100%; height: auto; aspect-ratio: 1200 / 628; object-fit: cover; }
+  .gg-intro { margin: 16px 0 0; font-size: 18px; line-height: 1.65; }
+  .gg-intro:first-child { margin-top: 24px; }
+
+  /* at a glance */
+  .gg-quick { padding: 40px 0 48px; }
+  .gg-quick h2, .gg-faq h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.15; }
+  .gg-list { border-bottom: 1px solid #e4dccf; }
+  .gg article a.gg-qrow { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 0; border-top: 1px solid #e4dccf; text-decoration: none; color: #1e1c19; }
+  .gg article a.gg-qrow:hover { color: #1f3a5c; }
+  .gg-qrow svg { flex: none; }
+  .gg-num { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #1e1c19; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .gg-num--top { background: #1e1c19; color: #fff; }
+  .gg-qtext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .gg-qlabel { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1f3a5c; }
+  .gg-qname { font-size: 17px; font-weight: 600; }
+
+  /* picks */
+  .gg-band { background: #f6efe4; border-top: 4px solid #1e1c19; padding: 48px 0 56px; }
+  .gg-prod { padding: 56px 0; border-top: 1px solid #e4dccf; }
+  .gg-prod--first { border-top: none; }
+  .gg-prod--last { border-bottom: 1px solid #e4dccf; }
+  .gg-plabel { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #1f3a5c; color: #1f3a5c; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
+  .gg-plabel--top { background: #1e1c19; border-color: #1e1c19; color: #fff; }
+  .gg-pimg { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+  .gg-pimg--contain { object-fit: contain; }
+  .gg-pname { margin: 0; font-size: 30px; line-height: 1.1; }
+  .gg-meta { font-size: 15px; color: #5f584f; }
+  .gg-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gg-chip { display: inline-flex; align-items: center; border: 1px solid #cfc4b2; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+  .gg-pbody { margin: 0; font-size: 17px; line-height: 1.65; }
+  .gg-offer { background: #fff; border: 1px solid #e4dccf; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .gg-offer-title { font-weight: 700; font-size: 18px; color: #1e1c19; }
+  .gg-offer-sub { font-size: 15px; line-height: 1.5; color: #5f584f; }
+  .gg-offer-sub b { color: #1e1c19; }
+  .gg-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .gg a.gg-btn { flex: 1 1 220px; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 10px; background: #b5431c; color: #fff; font-family: Figtree, system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
+  .gg a.gg-btn:hover { color: #fff; filter: brightness(0.92); }
+  .gg-note { font-size: 14px; line-height: 1.5; color: #5f584f; }
+
+  /* faq */
+  .gg-faq { padding: 56px 0 0; }
+  .gg details { border-top: 1px solid #e4dccf; }
+  .gg summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 12px 0; font-size: 18px; font-weight: 700; color: #1e1c19; cursor: pointer; }
+  .gg summary::-webkit-details-marker { display: none; }
+  .gg summary svg { flex: none; }
+  .gg details[open] .gg-plus-v { display: none; }
+  .gg details p { margin: 0 0 18px; font-size: 17px; line-height: 1.65; }
+
+  /* bottom line */
+  .gg-bottom { margin-top: 56px; }
+  .gg-bottom-h { margin: 0; font-size: clamp(30px, 7vw, 40px); line-height: 1.08; }
+  .gg-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gg-point { background: #fff; border: 1px solid #e4dccf; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .gg-point-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f3a5c; }
+  .gg-point-text { font-size: 16px; font-weight: 700; color: #1e1c19; line-height: 1.3; }
+
+  .gg-disclaimer { padding: 48px 0 40px; }
+  .gg-disclaimer p { margin: 0; padding-top: 20px; border-top: 1px solid #e4dccf; font-size: 14px; line-height: 1.6; color: #5f584f; }
+
+  /* sticky offer bar */
+  .gg-sticky { position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid #e4dccf; box-shadow: 0 -4px 16px rgba(30, 28, 25, 0.08); font-family: Figtree, system-ui, sans-serif; }
+  .gg-sticky-in { max-width: 680px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .gg-sticky-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; color: #2b2824; }
+  .gg-sticky-text b { color: #1e1c19; }
+  .gg-sticky-text span { color: #5f584f; }
+  .gg a.gg-btn--sticky { flex: none; padding: 12px 22px; }
+
+  @media (min-width: 700px) {
+    .gg-pimg, .gg-heroimg { border-radius: 12px; }
+    .gg-pname { font-size: 34px; }
+  }
+</style>

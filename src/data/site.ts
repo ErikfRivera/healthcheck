@@ -96,7 +96,7 @@ export const scanPage = {
     prep: (noun: string) => `How do you prepare for ${noun}?`,
     accuracy: (noun: string) => `How accurate is ${noun}?`,
     results: (noun: string) => `How are the results of ${noun} reported?`,
-    stats: (noun: string) => `Key statistics on ${noun.replace(/^(a|an) /, '')} screening`,
+    stats: (noun: string) => `Key statistics on ${noun.replace(/^(a|an) /, '').replace(/ screening$/, '')} screening`,
     quotes: 'What the guidelines and experts say',
     cost: (noun: string) => `How much does ${noun} cost?`,
     faq: (noun: string) => `Common questions about ${noun}`,
@@ -132,6 +132,8 @@ export const scansIndex = {
   headline: 'Which preventive scan is right for you?',
   answer:
     'The preventive scan with the strongest evidence depends on your age, sex and risk factors, not on which scan sees the most. Guideline bodies recommend low-dose lung CT for heavy current and former smokers aged 50 to 80, bone density testing for women 65 and older, an abdominal aortic ultrasound for men 65 to 75 who have ever smoked, and a coronary calcium scan when a statin decision is uncertain. Whole-body MRI and multi-cancer blood tests are not recommended by any major guideline body for people without symptoms, although they are sold to them. The table compares all twelve.',
+  /** Heading over the comparison table, so the table is its own quotable section. */
+  tableHeading: 'How do the twelve preventive scans compare?',
   columns: ['Scan', 'Looks for', 'Radiation', 'Time', 'Guideline-backed for'],
   updatedLabel: 'Updated',
 } as const;

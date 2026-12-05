@@ -45,9 +45,9 @@ export const skinCancerScreening: Scan = {
   ],
 
   limits: [
-    'It does not diagnose. A visual exam, even with dermoscopy, has "modest sensitivity and specificity for detecting melanoma", and only a biopsy confirms cancer. [src:uspstf]',
-    'It has not been shown to save lives in a U.S. population. The Task Force found "inadequate evidence that screening for skin cancer through visual skin examination" reduces illness or death, and the German program that cut melanoma deaths by about half in one state offers "strong evidence, but not absolute proof". [src:katalinic2012]',
-    'It cannot see internal melanomas of the eye, mouth, nose or genital tract, which look different and are outside a skin exam. [src:acs-signs]',
+    'A skin cancer screening does not diagnose. A visual exam, even with dermoscopy, has "modest sensitivity and specificity for detecting melanoma", and only a biopsy confirms cancer. [src:uspstf]',
+    'Skin cancer screening has not been shown to save lives in a U.S. population. The Task Force found "inadequate evidence that screening for skin cancer through visual skin examination" reduces illness or death, and the German program that cut melanoma deaths by about half in one state offers "strong evidence, but not absolute proof". [src:katalinic2012]',
+    'A skin exam cannot see internal melanomas of the eye, mouth, nose or genital tract, which look different and are outside a skin exam. [src:acs-signs]',
     'Most melanomas are not caught at screening: "the majority of melanomas are detected either by the patient discovering the lesion and reporting it to their clinician or by the clinician finding it incidentally." [src:uspstf]',
     'False positives have a cost. Harms include "cosmetic harms (eg, scarring) from diagnostic workup, psychosocial harms (eg, worry) from the screening process, and overdiagnosis leading to overtreatment." At 80% specificity, dermoscopy modeling still produced 176 false positives per 1,000 lesions biopsied. [src:cochrane]',
     'Smartphone apps are not a substitute: the American Cancer Society notes "there are still concerns about their accuracy, and more research is needed". [src:acs-detection]',

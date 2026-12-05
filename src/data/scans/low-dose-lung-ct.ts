@@ -53,7 +53,7 @@ export const lowDoseLungCt: Scan = {
     'Most positives are not cancer. In NLST, 96.4% of positive low-dose CT screens were false positives, and even a positive under current Lung-RADS criteria is cancer only about one time in ten. [src:nlst]',
     'Normal does not mean cancer-free. False negatives occur, and an interval cancer can appear between annual scans. [src:radiologyinfo]',
     'Overdiagnosis. Modeling for the 2021 recommendation estimated that about 6% of screen-detected cancers would never have caused harm, yet are treated. [src:uspstf]',
-    'It does not help people who never smoked, who are outside the age range, or who could not or would not have surgery for an early cancer. [src:cleveland]',
+    'A low-dose lung CT does not help people who never smoked, who are outside the age range, or who could not or would not have surgery for an early cancer. [src:cleveland]',
     'Radiation is "small, but it’s not zero", and the harm accumulates over 20 or 30 annual scans. [src:cleveland]',
     'A low-dose CT is a screening protocol. It is not a substitute for a diagnostic chest CT in someone with a cough, weight loss or shortness of breath, who needs a full-dose study. [src:radiologyinfo]',
   ],

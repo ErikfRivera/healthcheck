@@ -65,7 +65,7 @@ export const heartAttackStatistics: StatsPage = {
         {
           id: 'ha-inc-002',
           value: '805,000',
-          text: 'Those 605,000 first and 200,000 recurrent attacks add up to about 805,000 heart attacks a year in the US, of which an estimated 170,000 are silent, meaning without significant symptoms, according to the American Heart Association’s tabulation of ARIC study data for 2005 to 2014. [src:aha2025]',
+          text: 'The 605,000 first and 200,000 recurrent heart attacks add up to about 805,000 heart attacks a year in the US, of which an estimated 170,000 are silent, meaning without significant symptoms, according to the American Heart Association’s tabulation of ARIC study data for 2005 to 2014. [src:aha2025]',
           facts: ['ha-inc-002'],
         },
         {
@@ -1027,7 +1027,7 @@ export const heartAttackStatistics: StatsPage = {
     },
     {
       q: 'Can a coronary calcium scan predict a heart attack?',
-      a: 'It predicts risk well. In MESA, men with a score of 0 had a 3.0% 10-year rate of heart attack, stroke and other hard events, and men with a score above 300 had 18.2%. [src:budoff2018] It cannot see soft plaque, and screening trials in men without symptoms have not shown fewer deaths. [src:dancavas2022]',
+      a: 'A coronary calcium scan predicts risk well. In MESA, men with a score of 0 had a 3.0% 10-year rate of heart attack, stroke and other hard events, and men with a score above 300 had 18.2%. [src:budoff2018] A calcium scan cannot see soft plaque, and screening trials in men without symptoms have not shown fewer deaths. [src:dancavas2022]',
       facts: ['ha-scan-006', 'ha-scan-004'],
     },
     {

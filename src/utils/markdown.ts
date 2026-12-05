@@ -305,6 +305,8 @@ export function renderScansIndexMarkdown(): string {
     '',
     scansIndex.answer,
     '',
+    `## ${scansIndex.tableHeading}`,
+    '',
     mdTable(
       scansIndex.columns,
       scans.map((s) => [

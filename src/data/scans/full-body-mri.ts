@@ -26,7 +26,7 @@ export const fullBodyMri: Scan = {
     'The American College of Radiology (2023) does not believe there is sufficient evidence to recommend total-body screening for people without symptoms, risk factors or family history; the Canadian Association of Radiologists (2025) formally opposes it. [src:acr]',
     'Whole-body screening protocols are non-contrast and "not optimized for any condition or anatomy, resulting in lower sensitivity and specificity" than a targeted MRI. They do not replace mammograms, colonoscopy or lung screening. [src:car]',
     'No radiation and, in the major U.S. consumer protocols, no gadolinium. People with non-MRI-conditional pacemakers, some aneurysm clips or metal fragments cannot be scanned. [src:cleveland]',
-    'It is most defensible for people with hereditary cancer syndromes such as Li-Fraumeni, where annual whole-body MRI is part of established surveillance. [src:cleveland]',
+    'A full-body MRI is most defensible for people with hereditary cancer syndromes such as Li-Fraumeni, where annual whole-body MRI is part of established surveillance. [src:cleveland]',
     'Published U.S. prices run from $499 for a 22-minute scan to $3,999 for the most extensive packages; insurance rarely covers it. [src:prenuvo-pricing]',
   ],
 

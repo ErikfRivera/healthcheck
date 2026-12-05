@@ -10,13 +10,15 @@ interface Props {
   mdPath?: string;
   /** Site-relative path to the social share image. */
   ogImage?: string;
+  /** What the share image shows, for og:image:alt. */
+  ogImageAlt?: string;
   /** ISO date of the last substantive update, for article:modified_time. */
   modified?: string;
   /** Keep the page out of search results (design previews). */
   noindex?: boolean;
 }
 
-const { title, description, mdPath, ogImage = '/og.png', modified, noindex = false } = Astro.props;
+const { title, description, mdPath, ogImage = '/og.png', ogImageAlt, modified, noindex = false } = Astro.props;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 ---
 
@@ -46,10 +48,12 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
     {mdPath && <link rel="alternate" type="text/markdown" href={mdPath} title="Markdown version" />}
 

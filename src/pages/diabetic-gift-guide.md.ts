@@ -1,0 +1,8 @@
+import type { APIRoute } from 'astro';
+import { renderGiftGuideMarkdown } from '../utils/guideMarkdown';
+
+/** Markdown twin of /diabetic-gift-guide/. */
+export const GET: APIRoute = ({ site }) =>
+  new Response(renderGiftGuideMarkdown(site), {
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
+  });

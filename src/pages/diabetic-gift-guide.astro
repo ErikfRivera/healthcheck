@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
+import { siteSummary } from '../utils/markdown';
 import { diabeticGiftGuide as g } from '../data/guides/diabetic-gift-guide';
 
 const url = new URL(`/${g.slug}/`, Astro.site).href;
@@ -16,17 +17,19 @@ const abs = (path: string) => new URL(path, Astro.site).href;
 const items = [g.top, ...g.picks];
 const ext = { target: '_blank', rel: 'noopener' };
 
+const mdPath = `/${g.slug}.md`;
 const origin = abs('/');
 const orgId = `${origin}#organization`;
 const siteId = `${origin}#website`;
 const pageId = `${url}#webpage`;
+const shareImage = { '@type': 'ImageObject', '@id': `${url}#shareimage`, url: abs(g.og.image), width: 1200, height: 630, caption: g.og.alt };
 const heroImage = { '@type': 'ImageObject', '@id': `${url}#primaryimage`, url: abs(g.hero.image), width: 2400, height: 1256, caption: g.hero.alt };
 
 // Organization and WebSite share their @ids with the homepage graph.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': orgId, name: site.name, url: origin, logo: { '@type': 'ImageObject', url: abs('/logo.svg') } },
+    { '@type': 'Organization', '@id': orgId, name: site.name, url: origin, logo: { '@type': 'ImageObject', url: abs('/logo.svg') }, description: siteSummary },
     { '@type': 'WebSite', '@id': siteId, name: site.name, url: origin, publisher: { '@id': orgId } },
     {
       '@type': 'WebPage',
@@ -39,15 +42,20 @@ const jsonLd = {
       primaryImageOfPage: { '@id': heroImage['@id'] },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: { '@id': `${url}#article` },
+      datePublished: g.updated,
       dateModified: g.updated,
+      encoding: { '@type': 'MediaObject', contentUrl: abs(mdPath), encodingFormat: 'text/markdown' },
     },
     heroImage,
+    shareImage,
     {
       '@type': 'Article',
       '@id': `${url}#article`,
+      url,
       headline: g.title,
       description: g.metaDescription,
-      image: { '@id': heroImage['@id'] },
+      image: [{ '@id': heroImage['@id'] }, { '@id': shareImage['@id'] }],
+      thumbnailUrl: abs(g.og.image),
       datePublished: g.updated,
       dateModified: g.updated,
       inLanguage: 'en-US',
@@ -101,7 +109,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={`${g.title} — ${site.name}`} description={g.metaDescription} ogImage={g.hero.image} modified={g.updated}>
+<Base title={`${g.title} — ${site.name}`} description={g.metaDescription} mdPath={mdPath} ogImage={g.og.image} ogImageAlt={g.og.alt} modified={g.updated}>
   <Fragment slot="head">
     <link
       rel="stylesheet"

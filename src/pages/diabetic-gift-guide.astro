@@ -77,8 +77,8 @@ const jsonLd = {
           image: abs(p.image),
           brand: { '@type': 'Brand', name: p.brand },
           url: p.cta.href,
-          ...('rating' in p && {
-            aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating.value, bestRating: 5, reviewCount: p.rating.count },
+          ...(i === 0 && {
+            aggregateRating: { '@type': 'AggregateRating', ratingValue: g.top.rating.value, bestRating: 5, reviewCount: g.top.rating.count },
           }),
         },
       })),

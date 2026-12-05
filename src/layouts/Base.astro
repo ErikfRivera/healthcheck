@@ -18,7 +18,9 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, mdPath, ogImage = '/og.png', ogImageAlt, modified, noindex = false } = Astro.props;
+const { title, description, mdPath, ogImage = '/og.png', modified, noindex = false } = Astro.props;
+/* The default share image has its own description; a page that sets its own image sets its own alt. */
+const ogImageAlt = Astro.props.ogImageAlt ?? (ogImage === '/og.png' ? site.shareImageAlt : undefined);
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 ---
 
@@ -37,6 +39,10 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
       content={noindex ? 'noindex,nofollow' : 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1'}
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* PNG fallbacks: Google's search favicon wants a multiple of 48px; iOS ignores SVG. */}
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:type" content={modified ? 'article' : 'website'} />
@@ -48,6 +54,7 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
     {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

@@ -18,7 +18,7 @@ const RESERVED = [
   /^\/scans(\/|$)/,
   /^\/archive$/,
   /^\/(robots\.txt|llms\.txt|index\.md|index\.html\.md|sitemap[^/]*\.xml)$/,
-  /^\/(favicon\.svg|og\.png)$/,
+  /^\/(favicon\.svg|favicon-48\.png|apple-touch-icon\.png|icon-(192|512)\.png|site\.webmanifest|og\.png)$/,
 ];
 
 export async function getLegacyEntries(): Promise<LegacyEntry[]> {

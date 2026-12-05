@@ -17,6 +17,9 @@ export const site = {
   showPricing: false,
   /** Show the four headline statistics. Off until they are real (see `stats`). */
   showStats: false,
+  /** What the default share image (public/og.png) shows, for og:image:alt. */
+  shareImageAlt:
+    'HealthCheck. Independent research for every health purchase. Diabetes, heart health, cancer screening, foot neuropathy, back pain and joint pain.',
 } as const;
 
 /** Root-relative anchors so the nav works from subpages too. */

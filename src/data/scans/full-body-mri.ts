@@ -7,6 +7,7 @@ export const fullBodyMri: Scan = {
   noun: 'a full-body MRI',
   aka: [
     'whole-body MRI',
+    'full-body MRI scan',
     'total body MRI screening',
     'preventive MRI scan',
     'head-to-pelvis MRI',
@@ -16,8 +17,8 @@ export const fullBodyMri: Scan = {
   avg: '$3,200',
   copy: 'A non-contrast, radiation-free MRI survey from head to upper thighs that looks for unsuspected tumors, aneurysms and organ disease. Finds something in about 95% of people and a confirmed cancer in about 1%. Not recommended by the ACR for people without symptoms or risk factors.',
   metaDescription:
-    'Full-body MRI: what it finds and misses, ACR and CAR positions, incidental-finding and cancer rates from 6,214 scans, contraindications, time and prices.',
-  updated: '2026-11-06',
+    'A full-body MRI finds an abnormality in 95% of healthy adults and a confirmed cancer in about 1%. What it detects and misses, who it suits, and 2026 prices.',
+  updated: '2026-12-05',
 
   answer:
     'A full-body MRI is a non-contrast, radiation-free MRI survey that images multiple body regions, typically from the top of the head to the upper thighs, in one 45 to 90 minute session to look for unsuspected disease in a person with no symptoms. Pooled studies of 6,214 asymptomatic adults found an abnormality in 95%, a finding needing follow-up in 30%, and a confirmed cancer in 1.1%. No professional body recommends it for people without symptoms, risk factors or a hereditary cancer syndrome; the American College of Radiology says there is "no documented evidence that total body screening is cost-efficient or effective in prolonging life".',
@@ -27,12 +28,12 @@ export const fullBodyMri: Scan = {
     'Whole-body screening protocols are non-contrast and "not optimized for any condition or anatomy, resulting in lower sensitivity and specificity" than a targeted MRI. They do not replace mammograms, colonoscopy or lung screening. [src:car]',
     'No radiation and, in the major U.S. consumer protocols, no gadolinium. People with non-MRI-conditional pacemakers, some aneurysm clips or metal fragments cannot be scanned. [src:cleveland]',
     'A full-body MRI is most defensible for people with hereditary cancer syndromes such as Li-Fraumeni, where annual whole-body MRI is part of established surveillance. [src:cleveland]',
-    'Published U.S. prices run from $499 for a 22-minute scan to $3,999 for the most extensive packages; insurance rarely covers it. [src:prenuvo-pricing]',
+    'Published U.S. prices in December 2026 run from $899 for the shortest scans to $4,499 for the most extensive package; insurance rarely covers it. [src:ezra] [src:prenuvo-pricing]',
   ],
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: '$499 to $3,999 in 2026 list prices at Prenuvo, Ezra and SimonMed; rarely covered by insurance [src:prenuvo-pricing] [src:cleveland]',
+    cost: '$899 to $4,499 in December 2026 published prices at Prenuvo, Ezra and SimonMed; rarely covered by insurance [src:prenuvo-pricing] [src:ezra] [src:simonmed] [src:cleveland]',
     duration: '22 to 75 minutes in the scanner depending on protocol; about 1 to 1.5 hours on site [src:cleveland]',
     radiation: 'None [src:cleveland]',
     contrast: 'None in the main U.S. screening protocols [src:prenuvo-faq]',
@@ -52,7 +53,7 @@ export const fullBodyMri: Scan = {
   limits: [
     'Small and early lesions. "Some cancers and other diseases aren’t reliably detected on MRI," and "A normal scan doesn’t guarantee perfect health." [src:cleveland]',
     'Skin, breast, colon and lung. The largest vendor itself states the scan cannot detect skin cancers or very small lesions, that tiny colon polyps and early breast changes are conditions "whole body MRI cannot reliably identify", and that it does not substitute for mammograms or colonoscopy. [src:prenuvo-blog]',
-    'Whatever the protocol leaves out. Cheaper tiers exclude the chest, lungs, heart, breasts and bowel, or the arms and legs; one focused scan "does not evaluate for aneurysms". Read the body-region list before booking. [src:ezra]',
+    'Whatever the protocol leaves out. Cheaper tiers exclude the chest, lungs, heart, breasts and bowel, or the arms and legs. [src:ezra] The footnote to one focused scan reads "Arms, spine, and aneurysm assessment not included." Read the body-region list before booking. [src:prenuvo-pricing]',
     'Specificity. A screening whole-body MRI "is non-contrast, generalized, and not optimized for any condition or anatomy, resulting in lower sensitivity and specificity" than a targeted diagnostic MRI. [src:car]',
     'Heart arteries. A screening MRI "does not diagnose heart disease or identify blocked arteries"; coronary disease needs a calcium score or CT angiogram. [src:prenuvo-pricing]',
     'Proof of benefit. No randomized trial exists, no mortality data exist, and no study has verified negative scans beyond five years. [src:tfp]',
@@ -127,22 +128,23 @@ export const fullBodyMri: Scan = {
     { text: 'Screening WB-MRI adds cost, anxiety, unnecessary appointments and in some cases, unnecessary biopsies and morbidity.', speaker: 'Brian Dontchos, MD', role: 'associate professor of radiology, University of Washington, in RSNA News', sourceId: 'rsna' },
     { text: 'Very, very, very, very, very few people should get a whole-body MRI for part of clinical care, in my opinion.', speaker: 'Matthew S. Davenport, MD', role: 'professor of radiology and urology, University of Michigan, in WebMD', sourceId: 'webmd' },
   ],
-  cost: 'Full-body MRI is self-pay almost everywhere; Cleveland Clinic notes insurers "rarely cover full-body MRIs in healthy people" and puts the typical cost at "$2,500 or more". [src:cleveland] Published 2026 list prices: Prenuvo charges $1,199 for a 25-minute focused scan, $2,499 for its 50-minute whole-body scan and $3,999 for a 65-minute enhanced package; Ezra, now part of Function Health, lists $999 for a 22-minute head, neck, abdomen and pelvis scan and $1,699 with spine, and launched a $499 members-only 22-minute scan in May 2025; SimonMed lists $999 for a chest-abdomen-pelvis core scan rising to $2,499 with head, neck and spine. [src:prenuvo-pricing] Prices differ because body coverage differs, so compare the region list, not just the number. HSA and FSA eligibility depends on the plan administrator. [src:prenuvo-faq]',
+  cost: 'Full-body MRI is self-pay almost everywhere; Cleveland Clinic notes insurers "rarely cover full-body MRIs in healthy people" and puts the typical cost at "$2,500 or more". [src:cleveland] Published prices checked in December 2026: Prenuvo lists $1,199 for a 30-minute focused scan, $2,499 for its 50-minute whole-body scan and $4,499 for a 65-minute enhanced screening that adds lab tests, and was discounting them to $959, $1,999 and $3,199. [src:prenuvo-pricing] Ezra, now part of Function Health, lists $999 for a 22-minute head, neck, abdomen and pelvis scan ($899 for Function members), $1,699 with spine, and $3,999 for a two-session package that adds hip, knee and head-and-neck artery imaging; the $499 members-only scan it launched in May 2025 is no longer on its price list. [src:ezra] SimonMed lists $999 for a chest-abdomen-pelvis core scan, rising to $2,499 with head, neck and spine, with introductory offers of $899 and $2,199. [src:simonmed] Prices differ because body coverage differs, so compare the region list, not just the number. HSA and FSA eligibility depends on the plan administrator. [src:prenuvo-faq]',
   faqs: [
     { q: 'Is a full-body MRI worth it?', a: 'For most healthy adults the evidence says not yet: 95% of people scanned learn of an abnormality, 30% need more tests, about 1% have cancer, and no study shows the scan lengthens life. It is reasonable for people with hereditary cancer syndromes or a physician-directed reason. The American College of Radiology and Canadian Association of Radiologists do not recommend it for people without symptoms or risk factors. [src:zugni2020]' },
     { q: 'What can a full-body MRI detect?', a: 'Tumors and cysts in the brain, thyroid, liver, pancreas, kidneys, adrenals, prostate, uterus and ovaries; brain aneurysms and silent strokes; fatty liver and gallstones; spine and joint degeneration; and bone marrow or lymph node abnormalities. It is weak on lung nodules, skin, breast and colon. [src:cleveland]' },
     { q: 'Does a full-body MRI use contrast or radiation?', a: 'No radiation, and no contrast in the main U.S. screening protocols. MRI uses magnets and radio waves. Skipping gadolinium avoids its small risks but also reduces the scan’s ability to characterize masses, which is one reason suspicious findings often need a follow-up contrast scan. [src:prenuvo-faq]' },
     { q: 'How often does a full-body MRI find cancer?', a: 'About 1 in 100. Pooled data from 6,214 asymptomatic adults found confirmed cancer in 1.1%, with cancer suspected in 1.8%. Vendor data from a single site report 2.2%. The most common cancers found were kidney, prostate, lung and thyroid, several of which are prone to overdiagnosis. [src:zugni2020]' },
-    { q: 'What happens if the scan finds something?', a: 'Usually a watch-and-wait or a targeted follow-up. Findings are graded on a scale such as ONCO-RADS; category 2 findings had a 0.1% cancer rate and category 4 findings 42.9% in one cohort. About 30% of people are sent for more imaging, and in population studies only 20% of "potentially serious" findings proved serious. [src:hu2024]' },
+    { q: 'What happens if a full-body MRI finds something?', a: 'Usually a watch-and-wait or a targeted follow-up. Findings are graded on a scale such as ONCO-RADS; category 2 findings had a 0.1% cancer rate and category 4 findings 42.9% in one cohort. About 30% of people are sent for more imaging, and in population studies only 20% of "potentially serious" findings proved serious. [src:hu2024]' },
     { q: 'Can a full-body MRI replace a mammogram or colonoscopy?', a: 'No. The largest provider states its scan "does not substitute for routine, guideline-recommended screenings such as mammograms for breast cancer or colonoscopies for colon cancer", and that it cannot reliably identify tiny colon polyps or early breast changes. It also does not replace low-dose lung CT in smokers. [src:prenuvo-blog]' },
     { q: 'How long does a full-body MRI take?', a: 'Between 22 and 75 minutes in the scanner depending on how many regions are covered, and about 1 to 1.5 hours on site. The 22-minute scans cover head, neck, abdomen and pelvis; the longest add brain, spine and whole-body diffusion sequences. [src:ezra]' },
     { q: 'Can I get a full-body MRI with a pacemaker?', a: 'Not at the major screening providers, which decline pacemakers. MRI-conditional pacemakers have been available since 2011, but scanning a non-conditional device requires medical necessity and a cardiology and radiology team, which elective screening does not have. [src:prenuvo-faq]' },
+    { q: 'How much does a full-body MRI cost?', a: 'Published U.S. prices in December 2026 run from $899 to $4,499, depending on how much of the body is scanned. Ezra lists a 22-minute head, neck, abdomen and pelvis scan at $999, Prenuvo lists its 50-minute whole-body scan at $2,499 (discounted to $1,999 when checked), and SimonMed lists $999 to $2,499. Insurance rarely pays. [src:ezra] [src:prenuvo-pricing] [src:simonmed]' },
     { q: 'Is a full-body MRI covered by insurance?', a: 'Almost never for healthy people. Prenuvo states it is not covered "at this time", and Cleveland Clinic says insurers rarely cover it. Some plans allow HSA or FSA funds. A diagnostic MRI ordered for symptoms is a different, insured scenario. [src:cleveland]' },
     { q: 'Who should get a full-body MRI?', a: 'People with hereditary cancer syndromes such as Li-Fraumeni, constitutional mismatch repair deficiency, von Hippel-Lindau or neurofibromatosis type 1, as part of specialist surveillance; and people monitoring advanced cancer in bone. "It’s most useful in select high-risk groups, like with strong cancer syndromes or family histories." [src:cleveland]' },
     { q: 'How often should you get a full-body MRI?', a: 'No guideline sets an interval because none recommends the test for asymptomatic people. Providers sell annual memberships but defer to your doctor. Hereditary-syndrome surveillance protocols typically use yearly scans. [src:prenuvo-faq]' },
     { q: 'What are the risks of a full-body MRI?', a: 'Not the scan itself, which is radiation-free and safe for most people, but what follows: anxiety from incidental findings, further imaging and biopsies that mostly find nothing, overdiagnosis of indolent cancers, false reassurance from a normal scan, and cost. Participants in one population study ran 11.6% higher outpatient costs over the next two years. [src:schmidt2022]' },
   ],
-  related: ['brain-mri', 'low-dose-lung-ct', 'multi-cancer-blood-test'],
+  related: ['brain-mri', 'low-dose-lung-ct', 'multi-cancer-blood-test', 'coronary-calcium-ct'],
   sources: [
     { id: 'acr', title: 'ACR Statement on Screening Total Body MRI', publisher: 'American College of Radiology', url: 'https://www.acr.org/News-and-Publications/Media-Center/2023/ACR-Statement-on-Screening-Total-Body-MRI', date: '2023-04-17' },
     { id: 'car', title: 'Whole-Body MRI Screening in Asymptomatic Individuals: Policy Statement', publisher: 'Canadian Association of Radiologists', url: 'https://car.ca/wp-content/uploads/2025/09/CAR-Policy-Statement-Whole-Body-MRI-Screening-in-Asymptomatic-Individuals.pdf', date: '2025-06' },
@@ -165,6 +167,7 @@ export const fullBodyMri: Scan = {
     { id: 'prenuvo-clinical', title: 'Clinical mission and research', publisher: 'Prenuvo', url: 'https://prenuvo.com/clinical-mission', date: '2026' },
     { id: 'prenuvo-polaris', title: 'Prenuvo’s Polaris Study Reveals Whole-Body MRI Can Identify Cancers Overlooked by Standard Screening (press release)', publisher: 'Prenuvo via Healthcare Dive', url: 'https://www.healthcaredive.com/press-release/20250528-prenuvos-polaris-study-reveals-whole-body-mri-can-identify-cancers-overloo-1/', date: '2025-05-29' },
     { id: 'ezra', title: 'Ezra pricing', publisher: 'Ezra, a Function Health company', url: 'https://ezra.com/pricing', date: '2026' },
+    { id: 'simonmed', title: 'Whole Body MRI', publisher: 'SimonMed Imaging', url: 'https://simonmed.com/longevity/whole-body-mri/', date: '2026' },
   ],
   schema: {
     type: 'ImagingTest',

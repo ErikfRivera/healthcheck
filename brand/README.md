@@ -33,8 +33,8 @@ Rules:
 | File | Size | Notes |
 | --- | --- | --- |
 | `facebook-profile-1080.png` | 1080 × 1080 | The crimson stacked lockup. Facebook shows it as a circle; the lockup sits inside it. |
-| `facebook-cover-1640x856.png` | 1640 × 856 | Facebook's recommended size. Desktop crops to the middle 1640 × 624 and mobile crops the sides; all text sits inside both. |
-| `facebook-cover-reviews-1640x856.png` | 1640 × 856 | Reviews-hub cover: headline plus review thumbnails by condition. Same safe areas as above. |
+| `facebook-cover-1640x856.png` | 1640 × 856 | Earlier cover, in the old Archivo design; superseded. Facebook's recommended size. Desktop crops to the middle 1640 × 624 and mobile crops the sides; all text sits inside both. |
+| `facebook-cover-reviews-1640x856.png` | 1640 × 856 | **Current cover.** Editorial design: the hub headline and six conditions in their tints and line icons, on linen. Same safe areas as above. |
 | `facebook-page-preview.png` | — | How the two look together on a desktop page. Not for upload. |
 | `facebook-page-preview-reviews.png` | — | The same, with the reviews cover. Not for upload. |
 
@@ -46,4 +46,4 @@ License). It needs two static instances of the variable font, 600 at the
 display optical size for the wordmark and 800 at text size for the favicon;
 the commands are in the script's header.
 
-The reviews cover is `tools/facebook-cover-reviews.html`, rendered at 1640 × 856. Put Archivo 400 and 800 TTFs (Google Fonts) in `tools/font/` first; they are not committed.
+The reviews cover is `tools/facebook-cover-reviews.html`, rendered at 1640 × 856 in a browser (it loads Source Serif 4 and Inter from Google Fonts). Its icon paths and tones are copied from `src/data/reviews/icons.ts`; update both together.

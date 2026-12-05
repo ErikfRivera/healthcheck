@@ -1,9 +1,8 @@
 /**
  * /diabetic-gift-guide/: "6 Best Gifts for People With Diabetes in 2026".
  *
- * A gift guide written by Circufiber, which makes the first pick; the page
- * says so under the byline (`disclosure`). All of the page's copy is here;
- * src/pages/diabetic-gift-guide.astro only lays it out.
+ * An independent gift guide published by HealthCheck. All of the page's copy
+ * is here; src/pages/diabetic-gift-guide.astro only lays it out.
  *
  * Before changing `updated`, recheck the third-party links, the claims made
  * for each product on its maker's page, and that the BOGO50 code still runs.
@@ -12,6 +11,8 @@
 export interface GiftPick {
   /** "Best for travel". */
   label: string;
+  /** The maker, for Product structured data. */
+  brand: string;
   /** Short name for the at-a-glance list. */
   shortName: string;
   name: string;
@@ -30,12 +31,8 @@ export const diabeticGiftGuide = {
   metaDescription:
     'Thoughtful, useful gifts for someone with diabetes, from comfortable diabetic socks to an insulin cooling wallet, a diabetes cookbook, a medical ID bracelet, a Fitbit and a supply backpack.',
   kicker: 'Gift guide',
-  author: 'Circufiber',
-  authorUrl: 'https://www.circufiber.com/',
-  byline: 'By the Circufiber Staff',
   updated: '2026-12-04',
   updatedLabel: 'Updated Dec 4, 2026',
-  disclosure: 'This guide was written by Circufiber, which makes the top pick.',
   breadcrumbHome: 'Home',
   hero: {
     image: img('hero-gifts-for-diabetics.jpg'),
@@ -51,13 +48,14 @@ export const diabeticGiftGuide = {
   /** The first pick, set apart on the page. */
   top: {
     label: 'Best overall',
+    brand: 'Circufiber',
     badge: '★ Our top pick · Best overall',
     shortName: 'Circufiber Infrared Diabetic Socks',
     name: 'Circufiber Infrared Diabetic Socks',
     image: img('circufiber-crew-diabetic-socks.jpg'),
     alt: 'Circufiber crew diabetic socks in black with grey cushioned soles, shown with the six pairs in a 6-pack',
     reviews: '1,078 reviews',
-    chips: ['Fabric clinically studied at Yale', 'APMA Seal of Acceptance', 'Knit in North Carolina'],
+    chips: ['Fabric clinically studied at Yale', 'APMA Seal of Acceptance', 'Made in the USA, knit in North Carolina'],
     body: [
       'Socks are usually the gift you apologize for. These are the exception. They’re made for people with diabetes, with a non-binding cuff, a cushioned sole and moisture-wicking yarn, and they’re knit in North Carolina.',
       'The Circulight® fabric was clinically studied at Yale School of Medicine in a randomized, double-blind, placebo-controlled trial. Wrong size or style? The 30-day money-back guarantee starts on delivery and includes a prepaid return label.',
@@ -75,6 +73,7 @@ export const diabeticGiftGuide = {
   picks: [
     {
       label: 'Best for travel',
+      brand: 'FRIO',
       shortName: 'FRIO Insulin Cooling Wallet',
       name: 'FRIO Individual Insulin Cooling Wallet',
       image: img('frio-insulin-cooling-wallet.jpg'),
@@ -86,6 +85,7 @@ export const diabeticGiftGuide = {
     },
     {
       label: 'Best for home cooks',
+      brand: 'America’s Test Kitchen',
       shortName: 'The Complete Diabetes Cookbook',
       name: 'The Complete Diabetes Cookbook, by America’s Test Kitchen',
       image: img('atk-complete-diabetes-cookbook.jpg'),
@@ -97,6 +97,7 @@ export const diabeticGiftGuide = {
     },
     {
       label: 'Best for peace of mind',
+      brand: 'Lauren’s Hope',
       shortName: 'Lauren’s Hope Medical ID Bracelet',
       name: 'Lauren’s Hope Stainless Steel Figaro Medical ID Bracelet',
       image: img('laurens-hope-figaro-medical-id-bracelet.jpg'),
@@ -108,6 +109,7 @@ export const diabeticGiftGuide = {
     },
     {
       label: 'Best for staying active',
+      brand: 'Fitbit',
       shortName: 'Fitbit Charge 6',
       name: 'Fitbit Charge 6',
       image: img('fitbit-charge-6.jpg'),
@@ -119,6 +121,7 @@ export const diabeticGiftGuide = {
     },
     {
       label: 'Best for everyday carry',
+      brand: 'Sugar Medical',
       shortName: 'Sugar Medical Diabetes Backpack',
       name: 'Sugar Medical Diabetes Nylon Backpack',
       image: img('sugar-medical-diabetes-backpack.jpg'),

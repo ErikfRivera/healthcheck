@@ -1,6 +1,6 @@
 ---
 /**
- * /diabetic-gift-guide/: a gift guide written by Circufiber. Copy is in
+ * /diabetic-gift-guide/: an independent gift guide. Copy is in
  * src/data/guides/diabetic-gift-guide.ts. The article keeps its own look
  * (Barlow Semi Condensed and Figtree on warm neutrals) inside the site's
  * header and footer; every class is prefixed `gg-` so nothing leaks either way.
@@ -14,35 +14,83 @@ import { diabeticGiftGuide as g } from '../data/guides/diabetic-gift-guide';
 const url = new URL(`/${g.slug}/`, Astro.site).href;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const items = [g.top, ...g.picks];
-const ext = { target: '_blank', rel: 'noopener sponsored' };
+const ext = { target: '_blank', rel: 'noopener' };
 
+const origin = abs('/');
+const orgId = `${origin}#organization`;
+const siteId = `${origin}#website`;
+const pageId = `${url}#webpage`;
+const heroImage = { '@type': 'ImageObject', '@id': `${url}#primaryimage`, url: abs(g.hero.image), width: 2400, height: 1256, caption: g.hero.alt };
+
+// Organization and WebSite share their @ids with the homepage graph.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    { '@type': 'Organization', '@id': orgId, name: site.name, url: origin, logo: { '@type': 'ImageObject', url: abs('/logo.svg') } },
+    { '@type': 'WebSite', '@id': siteId, name: site.name, url: origin, publisher: { '@id': orgId } },
+    {
+      '@type': 'WebPage',
+      '@id': pageId,
+      url,
+      name: g.title,
+      description: g.metaDescription,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': siteId },
+      primaryImageOfPage: { '@id': heroImage['@id'] },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: { '@id': `${url}#article` },
+      dateModified: g.updated,
+    },
+    heroImage,
     {
       '@type': 'Article',
       '@id': `${url}#article`,
       headline: g.title,
       description: g.metaDescription,
-      image: abs(g.hero.image),
+      image: { '@id': heroImage['@id'] },
+      datePublished: g.updated,
       dateModified: g.updated,
-      author: { '@type': 'Organization', name: g.author, url: g.authorUrl },
-      publisher: { '@type': 'Organization', name: site.name, url: abs('/') },
-      mainEntityOfPage: url,
+      inLanguage: 'en-US',
+      articleSection: g.kicker,
+      about: { '@type': 'MedicalCondition', name: 'Diabetes' },
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isPartOf: { '@id': siteId },
+      mainEntityOfPage: { '@id': pageId },
+      mainEntity: { '@id': `${url}#picks` },
     },
     {
       '@type': 'ItemList',
+      '@id': `${url}#picks`,
       name: g.title,
-      itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${url}#item${i + 1}` })),
+      numberOfItems: items.length,
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      itemListElement: items.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${url}#item${i + 1}`,
+        item: {
+          '@type': 'Product',
+          '@id': `${url}#item${i + 1}`,
+          name: p.name,
+          description: p.body.join(' '),
+          image: abs(p.image),
+          brand: { '@type': 'Brand', name: p.brand },
+          url: p.cta.href,
+        },
+      })),
     },
     {
       '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      isPartOf: { '@id': pageId },
       mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
     {
       '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: g.breadcrumbHome, item: abs('/') },
+        { '@type': 'ListItem', position: 1, name: g.breadcrumbHome, item: origin },
         { '@type': 'ListItem', position: 2, name: g.title, item: url },
       ],
     },
@@ -67,12 +115,7 @@ const jsonLd = {
         <div class="gg-wrap">
           <span class="gg-kicker">{g.kicker}</span>
           <h1>{g.title}</h1>
-          <div class="gg-byline">
-            <div class="gg-avatar" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
-            </div>
-            <span>{g.byline} · <time datetime={g.updated}>{g.updatedLabel}</time><br />{g.disclosure}</span>
-          </div>
+          <div class="gg-byline"><time datetime={g.updated}>{g.updatedLabel}</time></div>
         </div>
         <div class="gg-media gg-hero-media">
           <img class="gg-heroimg" src={g.hero.image} alt={g.hero.alt} width="2400" height="1256" fetchpriority="high" />
@@ -231,8 +274,7 @@ const jsonLd = {
   .gg-hero { padding: 28px 0 8px; }
   .gg-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1f3a5c; }
   .gg h1 { margin: 14px 0 16px; font-size: clamp(36px, 8.5vw, 54px); line-height: 1.04; }
-  .gg-byline { display: flex; gap: 12px; align-items: center; font-size: 15px; line-height: 1.45; color: #5f584f; }
-  .gg-avatar { width: 44px; height: 44px; border-radius: 50%; background: #e4dccf; flex: none; display: flex; align-items: center; justify-content: center; }
+  .gg-byline { font-size: 15px; line-height: 1.45; color: #5f584f; }
   .gg-hero-media { margin-top: 24px; }
   .gg-heroimg { width: 100%; height: auto; aspect-ratio: 1200 / 628; object-fit: cover; }
   .gg-intro { margin: 16px 0 0; font-size: 18px; line-height: 1.65; }

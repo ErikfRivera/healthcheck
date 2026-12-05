@@ -8,6 +8,7 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
+import PageToc from '../components/PageToc.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site, navCopy } from '../data/site';
 import { trustPages, trustCopy, trustPath, type TrustPage } from '../data/trust';
@@ -71,6 +72,9 @@ const graph = {
         <p class="doc-meta tnum">{trustCopy.updatedLabel} <time datetime={page.updated}>{updatedLabel}</time></p>
         <p class="doc-answer" set:html={inlineHtml(page.deck)} />
 
+        {/* Long policies get jump links; a short page reads faster without them. */}
+        {page.sections.length >= 6 && <PageToc items={page.sections.map((s) => ({ id: s.id, label: s.heading }))} />}
+
         {
           page.sections.map((s) => (
             <section class="sec" id={s.id}>
@@ -112,9 +116,9 @@ const graph = {
       </article>
 
       <hr class="rule" />
-      <SiteFooter />
     </div>
   </main>
+  <SiteFooter />
 </Base>
 
 <style>

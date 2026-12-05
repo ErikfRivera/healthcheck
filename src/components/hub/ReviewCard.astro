@@ -10,8 +10,11 @@ import type { Card } from '../../data/reviews/catalog';
 interface Props {
   c: Card;
   size?: 'lead' | 'row' | 'side';
+  /** Heading level for the title: 2 where no H2 sits above the card. */
+  level?: 2 | 3;
 }
-const { c, size = 'row' } = Astro.props;
+const { c, size = 'row', level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
 const Tag = c.href ? 'a' : 'div';
 ---
 
@@ -27,7 +30,7 @@ const Tag = c.href ? 'a' : 'div';
   </Tag>
   <div class="rc-body">
     <p class="rc-cat">{c.corner} · {c.kicker}</p>
-    <h3 class="rc-title">{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
+    <Heading class="rc-title">{c.href ? <a href={c.href}>{c.title}</a> : c.title}</Heading>
     <p class="rc-dek">{c.dek}</p>
     {
       c.review.kind === 'reviewed' ? (

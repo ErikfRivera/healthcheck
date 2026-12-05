@@ -69,7 +69,12 @@ export { scans } from './scans';
  * templated on each scan's `noun` ("a DEXA scan") so every H2 names the
  * entity and matches how people actually ask.
  */
+/** The jump-link list near the top of long pages (PageToc.astro). */
+export const pageToc = { label: 'On this page' };
+
 export const scanPage = {
+  /** The <title>: short enough (under 60 characters for every scan) to show whole in results. */
+  docTitle: (title: string) => `${title}: what it detects, accuracy and cost`,
   kicker: 'Preventive scan',
   breadcrumb: { home: 'Home', scans: 'Scans' },
   alsoCalled: 'Also called',

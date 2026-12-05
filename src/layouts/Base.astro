@@ -20,6 +20,36 @@ interface Props {
 
 const { title, description, mdPath, ogImage = '/og.png', ogImageAlt, modified, noindex = false } = Astro.props;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
+
+/**
+ * Search results cut a title at about 60 characters, and what gets cut is the
+ * end. Pages pass "<page title> — <site name>"; when that runs long the site
+ * name gives way so the words that match the query stay whole. Share cards
+ * name the site through og:site_name, so they never repeat it in the title.
+ */
+/**
+ * Results show about 160 characters of a description. A longer one is cut back
+ * to its last whole sentence that fits, so nothing ends mid-thought.
+ */
+const DESCRIPTION_MAX = 160;
+const clamp = (text: string) => {
+  if (text.length <= DESCRIPTION_MAX) return text;
+  const sentences = text.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [];
+  let out = '';
+  for (const sentence of sentences) {
+    if ((out + sentence).trim().length > DESCRIPTION_MAX) break;
+    out += sentence;
+  }
+  if (out.trim()) return out.trim();
+  const cut = text.slice(0, DESCRIPTION_MAX - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+};
+const metaDescription = clamp(description);
+
+const TITLE_MAX = 60;
+const suffix = ` — ${site.name}`;
+const bareTitle = title.endsWith(suffix) ? title.slice(0, -suffix.length) : title;
+const docTitle = title.length > TITLE_MAX ? bareTitle : title;
 ---
 
 <!doctype html>
@@ -27,8 +57,8 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{docTitle}</title>
+    <meta name="description" content={metaDescription} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={Astro.url.href} />
     {/* Full snippets and large previews: AI Overviews and answer engines quote from these. */}
@@ -43,15 +73,15 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     {modified && <meta property="article:modified_time" content={modified} />}
     <meta property="og:url" content={Astro.url.href} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={bareTitle} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={bareTitle} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
 

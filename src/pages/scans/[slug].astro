@@ -9,6 +9,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import PageToc from '../../components/PageToc.astro';
 import ScanStructuredData from '../../components/ScanStructuredData.astro';
 import { scans, site, scanPage, scansIndex } from '../../data/site';
 import { citeHtml, sourceIndex, uncitedSources } from '../../utils/cite';
@@ -36,6 +37,23 @@ const related = scan.related
 
 const h = scanPage.headings;
 const noun = scan.noun;
+const toc = [
+  { id: 'detects', label: h.detects(noun) },
+  { id: 'limits', label: h.limits(noun) },
+  { id: 'who-for', label: h.whoFor(noun) },
+  { id: 'not-for', label: h.notFor(noun) },
+  { id: 'radiation', label: h.radiation(noun) },
+  { id: 'procedure', label: h.procedure(noun) },
+  { id: 'prep', label: h.prep(noun) },
+  { id: 'accuracy', label: h.accuracy(noun) },
+  { id: 'results', label: h.results(noun) },
+  { id: 'stats', label: h.stats(noun) },
+  { id: 'quotes', label: h.quotes },
+  { id: 'cost', label: h.cost(noun) },
+  { id: 'faq', label: h.faq(noun) },
+  { id: 'related', label: h.related },
+  { id: 'sources', label: h.sources },
+];
 const reviewer = scan.reviewedBy && reviewers[scan.reviewedBy.reviewer];
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -49,7 +67,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
 ---
 
 <Base
-  title={`${scan.title}: what it detects, who it's for, accuracy and cost — ${site.name}`}
+  title={`${scanPage.docTitle(scan.title)} — ${site.name}`}
   description={scan.metaDescription}
   mdPath={`/scans/${scan.slug}.md`}
   modified={scan.updated}
@@ -141,8 +159,10 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
           </dl>
         </section>
 
+        <PageToc items={toc} />
+
         <section class="sec">
-          <h2>{h.detects(noun)}</h2>
+          <h2 id="detects">{h.detects(noun)}</h2>
           <ul class="detects">
             {
               scan.detects.map((d) => (
@@ -155,14 +175,14 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.limits(noun)}</h2>
+          <h2 id="limits">{h.limits(noun)}</h2>
           <ul class="prose-list">
             {scan.limits.map((l) => <li set:html={cite(l)} />)}
           </ul>
         </section>
 
         <section class="sec">
-          <h2>{h.whoFor(noun)}</h2>
+          <h2 id="who-for">{h.whoFor(noun)}</h2>
           <p set:html={cite(scan.whoForSummary)} />
           <div class="table-wrap">
             <table class="guidelines">
@@ -194,38 +214,38 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.notFor(noun)}</h2>
+          <h2 id="not-for">{h.notFor(noun)}</h2>
           <ul class="prose-list">
             {scan.notFor.map((l) => <li set:html={cite(l)} />)}
           </ul>
         </section>
 
         <section class="sec">
-          <h2>{h.radiation(noun)}</h2>
+          <h2 id="radiation">{h.radiation(noun)}</h2>
           <p set:html={cite(scan.radiation)} />
         </section>
 
         <section class="sec">
-          <h2>{h.procedure(noun)}</h2>
+          <h2 id="procedure">{h.procedure(noun)}</h2>
           <ol class="prose-list">
             {scan.procedure.map((l) => <li set:html={cite(l)} />)}
           </ol>
         </section>
 
         <section class="sec">
-          <h2>{h.prep(noun)}</h2>
+          <h2 id="prep">{h.prep(noun)}</h2>
           <ul class="prose-list">
             {scan.prep.map((l) => <li set:html={cite(l)} />)}
           </ul>
         </section>
 
         <section class="sec">
-          <h2>{h.accuracy(noun)}</h2>
+          <h2 id="accuracy">{h.accuracy(noun)}</h2>
           {scan.accuracy.map((p) => <p set:html={cite(p)} />)}
         </section>
 
         <section class="sec">
-          <h2>{h.results(noun)}</h2>
+          <h2 id="results">{h.results(noun)}</h2>
           <div class="table-wrap">
             <table class="results">
               <caption>
@@ -254,7 +274,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.stats(noun)}</h2>
+          <h2 id="stats">{h.stats(noun)}</h2>
           <dl class="stat-grid">
             {
               scan.stats.map((s) => (
@@ -273,7 +293,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.quotes}</h2>
+          <h2 id="quotes">{h.quotes}</h2>
           {
             scan.quotes.map((q) => (
               <figure class="quote">
@@ -292,13 +312,13 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.cost(noun)}</h2>
+          <h2 id="cost">{h.cost(noun)}</h2>
           <p set:html={cite(scan.cost)} />
           {site.showPricing && <p class="table-note">{scanPage.costNote}</p>}
         </section>
 
         <section class="sec">
-          <h2>{h.faq(noun)}</h2>
+          <h2 id="faq">{h.faq(noun)}</h2>
           <div class="faq-list">
             {
               scan.faqs.map((f) => (
@@ -312,7 +332,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         </section>
 
         <section class="sec">
-          <h2>{h.related}</h2>
+          <h2 id="related">{h.related}</h2>
           <ul class="related">
             {
               related.map((s) => (
@@ -345,9 +365,9 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
 
       <hr class="rule" />
 
-      <SiteFooter />
     </div>
   </main>
+  <SiteFooter />
 </Base>
 
 <style>

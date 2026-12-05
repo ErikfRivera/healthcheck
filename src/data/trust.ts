@@ -274,7 +274,7 @@ export const trustPages: TrustPage[] = [
     slug: 'editorial-policy',
     title: 'Editorial policy',
     metaDescription:
-      'How HealthCheck stays independent: the wall between editorial and business, anonymous purchasing, medical review, sourcing standards, evidence grades and the checks a page must pass before it is published.',
+      'How HealthCheck stays independent: the wall between editorial and business, medical review, sourcing standards and the checks every page must pass.',
     deck: 'Editorial decisions at HealthCheck are made by editors, on the evidence, before the business side sees them. This page sets out the rules, and what a page must pass before it is published.',
     updated: UPDATED,
     sections: [
@@ -393,7 +393,7 @@ export const trustPages: TrustPage[] = [
     slug: 'how-we-test',
     title: 'How we test and score',
     metaDescription:
-      'The HealthCheck scoring rubric: five weighted criteria, the score thresholds for a recommendation, the evidence grades, what is measured in each category and the evidence kept from every test.',
+      'The HealthCheck scoring rubric: five weighted criteria, the score a recommendation needs, the evidence grades and what is measured in each category.',
     deck: `Every scored review uses one published rubric: five criteria, each scored from 0 to 10 and weighted, giving an overall score out of 10. This is rubric version ${rubric.version}, in effect from ${fmt(rubric.effective)}.`,
     updated: UPDATED,
     sections: [

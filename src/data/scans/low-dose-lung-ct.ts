@@ -16,23 +16,23 @@ export const lowDoseLungCt: Scan = {
   avg: '$650',
   copy: 'Annual screening for adults 50 to 80 with a 20 pack-year smoking history. The only imaging test proven in randomized trials to cut lung cancer deaths, by 20% in the National Lung Screening Trial.',
   metaDescription:
-    'Low-dose CT lung screening: who qualifies (ages 50 to 80, 20 pack-years), the 20% mortality cut from NLST, false positives, Lung-RADS, dose and cost.',
-  updated: '2026-11-06',
+    'Low-dose CT lung cancer screening (LDCT): who qualifies (ages 50 to 80, 20 pack-years), the 20% drop in deaths in NLST, false positives, dose and cost.',
+  updated: '2026-12-05',
 
   answer:
-    'A low-dose lung CT is a yearly, non-contrast chest CT performed at a fraction of normal CT radiation to find lung cancer early in people at high risk from smoking who have no symptoms. The scan takes under a minute and the visit about 15 minutes. It is the only cancer screening imaging test shown in large randomized trials to reduce deaths: 20% fewer lung cancer deaths in the National Lung Screening Trial. The U.S. Preventive Services Task Force recommends it (Grade B) for adults aged 50 to 80 with a 20 pack-year smoking history who currently smoke or quit within the past 15 years.',
+    'A low-dose lung CT, also called low-dose CT lung cancer screening or LDCT, is a yearly, non-contrast chest CT performed at a fraction of normal CT radiation to find lung cancer early in people at high risk from smoking who have no symptoms. The scan takes under a minute and the visit about 15 minutes. It is the only cancer screening imaging test shown in large randomized trials to reduce deaths: 20% fewer lung cancer deaths in the National Lung Screening Trial. The U.S. Preventive Services Task Force recommends it (Grade B) for adults aged 50 to 80 with a 20 pack-year smoking history who currently smoke or quit within the past 15 years.',
   takeaways: [
     'Eligibility per the USPSTF (2021, Grade B): age 50 to 80, at least 20 pack-years of smoking, and currently smoking or quit within the past 15 years. The American Cancer Society (2023) drops the 15-year quit limit. Medicare covers ages 50 to 77. [src:uspstf]',
     'In the National Lung Screening Trial, three annual low-dose CTs cut lung cancer deaths by 20.0% and all-cause deaths by 6.7% compared with chest X-ray; 320 people had to be screened to prevent one lung cancer death. [src:nlst]',
     'False positives are the main cost: 24.2% of NLST screens were positive and 96.4% of those were not cancer. Current Lung-RADS criteria roughly halve the false-positive rate. [src:nlst]',
     'Radiation is about 1.5 millisieverts per scan, roughly six months of natural background exposure and a quarter of a standard chest CT. [src:radiologyinfo-dose]',
     'Findings are graded Lung-RADS 1 to 4; categories 1 and 2 (under 1% cancer risk) simply return next year, 3 gets a 6-month CT, 4A a 3-month CT, and 4B or 4X further imaging or biopsy. [src:radiopaedia]',
-    'No preparation and no contrast. Published self-pay prices run from $99 to about $224. [src:cleveland]',
+    'No preparation and no contrast. [src:cleveland] Published self-pay prices run from $99 to $200. [src:highpoint] [src:sdi]',
   ],
 
   reviewedBy: { reviewer: 'angel-rivera', date: '2026-11-27' },
   facts: {
-    cost: 'Usually $0 for eligible people under Medicare, Medicaid and most private plans; $99 to $224 self-pay [src:ala] [src:highpoint]',
+    cost: 'Usually $0 for eligible people under Medicare [src:medicare] and Marketplace and many other private plans [src:healthcare-gov]; $99 to $200 self-pay [src:highpoint] [src:sdi]',
     duration: 'About 15 minutes; the scan itself under a minute [src:ala]',
     radiation: 'Low: about 1.5 mSv, roughly 6 months of background radiation [src:radiologyinfo-dose]',
     contrast: 'None [src:radiologyinfo]',
@@ -42,7 +42,7 @@ export const lowDoseLungCt: Scan = {
   },
 
   detects: [
-    { item: 'Early-stage lung cancer', note: 'Low-dose CT "can detect very small lung nodules, which helps find cancer at an early, more treatable stage." [src:radiologyinfo]' },
+    { item: 'Early-stage lung cancer', note: '"Because CT scans can detect even very small nodules in the lungs, LDCT of the chest is especially effective for diagnosing lung cancer at its earliest, most treatable stage." [src:radiologyinfo]' },
     { item: 'Lung nodules of all kinds', note: 'Most are benign scars, granulomas or lymph nodes; the Lung-RADS system sorts them by size, type and growth so only the suspicious ones are worked up. [src:radiopaedia]' },
     { item: 'Emphysema', note: 'Among the most common incidental findings, present in roughly a third of screened smokers in large cohorts. [src:cleveland]' },
     { item: 'Coronary artery calcification', note: 'Hardened plaque in the heart arteries is visible on a chest CT and is reported with an "S" modifier for significant non-lung findings. [src:radiopaedia]' },
@@ -78,7 +78,7 @@ export const lowDoseLungCt: Scan = {
   procedure: [
     'You remove metal objects such as jewelry and watches, and may change into a gown. No IV is placed. [src:ala]',
     'You lie on your back on the CT table with your arms raised above your head; straps and pillows may help you hold still. [src:radiologyinfo]',
-    'The table moves through the scanner while you hold your breath for about five to ten seconds. The scan itself usually lasts less than a minute. [src:ala]',
+    'The table moves through the scanner while you hold your breath for about five to ten seconds. [src:radiologyinfo] The scan itself usually lasts less than a minute. [src:ala]',
     'The whole visit takes about 15 minutes, and you can return to normal activities immediately. [src:ihs]',
     'A radiologist compares the images with any prior scans, assigns a Lung-RADS category, and recommends either a return in one year or an earlier follow-up. [src:radiopaedia]',
   ],
@@ -124,7 +124,7 @@ export const lowDoseLungCt: Scan = {
     { text: 'This updated guideline continues a trend of expanding eligibility for lung cancer screening', speaker: 'Robert Smith, PhD', role: 'senior vice president, early cancer detection science, American Cancer Society', sourceId: 'acs-release' },
     { text: 'Studies prove that lung cancer screening with LDCT reduces the number of deaths from lung cancer in patients at high risk.', speaker: 'RadiologyInfo.org', role: 'Radiological Society of North America and American College of Radiology', sourceId: 'radiologyinfo' },
   ],
-  cost: 'For eligible people, a low-dose lung CT is usually free: Medicare, Medicaid and most private plans cover screening with no cost-sharing when the age and smoking criteria are met, though Medicare stops at 77. [src:ala] Published self-pay prices for people paying out of pocket are modest: $99 at Highpoint Health System including the radiologist read, $199 at Imaging Healthcare Specialists in San Diego, $200 at San Diego Imaging, and $223.80 at TRA Medical Imaging in Washington. [src:highpoint] Follow-up scans for a positive result are billed as diagnostic imaging and may not be free.',
+  cost: 'For eligible people, a low-dose lung CT is usually free. Medicare Part B covers one screening a year for people aged 50 to 77 who meet the smoking criteria, and "You pay nothing if your doctor or other health care provider accepts assignment". [src:medicare] Marketplace health plans and many other plans must cover lung cancer screening for high-risk adults aged 50 to 80 without a copayment or coinsurance. [src:healthcare-gov] Published self-pay prices for people paying out of pocket are modest: $99 at Highpoint Health System including the radiologist read [src:highpoint], $199 at Imaging Healthcare Specialists in San Diego [src:ihs] and $200 at San Diego Imaging, which requires self-pay patients to meet its age and smoking-history criteria. [src:sdi] Follow-up tests after a positive result can carry out-of-pocket costs, so ask before you book. [src:ala]',
   faqs: [
     { q: 'Who qualifies for lung cancer screening?', a: 'Under the USPSTF: adults 50 to 80 with at least 20 pack-years who smoke now or quit within 15 years. Under the American Cancer Society (2023): the same ages and pack-years with no limit on years since quitting. Medicare covers ages 50 to 77 after a shared decision-making visit. [src:uspstf]' },
     { q: 'What is a pack-year?', a: '"One pack-year is the equivalent of smoking an average of 20 cigarettes, or one pack, per day for a year." Multiply packs per day by years smoked: a pack a day for 20 years or two packs a day for 10 years both equal 20 pack-years. [src:uspstf-bulletin]' },
@@ -132,10 +132,11 @@ export const lowDoseLungCt: Scan = {
     { q: 'How effective is lung cancer screening?', a: 'In the National Lung Screening Trial, three annual low-dose CTs reduced lung cancer deaths by 20.0% and all deaths by 6.7%, with 320 people screened per death prevented. The NELSON trial found 24% fewer lung cancer deaths in men at 10 years. [src:nlst]' },
     { q: 'What happens if a nodule is found?', a: 'Usually nothing but a follow-up scan. Most nodules are benign. Under Lung-RADS, a category 3 nodule gets a repeat low-dose CT in 6 months, a 4A nodule in 3 months, and only 4B or 4X nodules go to diagnostic CT, PET-CT or biopsy. [src:radiopaedia]' },
     { q: 'How often is lung screening a false positive?', a: 'About 12 to 14% of first scans and 6% of annual scans under current Lung-RADS criteria, according to the American Lung Association. In the original trial, before Lung-RADS, 24.2% of scans were positive and 96.4% of those were not cancer. [src:ala]' },
-    { q: 'How much radiation is in a low-dose lung CT?', a: 'About 1.5 millisieverts, roughly six months of natural background radiation and about a quarter of a standard chest CT. It is "small, but it’s not zero", which is one reason screening is limited to people at high risk. [src:radiologyinfo-dose]' },
-    { q: 'Do I need to prepare or fast?', a: 'No. There is no contrast, no IV and no fasting. Remove metal from the chest area and tell the center if you have a chest infection. [src:cleveland]' },
+    { q: 'How much radiation is in a low-dose lung CT?', a: 'About 1.5 millisieverts, roughly six months of natural background radiation and about a quarter of a standard chest CT. [src:radiologyinfo-dose] It is "small, but it’s not zero" [src:cleveland], which is one reason screening is limited to people at high risk.' },
+    { q: 'Do I need to prepare or fast for a low-dose lung CT?', a: 'No. There is no contrast, no IV and no fasting. Remove metal from the chest area and tell the center if you have a chest infection. [src:cleveland]' },
     { q: 'When should I stop lung cancer screening?', a: 'At 81, once you have not smoked for 15 years (under USPSTF and Medicare rules), or when a health problem would prevent treatment of an early cancer. The American Cancer Society no longer uses the 15-year quit rule. [src:uspstf]' },
-    { q: 'Does insurance cover lung cancer screening?', a: 'Yes for eligible people. Medicare and most private plans cover it with no cost-sharing when the criteria are met; Medicare coverage ends at 77. Self-pay prices for people outside the criteria run about $99 to $224. [src:ala]' },
+    { q: 'Does insurance cover lung cancer screening?', a: 'Yes for eligible people. Medicare Part B covers one screening a year from age 50 to 77, and "You pay nothing if your doctor or other health care provider accepts assignment". [src:medicare] Marketplace plans and many other plans must cover it for high-risk adults aged 50 to 80 without a copayment or coinsurance. [src:healthcare-gov] Follow-up tests after a positive result can carry out-of-pocket costs. [src:ala]' },
+    { q: 'How much does a low-dose lung CT cost without insurance?', a: 'Published self-pay prices are $99 at Highpoint Health System, including the radiologist read [src:highpoint], $199 at Imaging Healthcare Specialists in San Diego [src:ihs] and $200 at San Diego Imaging. [src:sdi]' },
     { q: 'Should I get a low-dose lung CT if I never smoked?', a: 'No guideline recommends it. Lung cancer in never-smokers does occur, but screening trials enrolled only heavy smokers, and in lower-risk people the false positives, radiation and overdiagnosis outweigh the small number of cancers found. [src:uspstf]' },
     { q: 'What does Lung-RADS 2 mean?', a: 'A benign-appearing finding, such as a solid nodule under 6 mm, with under a 1% chance of cancer. No action is needed beyond returning for your annual scan. [src:radiopaedia]' },
   ],
@@ -157,6 +158,9 @@ export const lowDoseLungCt: Scan = {
     { id: 'cleveland', title: 'Lung Cancer Screening', publisher: 'Cleveland Clinic', url: 'https://my.clevelandclinic.org/health/diagnostics/15031-lung-cancer-screening', date: '2024-08-16' },
     { id: 'ala', title: 'What to Expect from a Lung Cancer Screening', publisher: 'American Lung Association', url: 'https://www.lung.org/lung-health-diseases/lung-disease-lookup/lung-cancer/screening-resources/what-to-expect-from-lung-cancer-screening', date: '2026' },
     { id: 'ihs', title: 'Low-Dose Lung CT', publisher: 'Imaging Healthcare Specialists', url: 'https://www.imaginghealthcare.com/preventive-health-screenings/low-dose-lung-ct/', date: '2026' },
+    { id: 'sdi', title: 'Cash Fee Schedule', publisher: 'San Diego Imaging Medical Group', url: 'https://www.sdimaging.com/cash-fee-schedule/', date: '2025' },
+    { id: 'medicare', title: 'Lung cancer screenings', publisher: 'Medicare.gov, Centers for Medicare & Medicaid Services', url: 'https://www.medicare.gov/coverage/lung-cancer-screenings', date: '2026' },
+    { id: 'healthcare-gov', title: 'Preventive care benefits for adults', publisher: 'HealthCare.gov, Centers for Medicare & Medicaid Services', url: 'https://www.healthcare.gov/preventive-care-adults/', date: '2026' },
     { id: 'highpoint', title: 'Low-Dose CT Lung Cancer Screening', publisher: 'Highpoint Health System', url: 'https://www.highpointhealthsystem.com/imaging-services/lung-ct', date: '2026' },
   ],
   schema: {

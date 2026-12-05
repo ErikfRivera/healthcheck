@@ -1,18 +1,38 @@
 ---
-import { site, nav } from '../data/site';
+/**
+ * The site header: logo, main links, one call to action, and a menu button
+ * that holds the same links on small screens (a <details>, so it works
+ * without JavaScript). Styles are in global.css under "nav".
+ */
+import { site, nav, navCopy } from '../data/site';
+
+interface Props {
+  /** The button on the right. Pass `false` for a header with no button. */
+  cta?: { label: string; href: string } | false;
+}
+const { cta = { label: site.ctaLabel, href: site.ctaHref } } = Astro.props;
+
+const here = Astro.url.pathname;
+/** A link is current when it points at a page (not a homepage anchor) that contains this one. */
+const current = (href: string) => (!href.includes('#') && here.startsWith(href) ? 'page' : undefined);
 ---
 
-<nav class="nav">
-  <a class="nav-brand" href="/"><img src="/logo.svg" alt={site.name} width="182" height="32" /></a>
-  <span class="nav-links">
-    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-  </span>
-  <a class="btn btn-primary" href={site.ctaHref}>{site.ctaLabel}</a>
-</nav>
-
-<style>
-  .nav-brand img {
-    height: 32px;
-    width: auto;
-  }
-</style>
+<header class="site-header">
+  <nav class="nav" aria-label={navCopy.label}>
+    <a class="nav-brand" href="/"><img src="/logo.svg" alt={site.name} width="182" height="32" /></a>
+    <span class="nav-links">
+      {nav.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
+    </span>
+    {cta && <a class="btn btn-primary nav-cta" href={cta.href}>{cta.label}</a>}
+    <details class="nav-menu">
+      <summary aria-label={navCopy.menu}>
+        <svg class="nav-menu-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+        <svg class="nav-menu-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+      </summary>
+      <div class="nav-panel">
+        {nav.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
+        {cta && <a class="btn btn-primary" href={cta.href}>{cta.label}</a>}
+      </div>
+    </details>
+  </nav>
+</header>

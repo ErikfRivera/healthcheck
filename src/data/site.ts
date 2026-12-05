@@ -24,8 +24,19 @@ export const site = {
 export const nav = [
   { label: 'Reviews', href: '/#explore' },
   { label: 'Scans', href: '/scans/' },
+  { label: 'Guides', href: '/#guides' },
   { label: 'How we review', href: '/#standard' },
 ] as const;
+
+/** Labels the header needs beyond its links. */
+export const navCopy = {
+  /** Accessible name of the main navigation. */
+  label: 'Main',
+  /** Accessible name of the small-screen menu button. */
+  menu: 'Menu',
+  /** The header button on the reviews hub and the pages under /reviews/. */
+  reviewsCta: { label: 'Browse reviews', href: '/#explore' },
+} as const;
 
 export const hero = {
   /** Rendered as two stacked lines. */
@@ -324,6 +335,27 @@ export const footer = {
   disclaimer:
     'HealthCheck.org is not a medical provider and does not diagnose or treat conditions. Scans are performed by licensed imaging centers and read by board-certified radiologists. Screening is not a substitute for care from your physician.',
   copyright: `© ${new Date().getFullYear()} HealthCheck.org`,
+  /** One line under the footer logo. */
+  tagline: 'Plain, sourced reviews of the health products you can buy yourself.',
+  /** Column headings. The `company` links repeat in the dark strip. */
+  columns: { reviews: 'Reviews by condition', scans: 'Preventive scans', guides: 'Guides and data', company: 'HealthCheck' },
+  howWeReview: 'How we review',
+} as const;
+
+/**
+ * /advertise/: where the footer's "Advertise with us" link goes.
+ * PLACEHOLDER: `email` has not been confirmed as a working inbox.
+ */
+export const advertise = {
+  path: '/advertise/',
+  title: 'Advertise with us',
+  metaDescription: 'Work with HealthCheck.org to reach readers who are researching a health product, scan or test before they buy.',
+  deck: 'HealthCheck readers arrive while they are researching a health product, scan or test, often just before they buy. If your product fits what they are looking for, we would like to hear about it.',
+  contactHeading: 'Get in touch',
+  contactBody: 'Tell us about your product, who it is for and what you have in mind. We will reply with what is available.',
+  email: 'advertise@healthcheck.org',
+  emailLabel: 'Email us',
+  breadcrumbHome: 'Home',
 } as const;
 
 /**

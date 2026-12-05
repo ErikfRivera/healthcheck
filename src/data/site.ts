@@ -9,10 +9,9 @@
 export const site = {
   name: 'HealthCheck.org',
   /** The single call to action, used in the nav and the closing band. */
-  ctaLabel: 'Book a scan',
-  /** Where the CTA points. A booking flow does not exist yet. Root-relative
-   *  so it also works from subpages like /scans/<slug>. */
-  ctaHref: '/scans/',
+  ctaLabel: 'Browse reviews',
+  /** Where the CTA points. Root-relative so it also works from subpages. */
+  ctaHref: '/#explore',
   /** Show per-scan pricing. Off until the PLACEHOLDER prices and averages
    *  below are replaced with real, sourced network numbers (BRAND.md §6). */
   showPricing: false,
@@ -25,7 +24,8 @@ export const nav = [
   { label: 'Reviews', href: '/#explore' },
   { label: 'Scans', href: '/scans/' },
   { label: 'Guides', href: '/#guides' },
-  { label: 'How we review', href: '/#standard' },
+  { label: 'How we test', href: '/how-we-test/' },
+  { label: 'About', href: '/about/' },
 ] as const;
 
 /** Labels the header needs beyond its links. */
@@ -114,7 +114,7 @@ export const scanPage = {
   /** Line under the cost paragraph, pointing at the network price above it. */
   costNote:
     'HealthCheck prices are "from" prices for the scan and the radiologist read at partner imaging centers, and vary by center and location.',
-  ctaLabel: 'Compare prices near you',
+  ctaLabel: 'Compare all twelve scans',
   /** Lead-in for the sourced price line shown under the answer while
    *  `site.showPricing` is off. */
   publishedPriceLabel: 'Published self-pay prices:',
@@ -335,10 +335,10 @@ export const closing = {
 
 export const footer = {
   disclaimer:
-    'HealthCheck.org is not a medical provider and does not diagnose or treat conditions. Scans are performed by licensed imaging centers and read by board-certified radiologists. Screening is not a substitute for care from your physician.',
+    'HealthCheck.org is an independent publisher, not a medical provider. It does not provide medical advice, diagnosis or treatment, and nothing here is a substitute for care from your own clinician. We may earn a commission when you buy through links on this site; that never affects our ratings.',
   copyright: `© ${new Date().getFullYear()} HealthCheck.org`,
   /** One line under the footer logo. */
-  tagline: 'Plain, sourced reviews of the health products you can buy yourself.',
+  tagline: 'Independent research for every health purchase.',
   /** Column headings. The `company` links repeat in the dark strip. */
   columns: { reviews: 'Reviews by condition', scans: 'Preventive scans', guides: 'Guides and data', company: 'HealthCheck' },
   howWeReview: 'How we review',
@@ -352,10 +352,13 @@ export const advertise = {
   path: '/advertise/',
   title: 'Advertise with us',
   metaDescription: 'Work with HealthCheck.org to reach readers who are researching a health product, scan or test before they buy.',
-  deck: 'HealthCheck readers arrive while they are researching a health product, scan or test, often just before they buy. If your product fits what they are looking for, we would like to hear about it.',
+  deck: 'HealthCheck readers arrive while they are researching a health product, scan or test, often just before they buy. We carry a small amount of advertising, always labeled and kept apart from our reviews.',
+  /** What advertising cannot buy. Shown above the contact panel. */
+  limits: 'Advertising never buys coverage, a rating or a place in a ranking, and advertisers do not see reviews before they are published.',
+  policyLink: { label: 'Read the advertising policy', href: '/advertising-policy/' },
   contactHeading: 'Get in touch',
   contactBody: 'Tell us about your product, who it is for and what you have in mind. We will reply with what is available.',
-  email: 'advertise@healthcheck.org',
+  email: 'partnerships@healthcheck.org',
   emailLabel: 'Email us',
   breadcrumbHome: 'Home',
 } as const;

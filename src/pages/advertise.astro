@@ -19,6 +19,7 @@ import { advertise as a, site } from '../data/site';
       <article class="adv">
         <h1>{a.title}</h1>
         <p class="adv-deck">{a.deck}</p>
+        <p class="adv-limits">{a.limits} <a href={a.policyLink.href}>{a.policyLink.label}</a>.</p>
         <div class="adv-panel">
           <h2>{a.contactHeading}</h2>
           <p>{a.contactBody}</p>
@@ -70,6 +71,10 @@ import { advertise as a, site } from '../data/site';
     line-height: 1.6;
     color: var(--ink-78);
     margin: 0 0 40px;
+  }
+  .adv-limits {
+    color: var(--ink-78);
+    margin: -16px 0 40px;
   }
   .adv-panel {
     background: var(--color-surface);

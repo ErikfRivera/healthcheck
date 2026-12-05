@@ -2,7 +2,7 @@
 /**
  * The site footer: a full-width linen band with the logo, a line about the
  * site and four columns of links, the medical disclaimer, then a dark strip
- * with the copyright and the company links. The disclaimer must stay on
+ * with the copyright and the main trust links. The disclaimer must stay on
  * every page (BRAND.md §1). Link labels come from the data files.
  *
  * It sits inside `.page` on every page, so the two bands reach the viewport
@@ -12,14 +12,17 @@ import { advertise, archive, footer, mriFloridaHub, scans, scansIndex, site } fr
 import { statsPages } from '../data/statistics';
 import { diabeticGiftGuide } from '../data/guides/diabetic-gift-guide';
 import { useCases } from '../data/reviews/catalog';
-import { reviewers } from '../data/reviewers';
+import { trustPages, trustPage, trustPath, trustCopy } from '../data/trust';
 
+const trustLink = (slug: string) => ({ label: trustPage(slug).title, href: trustPath(slug) });
+/** Every trust page, then advertising and the archive. */
 const company = [
-  { label: footer.howWeReview, href: '/#standard' },
-  ...Object.values(reviewers).map((r) => ({ label: `${r.name}, ${r.credential}`, href: r.path })),
+  ...trustPages.map((p) => trustLink(p.slug)),
   { label: advertise.title, href: advertise.path },
   { label: archive.footerLink, href: archive.index.path },
 ];
+/** The dark strip: the few a reader looks for, plus where to report an error. */
+const strip = [...trustCopy.stripLinks.map(trustLink), { label: trustCopy.reportError, href: `${trustPath('corrections')}#report` }];
 
 const columns = [
   {
@@ -72,7 +75,7 @@ const columns = [
     <p>{footer.copyright}</p>
     <ul>
       {
-        company.map((l) => (
+        strip.map((l) => (
           <li>
             <a href={l.href}>{l.label}</a>
           </li>

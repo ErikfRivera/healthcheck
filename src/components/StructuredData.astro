@@ -8,10 +8,10 @@
  * content. No reviewer is named here: reviews are split across several
  * physicians and each review page names its own.
  */
-import { site, footer, scans } from '../data/site';
+import { site, scans } from '../data/site';
 import { hubPage, useCases } from '../data/reviews/catalog';
 import { useCaseIntros } from '../data/reviews/articles';
-import { siteSummary } from '../utils/markdown';
+import { organizationNode } from '../utils/org';
 
 const origin = Astro.site?.href ?? '/';
 const abs = (path: string) => new URL(path, origin).href;
@@ -19,15 +19,7 @@ const abs = (path: string) => new URL(path, origin).href;
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': abs('#organization'),
-      name: site.name,
-      url: origin,
-      logo: abs('/logo.svg'),
-      description: siteSummary,
-      disambiguatingDescription: footer.disclaimer,
-    },
+    organizationNode(origin),
     {
       '@type': 'WebSite',
       '@id': abs('#website'),

@@ -15,6 +15,7 @@ import { site } from '../data/site';
 import { hub, ledger, standard } from '../data/homeVariants';
 import { hubPage as h, useCases, productTypes, toCard } from '../data/reviews/catalog';
 import { icons, tones } from '../data/reviews/icons';
+import { never, trustCopy, trustPage, trustPath } from '../data/trust';
 
 const count = (u: (typeof useCases)[number]) => ({
   reviewed: u.items.filter((i) => i.status === 'reviewed').length,
@@ -139,10 +140,20 @@ const typeCount = (t: string) =>
             ))
           }
         </div>
+        <ul class="trust-links">
+          {trustCopy.standardLinks.map((slug) => <li><a href={trustPath(slug)}>{trustPage(slug).title}</a></li>)}
+        </ul>
       </div>
     </section>
 
     <div class="page">
+      <section class="mod" id="pledge">
+        <h2 class="sec-head">{trustCopy.pledgeHeading}</h2>
+        <p class="mod-note pledge-lead">{trustCopy.pledgeLead}</p>
+        <ul class="pledge">{never.map((n) => <li>{n}</li>)}</ul>
+        <a class="mod-all" href={trustPath('mission')}>{trustCopy.pledgeLink} <span aria-hidden="true">→</span></a>
+      </section>
+
       <section class="mod mod--last" id="guides">
         <h2 class="sec-head">{h.guidesHeading}</h2>
         <div class="guides">
@@ -389,6 +400,42 @@ const typeCount = (t: string) =>
     line-height: 1.6;
     color: var(--ink-70);
     margin: 0;
+  }
+
+  .trust-links {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .trust-links a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .trust-links a:hover {
+    color: var(--color-support);
+  }
+
+  .pledge-lead {
+    margin-top: 0;
+  }
+  .pledge {
+    margin: 0 0 24px;
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px 48px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-78);
   }
 
   .guides {

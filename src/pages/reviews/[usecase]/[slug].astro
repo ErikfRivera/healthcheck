@@ -13,6 +13,8 @@ import Base from '../../../layouts/Base.astro';
 import ReviewsNav from '../../../components/hub/ReviewsNav.astro';
 import ReviewCard from '../../../components/hub/ReviewCard.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import { rubric } from '../../../data/trust';
 import { site } from '../../../data/site';
 import { draftEntries, toCard } from '../../../data/reviews/catalog';
 import { articles } from '../../../data/reviews/articles';
@@ -99,6 +101,7 @@ const graph = {
             <span class="pending-review"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Medical review: pending</span>
             <span>Updated <time datetime={DRAFT_UPDATED}>{updatedLabel}</time></span>
           </p>
+          <Disclosure />
         </header>
 
         <section class="box" aria-labelledby="takeaways">
@@ -126,7 +129,7 @@ const graph = {
               </tbody>
             </table>
           </div>
-          <p class="note">Picks are named only after hands-on testing and medical review. We do not accept payment for placement.</p>
+          <p class="note">Picks are named only after hands-on testing and medical review, and scored against <a href="/how-we-test/">rubric version {rubric.version}</a>. We do not accept payment for placement.</p>
         </section>
 
         <section id="how-we-chose">

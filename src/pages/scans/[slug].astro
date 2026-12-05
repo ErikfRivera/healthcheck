@@ -10,7 +10,7 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import ScanStructuredData from '../../components/ScanStructuredData.astro';
-import { scans, site, steps, guarantees, scanPage, scansIndex } from '../../data/site';
+import { scans, site, scanPage, scansIndex } from '../../data/site';
 import { citeHtml, sourceIndex, uncitedSources } from '../../utils/cite';
 import { methodFacts } from '../../data/scans/types';
 import { reviewers, reviewCopy } from '../../data/reviewers';
@@ -36,7 +36,6 @@ const related = scan.related
 
 const h = scanPage.headings;
 const noun = scan.noun;
-const findHref = `/?scan=${scan.num}#scans`;
 const reviewer = scan.reviewedBy && reviewers[scan.reviewedBy.reviewer];
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -117,7 +116,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
           }
 
           <div class="scan-actions">
-            <a class="btn btn-primary" href={findHref}>{scanPage.ctaLabel}</a>
+            <a class="btn btn-primary" href={scansIndex.path}>{scanPage.ctaLabel}</a>
           </div>
         </header>
 
@@ -345,37 +344,6 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
       </article>
 
       <hr class="rule" />
-
-      <section class="scan-section">
-        <span class="kicker">How it works</span>
-        <ol class="steps">
-          {
-            steps.map((step) => (
-              <li>
-                <strong>{step.title}.</strong> {step.copy}
-              </li>
-            ))
-          }
-        </ol>
-        <div class="scan-actions">
-          <a class="btn btn-primary" href={findHref}>{scanPage.ctaLabel}</a>
-        </div>
-      </section>
-
-      <hr class="rule" />
-
-      <section class="scan-section">
-        <span class="kicker">Guarantees</span>
-        <ul class="guarantee-list">
-          {
-            guarantees.map((g) => (
-              <li>
-                <strong>{g.title}</strong> {g.copy}
-              </li>
-            ))
-          }
-        </ul>
-      </section>
 
       <SiteFooter />
     </div>
@@ -722,33 +690,5 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-
-  .scan-section {
-    padding: 56px 0;
-  }
-  .steps,
-  .guarantee-list {
-    margin: 20px 0 0;
-    padding-left: 20px;
-    display: grid;
-    gap: 12px;
-    max-width: 68ch;
-  }
-  .steps {
-    list-style: none;
-    padding-left: 0;
-  }
-  .steps li,
-  .guarantee-list li {
-    font-size: 15.5px;
-    line-height: 26px;
-    color: var(--ink-78);
-  }
-  .steps strong,
-  .guarantee-list strong {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    color: inherit;
   }
 </style>

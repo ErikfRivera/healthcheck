@@ -35,6 +35,7 @@ import { methodFacts } from '../data/scans/types';
 import { reviewers, reviewCopy, type Reviewer } from '../data/reviewers';
 import { statsPages } from '../data/statistics';
 import { diabeticGiftGuide } from '../data/guides/diabetic-gift-guide';
+import { never, trustCopy, trustPage, trustPages, trustPath } from '../data/trust';
 import {
   getLegacyEntries,
   legacyHref,
@@ -46,7 +47,7 @@ import {
 
 /** One-sentence summary of the site, reused by llms.txt and page intros. */
 export const siteSummary =
-  'HealthCheck.org publishes plain, sourced reviews of the health products sold straight to consumers — preventive scans, at-home tests, devices, supplements and footwear — organized by condition. Each published review is checked by a physician, cites its sources and says who should skip the product.';
+  'HealthCheck.org publishes plain, sourced reviews of the health products sold straight to consumers — preventive scans, at-home tests, devices, supplements and footwear — organized by condition. Each published review is checked by a physician, cites its sources and says who should skip the product. HealthCheck is independent: it sells no products of its own and takes no payment for reviews, ratings or rankings.';
 
 interface Page {
   path: string;
@@ -102,6 +103,12 @@ export const pages: readonly Page[] = [
     title: diabeticGiftGuide.title,
     blurb: diabeticGiftGuide.metaDescription,
   },
+  ...trustPages.map((p) => ({
+    path: trustPath(p.slug),
+    mdPath: `/${p.slug}.md`,
+    title: p.title,
+    blurb: p.metaDescription,
+  })),
   ...Object.values(reviewers).map((r) => ({
     path: r.path,
     mdPath: r.path.replace(/\/$/, '.md'),
@@ -166,7 +173,17 @@ export function renderHomeMarkdown(): string {
     '',
     `## ${hubPage.trustHeading}`,
     '',
-    standard.map((s) => `- **${s.title}** ${s.copy}`).join('\n'),
+    standard.slice(0, 3).map((s) => `- **${s.title}** ${s.copy}`).join('\n'),
+    '',
+    trustCopy.standardLinks.map((slug) => `- [${trustPage(slug).title}](/${slug}.md)`).join('\n'),
+    '',
+    `## ${trustCopy.pledgeHeading}`,
+    '',
+    trustCopy.pledgeLead,
+    '',
+    never.map((n) => `- ${n}`).join('\n'),
+    '',
+    `[${trustCopy.pledgeLink}](/mission.md)`,
     '',
     `## ${hubPage.guidesHeading}`,
     '',
@@ -512,7 +529,7 @@ export async function renderLlmsTxt(origin: URL | undefined): Promise<string> {
     '## Notes',
     '',
     `- ${footer.disclaimer}`,
-    '- All prices shown are "from" prices and vary by imaging center and location.',
+    '- Prices are as published by the cited providers on the date shown and vary by location.',
     '',
   ].join('\n');
 }

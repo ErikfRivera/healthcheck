@@ -23,6 +23,7 @@ export const getStaticPaths = (() =>
   })) satisfies GetStaticPaths;
 
 const { useCase, intro } = Astro.props;
+const description = intro.metaDescription ?? metaTrim(intro.answer);
 const cards = useCase.items.map(toCard);
 const hasDrafts = useCase.items.some((i) => i.status === 'draft');
 const origin = Astro.site?.href ?? '/';
@@ -36,7 +37,7 @@ const graph = {
       '@id': `${url}#webpage`,
       url,
       name: intro.question,
-      description: intro.answer,
+      description,
       inLanguage: 'en-US',
       isPartOf: { '@id': new URL('#website', origin).href },
       publisher: { '@id': new URL('#organization', origin).href },
@@ -66,7 +67,7 @@ const graph = {
 };
 ---
 
-<Base title={`${useCase.name} product reviews — ${site.name}`} description={metaTrim(intro.answer)} noindex={hasDrafts}>
+<Base title={intro.docTitle ?? `${useCase.name} product reviews — ${site.name}`} description={description} noindex={hasDrafts}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <ReviewsNav current={useCase.slug} />
 

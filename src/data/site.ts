@@ -132,9 +132,9 @@ export const scansIndex = {
   path: '/scans/',
   title: 'Preventive scans compared',
   metaDescription:
-    'Compare the 12 preventive scans and screening tests on HealthCheck.org: what each one detects, radiation dose, time, preparation, and which guidelines recommend it.',
+    'Twelve preventive scans and health screening tests compared: what each one looks for, its radiation dose, how long it takes, and who guidelines recommend it for.',
   kicker: 'The scans',
-  headline: 'Which preventive scan is right for you?',
+  headline: 'Which preventive scans and screening tests are worth getting?',
   answer:
     'The preventive scan with the strongest evidence depends on your age, sex and risk factors, not on which scan sees the most. Guideline bodies recommend low-dose lung CT for heavy current and former smokers aged 50 to 80, bone density testing for women 65 and older, an abdominal aortic ultrasound for men 65 to 75 who have ever smoked, and a coronary calcium scan when a statin decision is uncertain. Whole-body MRI and multi-cancer blood tests are not recommended by any major guideline body for people without symptoms, although they are sold to them. The table compares all twelve.',
   /** Heading over the comparison table, so the table is its own quotable section. */
@@ -356,8 +356,8 @@ export const footer = {
 export const advertise = {
   path: '/advertise/',
   title: 'Advertise with us',
-  metaDescription: 'Work with HealthCheck.org to reach readers who are researching a health product, scan or test before they buy.',
-  deck: 'HealthCheck readers arrive while they are researching a health product, scan or test, often just before they buy. We carry a small amount of advertising, always labeled and kept apart from our reviews.',
+  metaDescription: 'Advertise on HealthCheck.org to reach readers researching a health product, scan or test. Advertising is labeled and cannot buy coverage, a rating or a ranking.',
+  deck: 'HealthCheck is written for people researching a health product, scan or test before they buy. We carry a small amount of advertising, always labeled and kept apart from our reviews.',
   /** What advertising cannot buy. Shown above the contact panel. */
   limits: 'Advertising never buys coverage, a rating or a place in a ranking, and advertisers do not see reviews before they are published.',
   policyLink: { label: 'Read the advertising policy', href: '/advertising-policy/' },
@@ -381,6 +381,9 @@ export const archive = {
   kicker: 'Archive',
   /** Appended to each archived page's <title>. */
   titleSuffix: `Archive — ${site.name}`,
+  /** Archive page title: the site name is dropped when it would push the title past what a result shows. */
+  docTitle: (title: string) =>
+    `${title} — Archive — ${site.name}`.length <= 65 ? `${title} — Archive — ${site.name}` : `${title} — Archive`,
   /** Kicker label per section of the old site, e.g. "Archive · Press release". */
   sectionLabels: {
     page: 'Nutrition',

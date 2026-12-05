@@ -12,7 +12,6 @@ import { scans, site } from '../../data/site';
 import { reviewers, reviewCopy, type Reviewer } from '../../data/reviewers';
 import { trustPage, trustPath } from '../../data/trust';
 import { breadcrumbNode, organizationNode, websiteNode } from '../../utils/org';
-import { metaTrim } from '../../utils/inline';
 
 export const getStaticPaths = (() =>
   Object.values(reviewers).map((r) => ({ params: { id: r.id }, props: { reviewer: r as Reviewer } }))) satisfies GetStaticPaths;
@@ -24,12 +23,13 @@ const url = new URL(reviewer.path, origin).href;
 const title = `${reviewer.name}, ${reviewer.credential}`;
 const orgId = new URL('#organization', origin).href;
 const latest = reviewed.map((s) => s.reviewedBy?.date).filter(Boolean).sort().at(-1);
+const description = reviewCopy.metaDescription(reviewer.name, reviewer.credential, reviewer.specialty, reviewed.length);
 const profile = {
   '@type': 'ProfilePage',
   '@id': `${url}#webpage`,
   url,
   name: `${title} — ${reviewCopy.bioKicker} — ${site.name}`,
-  description: metaTrim(reviewer.bio),
+  description,
   inLanguage: 'en-US',
   ...(latest ? { dateModified: latest } : {}),
   isPartOf: { '@id': new URL('#website', origin).href },
@@ -65,7 +65,7 @@ const jsonLd = {
 
 <Base
   title={`${title}, ${reviewCopy.bioKicker.toLowerCase()} — ${site.name}`}
-  description={metaTrim(reviewer.bio)}
+  description={description}
   mdPath={reviewer.path.replace(/\/$/, '.md')}
 >
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

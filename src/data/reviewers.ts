@@ -42,6 +42,9 @@ export const reviewCopy = {
   byline: 'Medically reviewed by',
   onLabel: 'on',
   bioKicker: 'Medical reviewer',
+  /** Meta description for a reviewer's page; the count comes from the pages that carry their review. */
+  metaDescription: (name: string, credential: string, specialty: string, count: number) =>
+    `${name}, ${credential}, reviews HealthCheck.org pages for medical accuracy. Specialty: ${specialty.toLowerCase()}. See the ${count} pages reviewed and the public profiles behind this bio.`,
   reviewedHeading: 'Pages reviewed',
   profilesHeading: 'Profiles',
   scope:

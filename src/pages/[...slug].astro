@@ -42,7 +42,7 @@ const graph = pageGraph(Astro.site?.href ?? '/', {
 ---
 
 <Base
-  title={`${entry.data.title} — ${archive.titleSuffix}`}
+  title={archive.docTitle(entry.data.title)}
   description={entry.data.description}
   mdPath={encodeURI(legacyMdPath(entry))}
 >

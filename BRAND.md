@@ -32,8 +32,11 @@ dread; we don't.
 **Avoid**
 
 - Scare framing ("Don't wait until it's too late"), countdowns, urgency badges.
-- Hedged medical over-claiming. We are a marketplace, not a provider — the
-  footer disclaimer is load-bearing and must stay on every page.
+- Hedged medical over-claiming. We are an independent publisher, not a
+  provider — the footer disclaimer is load-bearing and must stay on every
+  page.
+- Claims of testing, review or independence that the site cannot show. The
+  trust pages (`src/data/trust.ts`) state rules and computed facts only.
 - Wellness-adjacent vagueness: "optimize", "unlock", "journey", "biohacking".
 - Exclamation marks.
 
@@ -222,7 +225,7 @@ Rules for when the real numbers arrive:
 - "50% average savings" needs a stated basis (against what, measured how).
 - The testimonial must be a real, consented member story before launch. Do not
   ship the placeholder.
-- The footer disclaimer stays on every page. HealthCheck is a marketplace; it
+- The footer disclaimer stays on every page. HealthCheck is a publisher; it
   does not diagnose, treat, or provide care.
 
 ---

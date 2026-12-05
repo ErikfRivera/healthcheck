@@ -1,8 +1,8 @@
 # HealthCheck.org
 
-Landing page for HealthCheck.org — a marketplace connecting people with imaging
-centers for proactive scans (full-body MRI, coronary calcium CT, DEXA, and
-more) at upfront, comparable prices.
+HealthCheck.org is an independent health-purchase research publisher: sourced,
+medically reviewed reviews of the health products and services people buy for
+themselves. It sells no products of its own.
 
 Built with [Astro](https://astro.build). Static output, no UI framework, one
 small inline script.
@@ -69,6 +69,39 @@ unreviewed pages in bulk is what Google treats as scaled content abuse, which
 weighs heaviest on health sites. To publish a review: replace the sample
 content with tested picks and sourced claims, add the reviewer, and drop the
 draft status.
+
+## Trust pages, rubric and disclosure
+
+`src/data/trust.ts` holds the mission, values, independence statement, the
+scoring rubric and the copy for eleven trust pages: `/about/`, `/mission/`,
+`/editorial-policy/`, `/how-we-test/`, `/how-we-make-money/`,
+`/advertising-policy/`, `/corrections/`, `/ai-policy/`,
+`/medical-review-board/`, `/team/` and `/contact/`. `src/pages/[page].astro`
+renders them, `[page].md.ts` their Markdown twins. They are linked from the
+footer, listed in `llms.txt` and the sitemap, and referenced from the
+Organization JSON-LD (`src/utils/org.ts`: `publishingPrinciples`,
+`correctionsPolicy`, `ownershipFundingInfo`, `masthead` and so on).
+
+- **Policies are rules; history is computed.** Anything that says what has
+  already happened (pages reviewed, products tested, corrections logged) comes
+  from the data, so a trust page cannot claim more than the site holds. No
+  product has been tested or scored yet, and `/how-we-test/` says so.
+- **The rubric is versioned** (`rubric` in `trust.ts`): five weighted
+  criteria, score thresholds, evidence grades A to D and per-category
+  measurements. The build fails if the weights do not total 100. A change is a
+  new version with a `changelog` entry.
+- **One disclosure wording** (`disclosure` in `trust.ts`), rendered by
+  `Disclosure.astro` under the byline of every review. Any page that gains
+  paid links needs it above the first link, a "Paid link" label on each paid
+  button, and `rel="sponsored nofollow"` on the link.
+- **Corrections** go in `correctionsLog`; affiliate programs in
+  `org.affiliatePrograms` before their links go live.
+
+Not built yet from the relaunch plan: the Supabase data model and editorial
+workflow, `/go/` affiliate redirects (already disallowed in `robots.txt`), the
+automated pre-publish gate beyond the citation checks, the `/best/`,
+`/compare/`, `/cost/`, `/deals/`, `/learn/` and provider-directory URL
+structure, and the legal pages (privacy, terms, accessibility).
 
 ## Scan pages
 
@@ -197,6 +230,12 @@ same filter.
 Every number on the site is a placeholder, marked `PLACEHOLDER` in
 `src/data/site.ts`:
 
+- [ ] Confirm the trust pages before launch (`src/data/trust.ts`): the four
+      contact inboxes are unconfirmed, no mailing address is given, the
+      affiliate program list is empty, and counsel should read the disclosure,
+      the editorial and advertising policies and the independence statement
+- [ ] Privacy policy, terms and accessibility statement do not exist yet
+
 - [ ] Twelve scan prices and twelve national-average comparisons — each average
       must be sourced and datable
 - [ ] Four headline statistics, including the basis for "50% average savings"
@@ -228,8 +267,8 @@ Every number on the site is a placeholder, marked `PLACEHOLDER` in
 - [ ] Re-check every scan page's statistics and guideline positions annually
       and bump each scan's `updated` date when its content changes
 
-The footer disclaimer is load-bearing: HealthCheck is a marketplace, not a
-medical provider.
+The footer disclaimer is load-bearing: HealthCheck is a publisher, not a
+medical provider, and does not give medical advice.
 
 ## Design source
 

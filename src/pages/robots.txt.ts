@@ -27,7 +27,11 @@ const searchBots = [
 const trainingBots = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Applebot-Extended', 'meta-externalagent'];
 
 export const GET: APIRoute = ({ site }) => {
-  const group = (agents: string[]) => [...agents.map((a) => `User-agent: ${a}`), 'Allow: /', ''];
+  /* A crawler obeys only the most specific group that names it, so the
+     disallows are repeated in every group. /go/ (affiliate redirects), /api/
+     and /search are reserved: nothing is served there yet. */
+  const rules = ['Allow: /', 'Disallow: /go/', 'Disallow: /api/', 'Disallow: /search'];
+  const group = (agents: string[]) => [...agents.map((a) => `User-agent: ${a}`), ...rules, ''];
   const body = [
     '# AI search and answer engines',
     ...group(searchBots),
@@ -35,7 +39,7 @@ export const GET: APIRoute = ({ site }) => {
     ...group(trainingBots),
     '# Everyone else',
     'User-agent: *',
-    'Allow: /',
+    ...rules,
     '',
     `Sitemap: ${new URL('sitemap-index.xml', site)}`,
     '',

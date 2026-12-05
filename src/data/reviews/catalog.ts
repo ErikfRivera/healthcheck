@@ -243,7 +243,7 @@ const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(sc
 export const hubPage = {
   title: 'HealthCheck Reviews',
   /** The homepage H1. */
-  headline: 'Honest reviews of the health products you can buy yourself',
+  headline: 'Independent research for every health purchase',
   deck: 'Plain, sourced reviews of the health products sold straight to consumers: devices, at-home tests, supplements, footwear and scans. Find what fits your condition, who should skip it, and what it costs.',
   exploreHeading: 'Explore by condition',
   allLink: (name: string) => `All ${name.toLowerCase()} reviews`,

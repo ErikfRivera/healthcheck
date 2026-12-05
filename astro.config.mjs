@@ -6,6 +6,7 @@ import { cities, floridaUpdated } from './src/data/locations/index.ts';
 import { statsPages } from './src/data/statistics/index.ts';
 import { useCases } from './src/data/reviews/catalog.ts';
 import { diabeticGiftGuide } from './src/data/guides/diabetic-gift-guide.ts';
+import { trustPages } from './src/data/trust.ts';
 
 /** Pages under /reviews/ that are noindex: every draft, and each condition page that still lists one. */
 const draftPaths = new Set(
@@ -36,6 +37,8 @@ for (const c of cities) lastmod.set(`${site}/fl/mri/${c.slug}/`, c.updated);
 // Statistics pages move only when their data is reviewed.
 for (const p of statsPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
 lastmod.set(`${site}/${diabeticGiftGuide.slug}/`, diabeticGiftGuide.updated);
+// Trust pages (about, policies, methods) move when their text changes.
+for (const p of trustPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
 
 export default defineConfig({
   site,

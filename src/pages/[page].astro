@@ -1,0 +1,149 @@
+---
+/**
+ * The trust pages: /about/, /mission/, /editorial-policy/, /how-we-test/,
+ * /how-we-make-money/, /advertising-policy/, /corrections/, /ai-policy/,
+ * /medical-review-board/, /team/ and /contact/. All copy is in
+ * src/data/trust.ts; this file only lays it out.
+ */
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site, navCopy } from '../data/site';
+import { trustPages, trustCopy, trustPath, type TrustPage } from '../data/trust';
+import { inlineHtml, inlineText } from '../utils/inline';
+import { organizationNode } from '../utils/org';
+import '../styles/doc.css';
+
+export const getStaticPaths = (() => trustPages.map((p) => ({ params: { page: p.slug }, props: { page: p as TrustPage } }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const origin = Astro.site?.href ?? '/';
+const url = new URL(trustPath(page.slug), origin).href;
+const orgId = new URL('#organization', origin).href;
+const updatedLabel = new Date(page.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const others = trustPages.filter((p) => p.slug !== page.slug);
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': page.slug === 'about' ? 'AboutPage' : page.slug === 'contact' ? 'ContactPage' : 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: page.title,
+      description: inlineText(page.deck),
+      inLanguage: 'en-US',
+      dateModified: page.updated,
+      about: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isPartOf: { '@id': new URL('#website', origin).href },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: trustCopy.breadcrumbHome, item: origin },
+        { '@type': 'ListItem', position: 2, name: page.title, item: url },
+      ],
+    },
+    /* /about/ carries the full Organization; the others point at it by @id. */
+    ...(page.slug === 'about' ? [organizationNode(origin)] : []),
+  ],
+};
+---
+
+<Base title={`${page.title} — ${site.name}`} description={page.metaDescription} mdPath={`/${page.slug}.md`} modified={page.updated}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+  <Nav cta={navCopy.reviewsCta} />
+  <main id="main">
+    <div class="page doc">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">{trustCopy.breadcrumbHome}</a></li>
+          <li aria-current="page">{page.title}</li>
+        </ol>
+      </nav>
+
+      <article class="doc-body">
+        <h1 class="doc-headline">{page.title}</h1>
+        <p class="doc-meta tnum">{trustCopy.updatedLabel} <time datetime={page.updated}>{updatedLabel}</time></p>
+        <p class="doc-answer" set:html={inlineHtml(page.deck)} />
+
+        {
+          page.sections.map((s) => (
+            <section class="sec" id={s.id}>
+              <h2>{s.heading}</h2>
+              {s.blocks.map((b) =>
+                'p' in b ? (
+                  <p set:html={inlineHtml(b.p)} />
+                ) : 'list' in b ? (
+                  b.ordered ? (
+                    <ol class="prose-list">{b.list.map((l) => <li set:html={inlineHtml(l)} />)}</ol>
+                  ) : (
+                    <ul class="prose-list">{b.list.map((l) => <li set:html={inlineHtml(l)} />)}</ul>
+                  )
+                ) : (
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>{b.table.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {b.table.rows.map((r) => (
+                          <tr>{r.map((c, i) => (i === 0 ? <th scope="row" set:html={inlineHtml(c)} /> : <td set:html={inlineHtml(c)} />))}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ),
+              )}
+            </section>
+          ))
+        }
+
+        <section class="sec more">
+          <h2>{trustCopy.moreHeading}</h2>
+          <ul class="more-links">
+            {others.map((p) => <li><a href={trustPath(p.slug)}>{p.title}</a></li>)}
+          </ul>
+        </section>
+      </article>
+
+      <hr class="rule" />
+      <SiteFooter />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .doc-headline {
+    max-width: 22ch;
+  }
+  /* Lists and tables that follow a paragraph, or are followed by one. */
+  .sec :global(.prose-list),
+  .sec :global(.table-wrap) {
+    margin-bottom: 18px;
+  }
+  .more-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .more-links a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .more-links a:hover {
+    background: var(--color-support-100);
+  }
+</style>

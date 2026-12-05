@@ -34,6 +34,16 @@ export const diabeticGiftGuide = {
   updated: '2026-12-04',
   updatedLabel: 'Updated Dec 4, 2026',
   breadcrumbHome: 'Home',
+  /** Link text in the site footer, so every page links here. */
+  footerLink: 'Gifts for people with diabetes',
+  /** Link text and table header for the Markdown twin (src/utils/guideMarkdown.ts). */
+  htmlLinkLabel: 'Web version',
+  tableColumns: ['#', 'Best for', 'Gift', 'Brand', 'Where to buy'],
+  /** The share image (1200 × 630): the hero collage with the headline across it. */
+  og: {
+    image: img('og-best-gifts-for-people-with-diabetes.jpg'),
+    alt: 'Best Gifts for People With Diabetes: diabetic socks, a diabetes cookbook, an insulin cooling wallet, a fitness tracker, a supply backpack and a medical ID bracelet on a red background',
+  },
   hero: {
     image: img('hero-gifts-for-diabetics.jpg'),
     alt: 'The six gifts as outlined cut-outs on a festive red background: Circufiber crew socks in the center and low-cut socks below left, with The Complete Diabetes Cookbook, a FRIO cooling wallet, a Fitbit Charge 6, a Sugar Medical backpack and a Lauren’s Hope medical ID bracelet around them',

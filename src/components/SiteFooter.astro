@@ -1,6 +1,7 @@
 ---
 import { archive, footer, mriFloridaHub } from '../data/site';
 import { statsPages } from '../data/statistics';
+import { diabeticGiftGuide } from '../data/guides/diabetic-gift-guide';
 ---
 
 <footer class="site-footer">
@@ -10,7 +11,7 @@ import { statsPages } from '../data/statistics';
         <a href={`/${p.slug}/`}>{p.footerLink}</a>{' · '}
       </>
     ))
-  }<a
+  }<a href={`/${diabeticGiftGuide.slug}/`}>{diabeticGiftGuide.footerLink}</a>{' · '}<a
     href={archive.index.path}>{archive.footerLink}</a
   >
 </footer>

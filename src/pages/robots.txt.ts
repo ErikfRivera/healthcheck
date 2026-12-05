@@ -19,6 +19,9 @@ const searchBots = [
   'Perplexity-User',
   'DuckAssistBot',
   'Applebot',
+  'MistralAI-User',
+  'Amazonbot',
+  'meta-externalfetcher',
 ];
 
 const trainingBots = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Applebot-Extended', 'meta-externalagent'];

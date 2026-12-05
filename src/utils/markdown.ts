@@ -34,6 +34,7 @@ import { citeMd, sourceIndex, stripCites } from './cite';
 import { methodFacts } from '../data/scans/types';
 import { reviewers, reviewCopy, type Reviewer } from '../data/reviewers';
 import { statsPages } from '../data/statistics';
+import { diabeticGiftGuide } from '../data/guides/diabetic-gift-guide';
 import {
   getLegacyEntries,
   legacyHref,
@@ -95,6 +96,12 @@ export const pages: readonly Page[] = [
     title: p.title,
     blurb: p.metaDescription,
   })),
+  {
+    path: `/${diabeticGiftGuide.slug}/`,
+    mdPath: `/${diabeticGiftGuide.slug}.md`,
+    title: diabeticGiftGuide.title,
+    blurb: diabeticGiftGuide.metaDescription,
+  },
   ...Object.values(reviewers).map((r) => ({
     path: r.path,
     mdPath: r.path.replace(/\/$/, '.md'),

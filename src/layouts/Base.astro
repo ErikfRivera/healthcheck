@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { site } from '../data/site';
+import mobileCss from '../styles/mobile.css?raw';
 
 interface Props {
   title: string;
@@ -19,6 +20,8 @@ interface Props {
 }
 
 const { title, description, mdPath, ogImage = '/og.png', modified, noindex = false } = Astro.props;
+/* The diabetic gift guide is kept exactly as published: it gets none of the mobile refinements. */
+const mobileTuned = !Astro.url.pathname.startsWith('/diabetic-gift-guide');
 /* The default share image has its own description; a page that sets its own image sets its own alt. */
 const ogImageAlt = Astro.props.ogImageAlt ?? (ogImage === '/og.png' ? site.shareImageAlt : undefined);
 const ogImageUrl = new URL(ogImage, Astro.site).href;
@@ -101,6 +104,7 @@ const docTitle = title.length > TITLE_MAX ? bareTitle : title;
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap"
     />
 
+    {mobileTuned && <style is:inline set:html={mobileCss} />}
     <slot name="head" />
   </head>
   <body>

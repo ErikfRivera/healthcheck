@@ -1,20 +1,11 @@
 /**
- * SAMPLE ARTICLE CONTENT for the draft reviews in catalog.ts.
+ * PLANNING NOTES for the draft reviews in catalog.ts: the outline each future
+ * scored review will follow. Drafts get no page and are not listed anywhere
+ * on the site; a draft becomes public only when it is rewritten as a
+ * published article in src/data/articles/ with sourced claims.
  *
- * These pages show the structure every HealthCheck review will follow, built
- * for search and AI answer engines (see the AEO notes in README):
- * a question-shaped H1, a two-sentence answer first, key takeaways, a picks
- * table, the selection criteria, who it is for and not for, when to see a
- * doctor, cost, a visible FAQ and the sources the finished review will cite.
- *
- * Rules for this file, because these are health pages (BRAND.md §6):
- * - General, conservative statements only. No statistics, no quotes, no
- *   product rankings and no named products: those arrive with the real
- *   review, each with a source.
- * - No reviewer is credited. A draft is never `reviewedBy` anyone.
- * - Every page shows "Medical review: pending", is noindex, and is left
- *   out of the sitemap. Publishing unreviewed placeholder pages for search
- *   is what Google calls scaled content abuse; these exist to show layout.
+ * Rules for this file: general, conservative statements only, no statistics,
+ * no quotes, no rankings, no named products, and no reviewer credited.
  */
 
 export interface Article {
@@ -960,7 +951,7 @@ export const articles: Record<string, Article> = {
 
 /**
  * Answer-first intros for the condition pages at /reviews/<use case>/.
- * Same rules as above: general, conservative, no figures.
+ * General and conservative, with no figures (the guides carry the sourced numbers).
  */
 export const useCaseIntros: Record<
   string,
@@ -974,9 +965,9 @@ export const useCaseIntros: Record<
   }
 > = {
   diabetes: {
-    question: 'Which diabetes products are worth buying?',
+    question: 'Which diabetes products and home tests are worth buying?',
     answer:
-      'The most useful diabetes products help you see your blood sugar (continuous glucose monitors and fingerstick meters) and protect your feet (well-fitted socks and shoes). Which ones you need depends on whether you use insulin, how often your care team wants you to test, and whether you have nerve damage in your feet.',
+      'The most useful diabetes products help you see your blood sugar and track it over time, from fingerstick meters and continuous glucose monitors to at-home A1C kits that estimate your average over about three months. A home A1C result can flag a problem or track control between visits, but diabetes is diagnosed with a lab test ordered by a clinician.',
   },
   'foot-neuropathy': {
     question: 'What helps with foot neuropathy at home?',
@@ -1001,7 +992,7 @@ export const useCaseIntros: Record<
   sleep: {
     question: 'Which sleep products are worth buying?',
     answer:
-      'Sleep products help most when matched to the problem: anti-snoring devices for simple snoring, melatonin for jet lag or a shifted body clock, and trackers for spotting patterns over weeks. Loud snoring with pauses in breathing, or insomnia that lasts for months, needs a clinician rather than a product.',
+      'Sleep products help most when matched to the problem: anti-snoring devices for simple snoring, melatonin for jet lag or a shifted body clock, and magnesium mainly for people whose diet falls short. Loud snoring with pauses in breathing, or insomnia that lasts for months, needs a clinician rather than a product.',
   },
   'bone-health': {
     question: 'How do you protect your bones as you age?',

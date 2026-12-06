@@ -2,7 +2,8 @@
 /**
  * A review card (editorial system, BRAND.md §5): a soft colour field in the
  * condition's tint with a line icon (no stock photography), the format and
- * product type, a serif title, a two-line dek, and the medical-review line.
+ * product type, a serif title, a two-line dek, and the review line: the
+ * physician review date on scans, the editorial fact-check date on guides.
  * The reviewer is named on the review itself, not on the card: reviews are
  * split across several physicians, so the hub credits the panel.
  */
@@ -38,6 +39,13 @@ const Tag = c.href ? 'a' : 'div';
           <svg class="rc-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
           <span>
             Medically reviewed<span class="tnum"> · {c.review.date}</span>
+          </span>
+        </p>
+      ) : c.review.kind === 'editorial' ? (
+        <p class="rc-by">
+          <svg class="rc-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+          <span>
+            Fact-checked<span class="tnum"> · {c.review.date}</span>
           </span>
         </p>
       ) : (

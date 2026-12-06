@@ -111,7 +111,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
           <h2 id="cost">{h.cost(name)}</h2>
           <p set:html={cite(city.priceSummary)} />
           <div class="table-wrap">
-            <table>
+            <table class="t-stack">
               <thead>
                 <tr>
                   {p.priceColumns.map((c) => <th scope="col">{c}</th>)}
@@ -122,8 +122,8 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
                   city.prices.map((row) => (
                     <tr>
                       <th scope="row">{row.what}</th>
-                      <td class="tnum">{row.value}</td>
-                      <td class="tnum">
+                      <td class="tnum" data-label={p.priceColumns[1]}>{row.value}</td>
+                      <td class="tnum" data-label={p.priceColumns[2]}>
                         <a href={`#src-${n(row.sourceId)}`}>[{n(row.sourceId)}]</a>
                       </td>
                     </tr>
@@ -138,7 +138,7 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
           <h2 id="where">{h.where(name)}</h2>
           <p set:html={cite(city.providersSummary)} />
           <div class="table-wrap">
-            <table class="wide">
+            <table class="wide t-stack">
               <thead>
                 <tr>
                   {p.providerColumns.map((c) => <th scope="col">{c}</th>)}
@@ -154,10 +154,10 @@ const updated = new Date(city.updated).toLocaleDateString('en-US', {
                           <a href={`#src-${n(pr.sourceId)}`}>{n(pr.sourceId)}</a>
                         </sup>
                       </th>
-                      <td>{pr.type}</td>
-                      <td>{pr.location}</td>
-                      <td>{pr.features}</td>
-                      <td class="tnum">{pr.selfPayPrice ?? p.noPrice}</td>
+                      <td data-label={p.providerColumns[1]}>{pr.type}</td>
+                      <td data-label={p.providerColumns[2]}>{pr.location}</td>
+                      <td data-label={p.providerColumns[3]}>{pr.features}</td>
+                      <td class="tnum" data-label={p.providerColumns[4]}>{pr.selfPayPrice ?? p.noPrice}</td>
                     </tr>
                   ))
                 }

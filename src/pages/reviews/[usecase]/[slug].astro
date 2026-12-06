@@ -1,12 +1,15 @@
 ---
 /**
- * A draft review article. SAMPLE CONTENT (src/data/reviews/articles.ts) laid
- * out the way every finished review will be, for search and answer engines:
- * question H1, two-sentence answer, key takeaways, picks table, criteria,
- * question-shaped H2s, visible FAQ, sources, breadcrumb and updated date.
+ * A published evidence article (src/data/articles/), built for search and
+ * answer engines: question H1, two-sentence answer, key takeaways, an
+ * at-a-glance table, question-shaped H2s that lead with their answer, quotes
+ * from health authorities, who it suits and who should skip it, when to see a
+ * doctor, cost, a visible FAQ mirrored in FAQPage JSON-LD, and numbered
+ * sources behind every figure.
  *
- * Until a physician reviews it the page is noindex, left out of the sitemap,
- * shows "Medical review: pending", and its JSON-LD names no reviewer.
+ * These are editorial evidence guides, not hands-on product tests: no picks,
+ * scores or rankings, and no physician is credited (CLAUDE.md, trust.ts).
+ * Draft reviews in catalog.ts are planning notes and get no page.
  */
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
@@ -14,55 +17,46 @@ import ReviewsNav from '../../../components/hub/ReviewsNav.astro';
 import ReviewCard from '../../../components/hub/ReviewCard.astro';
 import PageToc from '../../../components/PageToc.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
-import Disclosure from '../../../components/Disclosure.astro';
-import { rubric } from '../../../data/trust';
 import { site } from '../../../data/site';
-import { draftEntries, toCard } from '../../../data/reviews/catalog';
-import { articles } from '../../../data/reviews/articles';
-import { DRAFT_UPDATED } from '../../../data/reviews/drafts';
+import { useCases, shownItems, toCard } from '../../../data/reviews/catalog';
+import { publishedArticles } from '../../../data/articles';
+import { fixedHeadings } from '../../../data/articles/types';
+import { checkArticle, stripCites } from '../../../utils/articleCite';
+import { citeHtml } from '../../../utils/cite';
+import { organizationNode, websiteNode } from '../../../utils/org';
 
 export const getStaticPaths = (() =>
-  draftEntries.map(({ useCase, item }) => {
-    const article = articles[item.slug];
-    if (!article) throw new Error(`No sample article for draft review "${item.slug}" (src/data/reviews/articles.ts)`);
-    return { params: { usecase: useCase.slug, slug: item.slug }, props: { useCase, item, article } };
+  publishedArticles.map((article) => {
+    const useCase = useCases.find((u) => u.slug === article.useCase);
+    if (!useCase) throw new Error(`Article "${article.slug}" names unknown condition "${article.useCase}"`);
+    if (!useCase.items.some((i) => i.status === 'published' && i.article === article.slug))
+      throw new Error(`Article "${article.slug}" is not listed under "${useCase.slug}" in catalog.ts`);
+    return { params: { usecase: useCase.slug, slug: article.slug }, props: { useCase, article } };
   })) satisfies GetStaticPaths;
 
-const { useCase, item, article: a } = Astro.props;
+const { useCase, article: a } = Astro.props;
+const n = checkArticle(a);
+const cite = (t: string) => citeHtml(t, n);
 const origin = Astro.site?.href ?? '/';
-const url = new URL(item.path, origin).href;
+const path = `/reviews/${useCase.slug}/${a.slug}/`;
+const url = new URL(path, origin).href;
 const catPath = `/reviews/${useCase.slug}/`;
-const related = useCase.items.filter((i) => i.status !== 'draft' || i.slug !== item.slug).map(toCard);
-/** "Best TENS units for back pain" → "TENS units for back pain", for headings. */
-const bare = item.title.replace(/^(Best |Do )/, '').replace(/( work)?\?$/, '');
-const noun = /^[A-Z][a-z]/.test(bare) ? bare[0].toLowerCase() + bare.slice(1) : bare;
-/** Every H2 names the product, so a section still makes sense quoted alone. */
-const heads = {
-  picks: `Our picks for ${noun}`,
-  criteria: `How did we evaluate ${noun}?`,
-  whoFor: `Who should use ${noun}?`,
-  notFor: `Who should skip ${noun}?`,
-  doctor: 'When should you see a doctor?',
-  cost: `How much should you expect to pay for ${noun}?`,
-  faq: `Common questions about ${noun}`,
-  sources: 'Sources this review will cite',
-};
+const related = shownItems(useCase)
+  .filter((i) => !(i.status === 'published' && i.article === a.slug))
+  .map(toCard);
+const h = fixedHeadings(a);
 const toc = [
-  { id: 'picks', label: heads.picks },
-  { id: 'how-we-chose', label: heads.criteria },
-  { id: 'who-for', label: heads.whoFor },
-  { id: 'who-should-skip', label: heads.notFor },
-  { id: 'see-a-doctor', label: heads.doctor },
-  { id: 'cost', label: heads.cost },
-  { id: 'faq', label: heads.faq },
-  { id: 'sources', label: heads.sources },
+  ...a.sections.map((s) => ({ id: s.id, label: s.heading })),
+  ...(a.quotes?.length ? [{ id: 'authorities', label: h.quotes }] : []),
+  { id: 'who-for', label: h.whoFor },
+  { id: 'who-should-skip', label: h.notFor },
+  { id: 'see-a-doctor', label: h.doctor },
+  { id: 'cost', label: h.cost },
+  { id: 'faq', label: h.faq },
+  { id: 'sources', label: h.sources },
 ];
-const updatedLabel = new Date(DRAFT_UPDATED).toLocaleDateString('en-US', {
-  month: 'long',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const graph = {
   '@context': 'https://schema.org',
@@ -75,13 +69,17 @@ const graph = {
       headline: a.question,
       description: a.meta,
       inLanguage: 'en-US',
-      dateModified: DRAFT_UPDATED,
-      about: { '@type': 'Thing', name: item.title },
+      datePublished: a.published,
+      dateModified: a.updated,
+      about: { '@type': 'Thing', name: a.title },
+      abstract: stripCites(a.answer),
       audience: { '@type': 'PeopleAudience', audienceType: 'Patient' },
+      author: { '@id': new URL('#organization', origin).href },
       publisher: { '@id': new URL('#organization', origin).href },
       isPartOf: { '@id': new URL('#website', origin).href },
       breadcrumb: { '@id': `${url}#breadcrumb` },
-      /* No reviewedBy or lastReviewed: no physician has reviewed this draft. */
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.art-title', '.art-answer', '#takeaways-list'] },
+      citation: a.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, publisher: s.publisher, url: s.url })),
     },
     {
       '@type': 'BreadcrumbList',
@@ -89,123 +87,155 @@ const graph = {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Reviews', item: origin },
         { '@type': 'ListItem', position: 2, name: useCase.name, item: new URL(catPath, origin).href },
-        { '@type': 'ListItem', position: 3, name: item.title, item: url },
+        { '@type': 'ListItem', position: 3, name: a.title, item: url },
       ],
     },
     {
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
-      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripCites(f.a) } })),
     },
+    organizationNode(origin),
+    websiteNode(origin),
   ],
 };
 ---
 
-<Base title={`${a.question} — ${site.name}`} description={a.meta} modified={DRAFT_UPDATED} noindex>
+<Base title={a.seoTitle} description={a.meta} modified={a.updated} mdPath={path.replace(/\/$/, '.md')}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <ReviewsNav current={useCase.slug} />
 
   <main id="main">
     <div class="page">
-
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Reviews</a> <span aria-hidden="true">/</span> <a href={catPath}>{useCase.name}</a>
-        <span aria-hidden="true">/</span> <span>{item.title}</span>
+        <span aria-hidden="true">/</span> <span>{a.title}</span>
       </nav>
 
       <article class="art">
         <header class="art-head">
-          <p class="art-kicker">{item.type} · {item.format}</p>
+          <p class="art-kicker">{a.type} · {a.format}</p>
           <h1 class="art-title">{a.question}</h1>
-          <p class="art-answer">{a.answer}</p>
+          <p class="art-answer" set:html={cite(a.answer)} />
           <p class="art-byline">
-            <span>By the {site.name} editorial team</span>
-            <span class="pending-review"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Medical review: pending</span>
-            <span>Updated <time datetime={DRAFT_UPDATED}>{updatedLabel}</time></span>
+            <span>By the <a href="/team/">{site.name} editorial team</a></span>
+            <span class="checked"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>Fact-checked against {a.sources.length} sources</span>
+            <span>Updated <time datetime={a.updated}>{fmt(a.updated)}</time></span>
           </p>
-          <Disclosure />
         </header>
 
         <section class="box" aria-labelledby="takeaways">
           <h2 id="takeaways" class="box-head">Key takeaways</h2>
-          <ul class="list">{a.takeaways.map((t) => <li>{t}</li>)}</ul>
+          <ul class="list" id="takeaways-list">{a.takeaways.map((t) => <li set:html={cite(t)} />)}</ul>
         </section>
 
-        <PageToc items={toc} />
-
-        <section id="picks">
-          <h2>{heads.picks}</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th scope="col">Category</th><th scope="col">Best for</th><th scope="col">Pick</th></tr>
-              </thead>
-              <tbody>
-                {
-                  a.picks.map((p) => (
-                    <tr>
-                      <th scope="row">{p.label}</th>
-                      <td>{p.forWho}</td>
-                      <td class="pending">Chosen after testing</td>
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
-          </div>
-          <p class="note">Picks are named only after hands-on testing and medical review, and scored against <a href="/how-we-test/">rubric version {rubric.version}</a>. We do not accept payment for placement.</p>
-        </section>
-
-        <section id="how-we-chose">
-          <h2>{heads.criteria}</h2>
+        <section aria-labelledby="glance">
+          <h2 id="glance">{h.glance}</h2>
           <dl class="criteria">
             {
-              a.criteria.map((c) => (
+              a.atAGlance.map((r) => (
                 <div>
-                  <dt>{c.name}</dt>
-                  <dd>{c.why}</dd>
+                  <dt>{r.label}</dt>
+                  <dd set:html={cite(r.value)} />
                 </div>
               ))
             }
           </dl>
         </section>
 
+        <PageToc items={toc} />
+
+        {
+          a.sections.map((s) => (
+            <section id={s.id}>
+              <h2>{s.heading}</h2>
+              {s.paragraphs.map((p) => <p set:html={cite(p)} />)}
+              {s.bullets && <ul class="list">{s.bullets.map((b) => <li set:html={cite(b)} />)}</ul>}
+              {s.table && (
+                <div class="table-wrap">
+                  <table class:list={[{ 't-stack': s.table.columns.length > 2 }]}>
+                    <caption>{s.table.caption}</caption>
+                    <thead>
+                      <tr>{s.table.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((r) => (
+                        <tr>
+                          {r.map((cell, i) => (i === 0 ? <th scope="row" set:html={cite(cell)} /> : <td data-label={s.table!.columns[i]} set:html={cite(cell)} />))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))
+        }
+
+        {
+          a.quotes && a.quotes.length > 0 && (
+            <section id="authorities">
+              <h2>{h.quotes}</h2>
+              {a.quotes.map((q) => (
+                <figure class="quote">
+                  <blockquote>“{q.text}”</blockquote>
+                  <figcaption>
+                    {q.attribution}
+                    <sup class="cite"><a href={`#src-${n(q.sourceId)}`}>{n(q.sourceId)}</a></sup>
+                  </figcaption>
+                </figure>
+              ))}
+            </section>
+          )
+        }
+
         <section id="who-for">
-          <h2>{heads.whoFor}</h2>
-          <ul class="list">{a.whoFor.map((t) => <li>{t}</li>)}</ul>
+          <h2>{h.whoFor}</h2>
+          <ul class="list">{a.whoFor.map((t) => <li set:html={cite(t)} />)}</ul>
         </section>
 
         <section id="who-should-skip">
-          <h2>{heads.notFor}</h2>
-          <ul class="list">{a.notFor.map((t) => <li>{t}</li>)}</ul>
+          <h2>{h.notFor}</h2>
+          <ul class="list">{a.notFor.map((t) => <li set:html={cite(t)} />)}</ul>
         </section>
 
         <section id="see-a-doctor">
-          <h2>{heads.doctor}</h2>
-          <p>{a.doctor}</p>
+          <h2>{h.doctor}</h2>
+          <p set:html={cite(a.doctor)} />
         </section>
 
         <section id="cost">
-          <h2>{heads.cost}</h2>
-          <p>{a.cost}</p>
+          <h2>{h.cost}</h2>
+          <p set:html={cite(a.cost)} />
         </section>
 
         <section id="faq">
-          <h2>{heads.faq}</h2>
+          <h2>{h.faq}</h2>
           {
             a.faqs.map((f) => (
               <div class="faq">
                 <h3>{f.q}</h3>
-                <p>{f.a}</p>
+                <p set:html={cite(f.a)} />
               </div>
             ))
           }
         </section>
 
         <section id="sources">
-          <h2>{heads.sources}</h2>
-          <ul class="list list--plain">{a.sources.map((s) => <li>{s}</li>)}</ul>
-          <p class="note">The finished review links each statement to the page it came from.</p>
+          <h2>{h.sources}</h2>
+          <ol class="list list--plain sources">
+            {
+              a.sources.map((s, i) => (
+                <li id={`src-${i + 1}`}>
+                  {s.publisher}. <a href={s.url} rel="noopener">{s.title}</a>. {s.date}.
+                </li>
+              ))
+            }
+          </ol>
+          <p class="note">
+            Written and fact-checked by the {site.name} editorial team from the sources above. This page is general information, not medical
+            advice. Read our <a href="/editorial-policy/">editorial policy</a> and how to <a href="/corrections/">report an error</a>.
+          </p>
         </section>
       </article>
 
@@ -264,12 +294,12 @@ const graph = {
     font-size: 14px;
     color: var(--ink-70);
   }
-  .pending-review {
+  .checked {
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
-  .pending-review svg {
+  .checked svg {
     width: 16px;
     height: 16px;
     fill: none;
@@ -339,9 +369,41 @@ const graph = {
     font-weight: var(--font-heading-weight);
     font-size: 17px;
   }
-  .pending {
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 14px;
     color: var(--ink-70);
-    font-style: italic;
+    padding-bottom: 10px;
+  }
+  .quote {
+    margin: 0 0 20px;
+    padding: 18px 24px;
+    border-left: 3px solid var(--color-support);
+    background: var(--color-surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+  .quote blockquote {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 19px;
+    line-height: 29px;
+  }
+  .quote figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--ink-70);
+  }
+  .sources li {
+    scroll-margin-top: 80px;
+  }
+  .sources a {
+    word-break: break-word;
+  }
+  :global(.art sup.cite) {
+    font-size: 11px;
+    line-height: 0;
+    margin-left: 1px;
   }
   .art .note {
     font-size: 14px;
@@ -392,3 +454,4 @@ const graph = {
     }
   }
 </style>
+

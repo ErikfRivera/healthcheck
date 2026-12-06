@@ -12,19 +12,13 @@ import StructuredData from '../components/StructuredData.astro';
 import HubSearch from '../components/hub/HubSearch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
-import { hub, ledger, standard } from '../data/homeVariants';
-import { hubPage as h, useCases, productTypes, toCard } from '../data/reviews/catalog';
+import { hub, standard } from '../data/homeVariants';
+import { hubPage as h, hubLedger, useCases, productTypes, shownItems, toCard, typeCount } from '../data/reviews/catalog';
 import { icons, tones } from '../data/reviews/icons';
 import { never, trustCopy, trustPage, trustPath } from '../data/trust';
 
-const count = (u: (typeof useCases)[number]) => ({
-  reviewed: u.items.filter((i) => i.status === 'reviewed').length,
-  planned: u.items.filter((i) => i.status === 'draft').length,
-});
-const allItems = useCases.flatMap((u) => u.items);
-/** Preventive scans count every published scan review; other types count drafts. */
-const typeCount = (t: string) =>
-  t === 'Preventive scans' ? ledger.reviewed : allItems.filter((i) => i.status === 'draft' && i.type === t).length;
+/** Only published pages are shown; planned reviews are not listed. */
+const types = productTypes.filter((t) => typeCount(t.name) > 0);
 ---
 
 <Base title={`${h.title} — ${site.name}`} description={h.metaDescription} mdPath="/index.md">
@@ -42,7 +36,7 @@ const typeCount = (t: string) =>
           <span>
             {h.trustLine}
             <span class="hero-ledger">
-              <span class="tnum">{ledger.reviewed}</span> {h.ledger.reviewed}, <span class="tnum">{ledger.sources}</span> {h.ledger.sources}, {h.ledger.latest} <span class="tnum">{ledger.latestReviewLabel}</span>.
+              <span class="tnum">{hubLedger.published}</span> {h.ledger.reviewed}, <span class="tnum">{hubLedger.sources}</span> {h.ledger.sources}, {h.ledger.latest} <span class="tnum">{hubLedger.latestLabel}</span>.
             </span>
           </span>
         </p>
@@ -58,7 +52,7 @@ const typeCount = (t: string) =>
         <ul class="pills">
           {
             useCases.map((u) => {
-              const c = count(u);
+              const c = shownItems(u).length;
               const t = tones[u.slug];
               return (
                 <li>
@@ -70,7 +64,7 @@ const typeCount = (t: string) =>
                     </span>
                     <span class="pill-text">
                       <span class="pill-name">{u.name}</span>
-                      <span class="pill-count tnum">{h.countLine(c.reviewed, c.planned)}</span>
+                      <span class="pill-count tnum">{h.countLine(c)}</span>
                     </span>
                   </a>
                 </li>
@@ -85,6 +79,7 @@ const typeCount = (t: string) =>
       <section class="mod" id="latest">
         <h2 class="sec-head">{h.latest.heading}</h2>
         <div class="row">{h.latest.side.map((c) => <ReviewCard c={c} />)}</div>
+        <div class="row row--more">{h.latest.more.map((c) => <ReviewCard c={c} />)}</div>
       </section>
 
       {
@@ -99,7 +94,7 @@ const typeCount = (t: string) =>
               </a>
             </div>
             <div class="row">
-              {u.items.map((i) => (
+              {shownItems(u).map((i) => (
                 <ReviewCard c={toCard(i)} />
               ))}
             </div>
@@ -114,7 +109,7 @@ const typeCount = (t: string) =>
         <p class="mod-note">{h.formatsNote}</p>
         <ul class="types">
           {
-            productTypes.map((t) => (
+            types.map((t) => (
               <li>
                 <span class="type-name">{t.name}</span>
                 <span class="type-blurb">{t.blurb}</span>
@@ -331,6 +326,9 @@ const typeCount = (t: string) =>
     display: grid;
     gap: 36px 28px;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .row--more {
+    margin-top: 40px;
   }
   /* Phones: each module becomes a sideways strip. Same breakpoint as the nav. */
   @media (max-width: 720px) {

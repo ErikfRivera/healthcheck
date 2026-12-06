@@ -110,7 +110,7 @@ const apa = statsCopy.citeApa({ title: page.title, updated: page.updated, url: p
         {t.chart && <BarChart chart={t.chart} citeN={n(t.chart.sourceId)} />}
         {t.table && (
           <div class="table-wrap">
-            <table>
+            <table class:list={[{ 't-stack': t.table.columns.length > 2 }]}>
               <caption>
                 {t.table.caption}{' '}
                 <a href={`#src-${n(t.table.sourceId)}`} class="tnum">[{n(t.table.sourceId)}]</a>
@@ -120,7 +120,7 @@ const apa = statsCopy.citeApa({ title: page.title, updated: page.updated, url: p
               </thead>
               <tbody>
                 {t.table.rows.map((r) => (
-                  <tr>{r.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td class="tnum">{cell}</td>))}</tr>
+                  <tr>{r.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td class="tnum" data-label={t.table!.columns[i]}>{cell}</td>))}</tr>
                 ))}
               </tbody>
             </table>

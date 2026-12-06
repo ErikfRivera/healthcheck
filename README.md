@@ -29,7 +29,8 @@ src/
   data/scans/<slug>.ts  One file per scan: the full, sourced page content
   data/scans/types.ts   The scan content model, with the writing rules
   data/reviews/         The reviews hub: catalog.ts (conditions, cards, homepage
-                        copy), articles.ts (SAMPLE draft review content)
+                        copy), articles.ts (planning notes for draft reviews)
+  data/articles/        Published evidence guides, one file per guide
   layouts/Base.astro    Document shell, fonts, metadata, social/OG tags
   components/           One component per page section
   pages/                index, /scans/ hub, per-scan pages, SEO/agent endpoints
@@ -48,27 +49,31 @@ markup. This extends to the Markdown mirrors: `src/utils/markdown.ts` renders
 the same constants the components do, so the HTML and Markdown versions of a
 page cannot drift apart.
 
-## Reviews hub and draft reviews
+## Reviews hub and published guides
 
-The homepage (`src/pages/index.astro`) is the reviews hub: reviews grouped by
-condition, built from `src/data/reviews/catalog.ts`. Each condition has a page
-at `/reviews/<condition>/`, and each planned review has a draft article at
-`/reviews/<condition>/<slug>/`.
+The homepage (`src/pages/index.astro`) is the reviews hub: published pages
+grouped by condition, built from `src/data/reviews/catalog.ts`. Each condition
+has a page at `/reviews/<condition>/`, and each published evidence guide a page
+at `/reviews/<condition>/<slug>/` with a Markdown twin at `<slug>.md`.
 
-Draft articles are **sample content** (`src/data/reviews/articles.ts`) that show
-the layout every finished review follows, built for search and AI answer
-engines: a question-shaped H1, a two-sentence answer first, key takeaways, a
-picks table, selection criteria, question-shaped H2s (who it is for, who should
-skip it, when to see a doctor, cost), a visible FAQ mirrored in `FAQPage`
-JSON-LD, the sources it will cite, a breadcrumb and an updated date.
+Evidence guides live in `src/data/articles/<slug>.ts` (shape and rules in
+`src/data/articles/types.ts`, registry in `index.ts`), and are listed in the
+catalog with `article('<slug>')`. They are written for search and AI answer
+engines: a question-shaped H1, a two-sentence answer, key takeaways, an
+at-a-glance table, question-shaped H2s that lead with their answer, quotes
+from health authorities, who it suits and who should skip it, when to see a
+doctor, cost, a visible FAQ mirrored in `FAQPage` JSON-LD, and numbered
+sources. Every figure cites a source with `[src:id]`; the build fails on an
+unknown id or a source nothing cites (`src/utils/articleCite.ts`).
 
-Until a physician has reviewed it, a draft shows "Medical review: pending",
-names no reviewer (on the page or in JSON-LD), is `noindex`, and is left out of
-the sitemap; so is any condition page that still lists a draft. Publishing
-unreviewed pages in bulk is what Google treats as scaled content abuse, which
-weighs heaviest on health sites. To publish a review: replace the sample
-content with tested picks and sourced claims, add the reviewer, and drop the
-draft status.
+Evidence guides summarize published research and guideline positions. They
+are written and fact-checked by the editorial team, are not hands-on product
+tests (no picks, scores or rankings) and credit no physician until one has
+read the page.
+
+Draft entries in the catalog (`status: 'draft'`) are planning notes for future
+scored reviews (`src/data/reviews/articles.ts`). They get no page and are not
+shown on the homepage or condition pages.
 
 ## Trust pages, rubric and disclosure
 

@@ -17,7 +17,8 @@ import {
   mriFloridaHub,
   type Scan,
 } from '../data/site';
-import { hubPage, useCases, productTypes, toCard, type CatalogItem } from '../data/reviews/catalog';
+import { hubPage, hubLedger, useCases, productTypes, shownItems, toCard, typeCount, type CatalogItem } from '../data/reviews/catalog';
+import { publishedArticles } from '../data/articles';
 import { hub, ledger, standard } from '../data/homeVariants';
 import {
   florida,
@@ -152,24 +153,24 @@ export function renderHomeMarkdown(): string {
     const c = toCard(i);
     return i.status === 'reviewed'
       ? `- [${c.title}](${c.href!.replace(/\/$/, '.md')}): ${stripCites(c.dek)} (medically reviewed ${c.review.kind === 'reviewed' ? c.review.date : ''})`
-      : `- ${c.title}: ${c.dek} (in progress, not yet medically reviewed)`;
+      : `- [${c.title}](${c.href!.replace(/\/$/, '.md')}): ${c.dek} (updated ${c.review.kind === 'editorial' ? c.review.date : ''})`;
   };
   return [
     `# ${hubPage.headline}`,
     '',
     hubPage.deck,
     '',
-    `${hubPage.trustLine} ${ledger.reviewed} ${hubPage.ledger.reviewed}, ${ledger.sources} ${hubPage.ledger.sources}, ${hubPage.ledger.latest} ${ledger.latestReviewLabel}.`,
+    `${hubPage.trustLine} ${hubLedger.published} ${hubPage.ledger.reviewed}, ${hubLedger.sources} ${hubPage.ledger.sources}, ${hubPage.ledger.latest} ${hubLedger.latestLabel}.`,
     '',
     `## ${hubPage.exploreHeading}`,
     '',
-    useCases.map((u) => [`### ${u.name}`, '', u.blurb + '.', '', u.items.map(itemLine).join('\n')].join('\n')).join('\n\n'),
+    useCases.map((u) => [`### ${u.name}`, '', u.blurb + '.', '', shownItems(u).map(itemLine).join('\n')].join('\n')).join('\n\n'),
     '',
     `## ${hubPage.typesHeading}`,
     '',
     hubPage.formatsNote,
     '',
-    productTypes.map((t) => `- **${t.name}**: ${t.blurb}`).join('\n'),
+    productTypes.filter((t) => typeCount(t.name) > 0).map((t) => `- **${t.name}**: ${t.blurb}`).join('\n'),
     '',
     `## ${hubPage.trustHeading}`,
     '',
@@ -514,9 +515,9 @@ export async function renderLlmsTxt(origin: URL | undefined): Promise<string> {
   const line = (p: Page) => `- [${p.title}](${abs(p.mdPath)}): ${p.blurb}`;
   const under = (prefix: string) => pages.filter((p) => p.path.startsWith(prefix));
   const trustPaths = new Set(trustPages.map((t) => trustPath(t.slug)));
-  /* Condition pages with every review published; drafts are left out, as in the sitemap. */
+  /* Condition pages with something published, as in the sitemap. */
   const conditions = useCases
-    .filter((u) => u.items.every((i) => i.status === 'reviewed'))
+    .filter((u) => shownItems(u).length > 0)
     .map((u) => `- [${u.name} reviews](${abs(`/reviews/${u.slug}/`)}): ${u.blurb}.`);
   const section = (heading: string, lines: string[]) => (lines.length ? [`## ${heading}`, '', lines.join('\n'), ''] : []);
   return [
@@ -527,6 +528,10 @@ export async function renderLlmsTxt(origin: URL | undefined): Promise<string> {
     `Pages are linked to their Markdown versions where one exists. Statistics and guideline positions are cited to their sources on each page. ${footer.disclaimer}`,
     '',
     ...section('Start here', [line(pages[0]), ...conditions]),
+    ...section(
+      'Supplements, at-home tests and health products',
+      publishedArticles.map((a) => `- [${a.title}](${abs(`/reviews/${a.useCase}/${a.slug}.md`)}): ${a.dek}`),
+    ),
     ...section('Preventive scans and screening tests', under('/scans/').map(line)),
     ...section('MRI prices in Florida', under('/fl/mri/').map(line)),
     ...section(

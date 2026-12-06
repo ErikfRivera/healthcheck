@@ -6,16 +6,12 @@ import { cities, floridaUpdated } from './src/data/locations/index.ts';
 import { statsPages } from './src/data/statistics/index.ts';
 import { useCases, hubPage } from './src/data/reviews/catalog.ts';
 import { reviewers } from './src/data/reviewers.ts';
+import { publishedArticles } from './src/data/articles/index.ts';
 import { diabeticGiftGuide } from './src/data/guides/diabetic-gift-guide.ts';
 import { trustPages } from './src/data/trust.ts';
 
-/** Pages under /reviews/ that are noindex: every draft, and each condition page that still lists one. */
-const draftPaths = new Set(
-  useCases.flatMap((u) => {
-    const drafts = u.items.filter((i) => i.status === 'draft');
-    return drafts.length ? [`/reviews/${u.slug}/`, ...drafts.map((d) => d.path)] : [];
-  }),
-);
+/** Condition pages that list no published page are noindex. Draft reviews get no page at all. */
+const draftPaths = new Set(useCases.filter((u) => u.items.every((i) => i.status === 'draft')).map((u) => `/reviews/${u.slug}/`));
 
 const site = 'https://www.healthcheck.org';
 
@@ -30,7 +26,7 @@ const newest = scans.map((s) => s.updated).sort().at(-1);
 /** @type {Map<string, string | undefined>} */
 const lastmod = new Map();
 // The homepage also moves when its own copy changes (hubPage.updated).
-lastmod.set(`${site}/`, [hubPage.updated, newest].sort().at(-1));
+lastmod.set(`${site}/`, [hubPage.updated, newest, ...publishedArticles.map((a) => a.updated)].sort().at(-1));
 lastmod.set(`${site}/scans/`, newest);
 for (const s of scans) lastmod.set(`${site}/scans/${s.slug}/`, s.updated);
 // The Florida MRI hub moves with the newest of its own content and its cities.
@@ -43,9 +39,18 @@ lastmod.set(`${site}/${diabeticGiftGuide.slug}/`, diabeticGiftGuide.updated);
 for (const p of trustPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
 // A published condition page moves with the newest review it lists; a reviewer's
 // profile with their latest review.
+for (const a of publishedArticles) lastmod.set(`${site}/reviews/${a.useCase}/${a.slug}/`, a.updated);
 for (const u of useCases) {
-  const dates = u.items.map((i) => (i.status === 'reviewed' ? scans.find((s) => s.slug === i.scan)?.updated : undefined));
-  if (dates.every(Boolean)) lastmod.set(`${site}/reviews/${u.slug}/`, dates.sort().at(-1));
+  const dates = u.items
+    .map((i) =>
+      i.status === 'reviewed'
+        ? scans.find((s) => s.slug === i.scan)?.updated
+        : i.status === 'published'
+          ? publishedArticles.find((a) => a.slug === i.article)?.updated
+          : undefined,
+    )
+    .filter(Boolean);
+  if (dates.length) lastmod.set(`${site}/reviews/${u.slug}/`, dates.sort().at(-1));
 }
 for (const r of Object.values(reviewers)) {
   const latest = scans.filter((s) => s.reviewedBy?.reviewer === r.id).map((s) => s.reviewedBy?.date).filter(Boolean).sort().at(-1);
@@ -58,7 +63,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
-      // The homepage design previews (/home-v1/ … /home-v4/, /home-pitch/) are noindex, as are draft reviews.
+      // The homepage design previews (/home-v1/ … /home-v4/, /home-pitch/) are noindex, as are condition pages with nothing published.
       filter: (page) => !/\/home-(v\d|pitch)\/$/.test(page) && !draftPaths.has(new URL(page).pathname),
       serialize(item) {
         const date = lastmod.get(item.url);

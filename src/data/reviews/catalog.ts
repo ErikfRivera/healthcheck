@@ -15,8 +15,9 @@
  * physician only after they have read the finished page (reviewers.ts).
  * Entries with `scan` point at one of the twelve real, reviewed scan pages.
  */
-import { products, type ProductRow } from '../homeVariants';
+import { products, ledger, type ProductRow } from '../homeVariants';
 import { icon, tones, defaultTone } from './icons';
+import { publishedArticles, articleBySlug } from '../articles';
 
 export type ProductType =
   | 'Preventive scans'
@@ -50,7 +51,13 @@ export interface ScanRef {
   thumb: string;
 }
 
-export type CatalogItem = DraftReview | ScanRef;
+/** A published evidence article (src/data/articles/), at /reviews/<use case>/<slug>/. */
+export interface ArticleRef {
+  status: 'published';
+  article: string;
+}
+
+export type CatalogItem = DraftReview | ScanRef | ArticleRef;
 
 export interface UseCase {
   slug: string;
@@ -71,6 +78,10 @@ const draft = (title: string, dek: string, type: ProductType, format: Format, th
   path: '',
 });
 const scan = (slug: string, thumb: string): ScanRef => ({ status: 'reviewed', scan: slug, thumb });
+const article = (slug: string): ArticleRef => {
+  if (!publishedArticles.some((a) => a.slug === slug)) throw new Error(`No published article "${slug}" (src/data/articles/index.ts)`);
+  return { status: 'published', article: slug };
+};
 
 export const productTypes: { name: ProductType; blurb: string }[] = [
   { name: 'Preventive scans', blurb: 'MRI, CT, ultrasound and DEXA, bought without a referral' },
@@ -91,7 +102,7 @@ export const useCases: UseCase[] = [
       draft('Best continuous glucose monitors', 'How over-the-counter and prescription CGMs compare on accuracy, wear time, apps and cost.', 'Devices and wearables', 'Best of', 'CGM'),
       draft('Best blood glucose meters', 'Fingerstick meters compared on accuracy standards, strip prices and ease of use.', 'Devices and wearables', 'Best of', 'Meter'),
       draft('Best diabetic socks', 'What non-binding, seamless and moisture-wicking socks do, and who needs them.', 'Footwear and apparel', 'Best of', 'Socks'),
-      draft('At-home A1C test kits', 'How mail-in and instant A1C kits compare with a lab test, and when to use one.', 'At-home tests', 'Review', 'A1C'),
+      article('at-home-a1c-test-kits'),
     ],
   },
   {
@@ -100,8 +111,8 @@ export const useCases: UseCase[] = [
     blurb: 'Shoes, devices and creams for numb or painful feet',
     items: [
       draft('Best shoes for peripheral neuropathy', 'What podiatrists look for in shoes for numb feet: depth, seams, width and support.', 'Footwear and apparel', 'Best of', 'Shoes'),
-      draft('Red light therapy devices for neuropathy', 'What the evidence says about light therapy for nerve pain, and what the devices cost.', 'Devices and wearables', 'Review', 'Light'),
-      draft('Topical creams for nerve pain', 'Capsaicin, lidocaine and menthol creams compared on evidence, strength and side effects.', 'Pain relief and mobility', 'Compared', 'Cream'),
+      article('topical-creams-for-nerve-pain'),
+      article('red-light-therapy-for-neuropathy'),
       draft('Best foot massagers for neuropathy', 'Which massagers are safe for reduced sensation, and which to avoid.', 'Pain relief and mobility', 'Best of', 'Massage'),
     ],
   },
@@ -110,10 +121,10 @@ export const useCases: UseCase[] = [
     name: 'Back pain',
     blurb: 'Relief devices, supports and better sleep for your back',
     items: [
-      draft('Best TENS units for back pain', 'How home TENS units work, what the trials show, and how models compare.', 'Pain relief and mobility', 'Best of', 'TENS'),
+      article('tens-units-for-back-pain'),
       draft('Best mattresses for back pain', 'Firmness, support and trial periods, measured against what the research says.', 'Sleep products', 'Best of', 'Bed'),
       draft('Lumbar support cushions', 'Office and car cushions compared on shape, firmness and adjustability.', 'Pain relief and mobility', 'Compared', 'Lumbar'),
-      draft('Do posture correctors work?', 'What braces and wearable posture trainers can and cannot do for back pain.', 'Pain relief and mobility', 'Review', 'Brace'),
+      article('do-posture-correctors-work'),
     ],
   },
   {
@@ -133,7 +144,7 @@ export const useCases: UseCase[] = [
     blurb: 'Braces, heat and supplements for knees, hands and hips',
     items: [
       draft('Best knee braces for arthritis', 'Sleeves, hinged and unloader braces compared, and who each one suits.', 'Pain relief and mobility', 'Best of', 'Knee'),
-      draft('Glucosamine and chondroitin', 'What the large trials found, and whether the supplements are worth the money.', 'Supplements', 'Review', 'Gluco'),
+      article('glucosamine-and-chondroitin'),
       draft('Best heating pads', 'Electric, microwavable and wearable heat compared on safety and auto shut-off.', 'Pain relief and mobility', 'Best of', 'Heat'),
     ],
   },
@@ -143,8 +154,9 @@ export const useCases: UseCase[] = [
     blurb: 'Tracking, snoring and what actually helps you sleep',
     items: [
       draft('Best sleep trackers', 'Rings, watches and bedside devices compared against lab sleep studies.', 'Devices and wearables', 'Best of', 'Ring'),
-      draft('Anti-snoring devices', 'Mouthguards, nasal dilators and chin straps, and when snoring needs a doctor.', 'Sleep products', 'Compared', 'Snore'),
-      draft('Melatonin supplements', 'Dose, timing and label accuracy, and who melatonin helps.', 'Supplements', 'Review', 'Mel'),
+      article('melatonin-supplements'),
+      article('magnesium-for-sleep'),
+      article('anti-snoring-devices'),
     ],
   },
   {
@@ -153,7 +165,7 @@ export const useCases: UseCase[] = [
     blurb: 'Bone density, supplements and fall safety',
     items: [
       scan('dexa-scan', 'DEXA'),
-      draft('Calcium and vitamin D supplements', 'How much you need, what the trials found on fractures, and how products compare.', 'Supplements', 'Review', 'Vit D'),
+      article('calcium-and-vitamin-d-supplements'),
       draft('Best fall-detection devices', 'Pendants and watches that call for help, compared on detection, range and fees.', 'Devices and wearables', 'Best of', 'Alert'),
     ],
   },
@@ -166,6 +178,9 @@ export const useCases: UseCase[] = [
 ];
 
 for (const u of useCases) for (const i of u.items) if (i.status === 'draft') i.path = `/reviews/${u.slug}/${i.slug}/`;
+
+/** What a reader sees under a condition: published pages only. Drafts are planning notes and are not shown. */
+export const shownItems = (u: UseCase) => u.items.filter((i) => i.status !== 'draft');
 
 /** Every draft review with the use case it sits under. */
 export const draftEntries = useCases.flatMap((u) =>
@@ -189,16 +204,41 @@ export interface Card {
   dek: string;
   review:
     | { kind: 'reviewed'; name: string; credential: string; path: string; date: string }
+    | { kind: 'editorial'; date: string }
     | { kind: 'draft' };
 }
 
 /** The condition an entry is filed under; a scan may sit under several, the first wins. */
 const useCaseOf = (item: CatalogItem) =>
   useCases.find((u) =>
-    u.items.some((i) => (item.status === 'reviewed' ? i.status === 'reviewed' && i.scan === item.scan : i === item)),
+    u.items.some((i) =>
+      item.status === 'reviewed'
+        ? i.status === 'reviewed' && i.scan === item.scan
+        : item.status === 'published'
+          ? i.status === 'published' && i.article === item.article
+          : i === item,
+    ),
   );
 
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
 export function toCard(item: CatalogItem): Card {
+  if (item.status === 'published') {
+    const a = articleBySlug(item.article);
+    return {
+      key: a.slug,
+      href: `/reviews/${a.useCase}/${a.slug}/`,
+      title: a.title,
+      kicker: a.type,
+      corner: a.format,
+      thumb: a.thumb,
+      icon: icon(a.thumb),
+      tone: tones[a.useCase] || defaultTone,
+      dek: a.dek,
+      review: { kind: 'editorial', date: fmtDate(a.updated) },
+    };
+  }
   const u = useCaseOf(item);
   const look = { icon: icon(item.thumb), tone: (u && tones[u.slug]) || defaultTone };
   if (item.status === 'reviewed') {
@@ -232,13 +272,36 @@ export function toCard(item: CatalogItem): Card {
 
 export const catalogCounts = {
   useCases: useCases.length,
+  articles: publishedArticles.length,
   drafts: useCases.flatMap((u) => u.items).filter((i) => i.status === 'draft').length,
   reviewed: products.length,
 };
 
+/* — homepage figures, computed from what is published ───────────────── */
+
+const fmtShort = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const newestArticle = publishedArticles.map((a) => a.updated).sort().at(-1) ?? '';
+const latestPage = [newestArticle, ledger.latestReview].sort().at(-1) as string;
+
+/** True by construction: counts only pages that exist. */
+export const hubLedger = {
+  published: ledger.reviewed + publishedArticles.length,
+  scans: ledger.reviewed,
+  articles: publishedArticles.length,
+  sources: ledger.sources + publishedArticles.reduce((n, a) => n + a.sources.length, 0),
+  latest: latestPage,
+  latestLabel: fmtShort(latestPage),
+};
+
+/** Published pages filed under a product type (scan reviews count as preventive scans). */
+export const typeCount = (t: ProductType) =>
+  t === 'Preventive scans' ? ledger.reviewed : publishedArticles.filter((a) => a.type === t).length;
+
 /* — homepage copy (/) ─────────────────────────────────────────────────── */
 
 const scanCards = (slugs: [string, string][]) => slugs.map(([s, t]) => toCard(scan(s, t)));
+const articleCards = publishedArticles.map((a) => toCard({ status: 'published', article: a.slug }));
 
 export const hubPage = {
   /** <title>, without the site name. */
@@ -246,28 +309,25 @@ export const hubPage = {
   /** Date the homepage's own content last changed; scans move it too. */
   updated: '2026-12-05',
   metaDescription:
-    'Independent, sourced, medically reviewed research on the health products and scans you pay for yourself: the evidence, the cost and who should skip it.',
+    'Independent, sourced research on the health products, supplements, tests and scans you pay for yourself: what the evidence shows, what it costs and who should skip it.',
   /** The homepage H1. */
   headline: 'Independent research for every health purchase',
-  deck: 'Plain, sourced reviews of the health products and services sold straight to consumers, starting with evidence reviews of preventive scans and screening tests. Find what the evidence shows, who should skip it, and what it costs.',
+  deck: 'Plain, sourced guides to the health products and services sold straight to consumers: supplements, at-home tests, pain-relief devices, sleep aids and preventive scans. Find what the evidence shows, who should skip it, and what it costs.',
   exploreHeading: 'Explore by condition',
-  allLink: (name: string) => `All ${name.toLowerCase()} reviews`,
-  trustLine: 'Every published review is checked by a named physician and cites its sources.',
-  /** Labels for the count line under the trust line. The published pages are evidence reviews, not scored product reviews. */
-  ledger: { reviewed: 'evidence reviews published', sources: 'sources cited', latest: 'latest on' },
+  allLink: (name: string) => `All ${name.toLowerCase()} guides`,
+  trustLine: 'Every page cites its sources and is fact-checked by our editors; scan reviews are also checked by a named physician.',
+  /** Labels for the count line under the trust line. The published pages are evidence guides and reviews, not scored product tests. */
+  ledger: { reviewed: 'evidence guides and reviews published', sources: 'sources cited', latest: 'latest on' },
   latest: {
-    heading: 'Latest reviews',
-    lead: scanCards([['full-body-mri', 'MRI']])[0],
-    side: scanCards([
-      ['multi-cancer-blood-test', 'Labs'],
-      ['coronary-calcium-ct', 'CT'],
-      ['comprehensive-blood-panel', 'Labs'],
-    ]),
+    heading: 'Latest guides and reviews',
+    lead: articleCards[0],
+    side: articleCards.slice(1, 4),
+    /** A second row under the lead, so the newest work fills the top of the page. */
+    more: [...articleCards.slice(4, 6), ...scanCards([['full-body-mri', 'MRI'], ['coronary-calcium-ct', 'CT']])],
   },
   typesHeading: 'Browse by product type',
-  formatsNote: 'Every review is one of three kinds: a “best of” roundup, a single-product review, or a head-to-head comparison.',
+  formatsNote: 'Each page is an evidence review of one product or test, or a head-to-head comparison of the options.',
   trustHeading: 'How we review',
   guidesHeading: 'Guides and data',
-  countLine: (reviewed: number, planned: number) =>
-    [reviewed && `${reviewed} reviewed`, planned && `${planned} in progress`].filter(Boolean).join(' · '),
+  countLine: (published: number) => `${published} ${published === 1 ? 'guide' : 'guides'}`,
 };

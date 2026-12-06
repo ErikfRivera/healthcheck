@@ -15,6 +15,7 @@
 import { scans } from './scans';
 import { reviewers, reviewCopy } from './reviewers';
 import { draftEntries } from './reviews/catalog';
+import { publishedArticles } from './articles';
 
 export type Block =
   | { p: string }
@@ -182,7 +183,8 @@ export const status = {
   inProgress: draftEntries.length,
   /** Product reviews published with test evidence and a score. None yet. */
   testedProducts: 0,
-  line: `As of ${fmt(rubric.effective)}, HealthCheck has published ${reviewedScans.length} medically reviewed pages citing ${sourceCount} sources, all on preventive scans and screening tests. ${draftEntries.length} product reviews are in progress. None has been published, and no product has a score yet: a score appears only with the test evidence behind it.`,
+  articles: publishedArticles.length,
+  line: `HealthCheck has published ${reviewedScans.length} medically reviewed pages on preventive scans and screening tests, citing ${sourceCount} sources, and ${publishedArticles.length} evidence guides to supplements, at-home tests and health products, written and fact-checked by our editors from ${publishedArticles.reduce((n, a) => n + a.sources.length, 0)} sources. The evidence guides summarize published research and guidelines; they are not hands-on tests. ${draftEntries.length} scored product reviews are in progress. None has been published, and no product has a score yet: a score appears only with the test evidence behind it.`,
 } as const;
 
 /* — the pages ─────────────────────────────────────────────────────────── */
@@ -200,8 +202,8 @@ export const trustPages: TrustPage[] = [
     slug: 'about',
     title: 'About HealthCheck',
     metaDescription:
-      'HealthCheck.org is an independent publisher of sourced, medically reviewed research on health purchases. Who owns it, how it is funded and what it publishes.',
-    deck: 'HealthCheck is an independent publisher of sourced, medically reviewed research on the health products and services people buy for themselves. We sell no products of our own, and no company can pay for a review or a ranking.',
+      'HealthCheck.org is an independent publisher of sourced research on health purchases. Who owns it, how it is funded and what it publishes.',
+    deck: 'HealthCheck is an independent publisher of sourced research on the health products and services people buy for themselves. We sell no products of our own, and no company can pay for a review or a ranking.',
     updated: UPDATED,
     sections: [
       {

@@ -1,8 +1,7 @@
 ---
 /**
  * A condition page, e.g. /reviews/diabetes/: question H1, two-sentence
- * answer, then every review filed under that condition. Noindex while any of
- * its reviews is still a draft (sample content).
+ * answer, then every published page filed under that condition.
  */
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
@@ -10,7 +9,7 @@ import ReviewsNav from '../../../components/hub/ReviewsNav.astro';
 import ReviewCard from '../../../components/hub/ReviewCard.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { site } from '../../../data/site';
-import { useCases, toCard } from '../../../data/reviews/catalog';
+import { useCases, shownItems, toCard } from '../../../data/reviews/catalog';
 import { useCaseIntros } from '../../../data/reviews/articles';
 import { organizationNode, websiteNode } from '../../../utils/org';
 import { metaTrim } from '../../../utils/inline';
@@ -24,8 +23,8 @@ export const getStaticPaths = (() =>
 
 const { useCase, intro } = Astro.props;
 const description = intro.metaDescription ?? metaTrim(intro.answer);
-const cards = useCase.items.map(toCard);
-const hasDrafts = useCase.items.some((i) => i.status === 'draft');
+/* Only published pages are listed; planned reviews are not shown. */
+const cards = shownItems(useCase).map(toCard);
 const origin = Astro.site?.href ?? '/';
 const url = new URL(`/reviews/${useCase.slug}/`, origin).href;
 
@@ -67,7 +66,7 @@ const graph = {
 };
 ---
 
-<Base title={intro.docTitle ?? `${useCase.name} product reviews — ${site.name}`} description={description} noindex={hasDrafts}>
+<Base title={intro.docTitle ?? `${useCase.name} product reviews — ${site.name}`} description={description} noindex={cards.length === 0}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <ReviewsNav current={useCase.slug} />
 

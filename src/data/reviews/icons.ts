@@ -47,6 +47,10 @@ export const icons: Record<string, string> = {
   DEXA: 'M4 20h16M6 20V9h12v11M9 9V6h6v3M10 13h4',
   Skin: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM9 10h.01M14 9h.01M11 14h.01M15 14h.01',
   Labs: 'M9 3h6M10 3v13a2 2 0 0 0 4 0V3M10 10h4M5 21h14',
+
+  /* social profiles (footer) */
+  facebook: 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z',
+  instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01',
 };
 
 export const icon = (key: string) => icons[key] ?? icons['cancer-screening'];

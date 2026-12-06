@@ -14,6 +14,7 @@ import { advertise, archive, footer, mriFloridaHub, scans, scansIndex, site } fr
 import { statsPages } from '../data/statistics';
 import { diabeticGiftGuide } from '../data/guides/diabetic-gift-guide';
 import { useCases } from '../data/reviews/catalog';
+import { icons } from '../data/reviews/icons';
 import { trustPages, trustPage, trustPath, trustCopy } from '../data/trust';
 
 const trustLink = (slug: string) => ({ label: trustPage(slug).title, href: trustPath(slug) });
@@ -55,6 +56,19 @@ const columns = [
       <div class="footer-brand">
         <p class="footer-tagline">{footer.tagline}</p>
         <a class="btn btn-primary" href={advertise.path}>{advertise.title}</a>
+        <ul class="footer-social" aria-label={footer.socialLabel}>
+          {
+            footer.social.map((s) => (
+              <li>
+                <a href={s.href} rel="me noopener" target="_blank" aria-label={`${site.name} on ${s.label}`}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d={icons[s.icon]} />
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       {
         columns.map((col) => (
@@ -138,6 +152,32 @@ const columns = [
     line-height: 1.3;
     margin: 0 0 20px;
     max-width: 22ch;
+  }
+  .footer-social {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    gap: 12px;
+  }
+  .footer-social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--ink-78);
+  }
+  .footer-social a:hover {
+    color: var(--color-support);
+  }
+  .footer-social svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .footer-heading {
     color: var(--color-text);

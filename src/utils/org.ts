@@ -26,6 +26,7 @@ export function organizationNode(origin: string) {
     actionableFeedbackPolicy: abs('/contact/'),
     ownershipFundingInfo: abs('/how-we-make-money/'),
     masthead: abs('/team/'),
+    sameAs: footer.social.map((s) => s.href),
   };
 }
 

@@ -353,6 +353,12 @@ export const footer = {
   /** Column headings. The `company` links repeat in the dark strip. */
   columns: { reviews: 'Reviews by condition', scans: 'Preventive scans', guides: 'Guides and data', company: 'HealthCheck' },
   howWeReview: 'How we review',
+  /** HealthCheck's own social profiles. Shown in the footer and listed as the Organization's `sameAs`. */
+  social: [
+    { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/healthcheckorg' },
+    { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/healthcheckorg' },
+  ],
+  socialLabel: 'Follow HealthCheck',
 } as const;
 
 /**

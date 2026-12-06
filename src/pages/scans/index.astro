@@ -86,7 +86,7 @@ const graph = {
 
         <h2 class="table-heading" id="compare">{scansIndex.tableHeading}</h2>
         <div class="table-wrap">
-          <table aria-labelledby="compare">
+          <table class="t-stack" aria-labelledby="compare">
             <thead>
               <tr>
                 {scansIndex.columns.map((c) => <th scope="col">{c}</th>)}
@@ -100,10 +100,10 @@ const graph = {
                       <a href={`/scans/${s.slug}/`}>{s.title}</a>
                       <span class="modality">{s.modality}</span>
                     </th>
-                    <td>{stripCites(s.copy)}</td>
-                    <td>{stripCites(s.facts.radiation)}</td>
-                    <td class="tnum">{stripCites(s.facts.duration)}</td>
-                    <td>{stripCites(s.facts.bestFor)}</td>
+                    <td data-label={scansIndex.columns[1]}>{stripCites(s.copy)}</td>
+                    <td data-label={scansIndex.columns[2]}>{stripCites(s.facts.radiation)}</td>
+                    <td class="tnum" data-label={scansIndex.columns[3]}>{stripCites(s.facts.duration)}</td>
+                    <td data-label={scansIndex.columns[4]}>{stripCites(s.facts.bestFor)}</td>
                   </tr>
                 ))
               }

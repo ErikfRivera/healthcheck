@@ -66,7 +66,7 @@ const graph = {
 };
 ---
 
-<Base title={intro.docTitle ?? `${useCase.name} product reviews — ${site.name}`} description={description} noindex={cards.length === 0}>
+<Base title={intro.docTitle ?? `${intro.question} — ${site.name}`} description={description} noindex={cards.length === 0} mdPath={`/reviews/${useCase.slug}.md`}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <ReviewsNav current={useCase.slug} />
 

@@ -186,7 +186,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
           <h2 id="who-for">{h.whoFor(noun)}</h2>
           <p set:html={cite(scan.whoForSummary)} />
           <div class="table-wrap">
-            <table class="guidelines">
+            <table class="guidelines t-stack">
               <thead>
                 <tr>
                   {scanPage.guidelineColumns.map((c) => <th scope="col">{c}</th>)}
@@ -198,10 +198,10 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
                   scan.guidelines.map((g) => (
                     <tr>
                       <th scope="row">{g.body}</th>
-                      <td class="tnum">{g.year}</td>
-                      <td>{g.position}</td>
-                      <td>{g.grade ?? '—'}</td>
-                      <td class="tnum">
+                      <td class="tnum" data-label={scanPage.guidelineColumns[1]}>{g.year}</td>
+                      <td data-label={scanPage.guidelineColumns[2]}>{g.position}</td>
+                      <td data-label={scanPage.guidelineColumns[3]}>{g.grade ?? '—'}</td>
+                      <td class="tnum" data-label="Source">
                         <a href={`#src-${n(g.sourceId)}`} aria-label={`Source ${n(g.sourceId)}`}>
                           [{n(g.sourceId)}]
                         </a>
@@ -248,7 +248,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
         <section class="sec">
           <h2 id="results">{h.results(noun)}</h2>
           <div class="table-wrap">
-            <table class="results">
+            <table class:list={['results', { 't-stack': scan.results.columns.length > 2 }]}>
               <caption>
                 {scan.results.title}
                 <a href={`#src-${n(scan.results.sourceId)}`} class="tnum"> [{n(scan.results.sourceId)}]</a>
@@ -263,7 +263,7 @@ const updated = new Date(scan.updated).toLocaleDateString('en-US', {
                   scan.results.rows.map((row) => (
                     <tr>
                       {row.map((cell, i) =>
-                        i === 0 ? <th scope="row">{cell}</th> : <td class="tnum">{cell}</td>,
+                        i === 0 ? <th scope="row">{cell}</th> : <td class="tnum" data-label={scan.results.columns[i]}>{cell}</td>,
                       )}
                     </tr>
                   ))

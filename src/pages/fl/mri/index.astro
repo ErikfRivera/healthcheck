@@ -143,7 +143,7 @@ const graph = {
         <section class="sec">
           <h2 id="cities">{hub.cityTableCaption}</h2>
           <div class="table-wrap">
-            <table class="wide">
+            <table class="wide t-stack">
               <thead>
                 <tr>
                   {hub.cityColumns.map((c) => <th scope="col">{c}</th>)}
@@ -161,9 +161,9 @@ const graph = {
                           </span>
                         )}
                       </th>
-                      <td>{c.county}</td>
-                      <td class="tnum">{stripCites(c.priceRange)}</td>
-                      <td class="tnum">{c.providers.length}</td>
+                      <td data-label={hub.cityColumns[1]}>{c.county}</td>
+                      <td class="tnum" data-label={hub.cityColumns[2]}>{stripCites(c.priceRange)}</td>
+                      <td class="tnum" data-label={hub.cityColumns[3]}>{c.providers.length}</td>
                     </tr>
                   ))
                 }
@@ -176,7 +176,7 @@ const graph = {
           <h2 id="prices">{florida.priceHeading}</h2>
           <p set:html={cite(florida.priceSummary)} />
           <div class="table-wrap">
-            <table>
+            <table class="t-stack">
               <thead>
                 <tr>
                   {mriCityPage.priceColumns.map((c) => <th scope="col">{c}</th>)}
@@ -187,8 +187,8 @@ const graph = {
                   florida.prices.map((row) => (
                     <tr>
                       <th scope="row">{row.what}</th>
-                      <td class="tnum">{row.value}</td>
-                      <td class="tnum">
+                      <td class="tnum" data-label={mriCityPage.priceColumns[1]}>{row.value}</td>
+                      <td class="tnum" data-label={mriCityPage.priceColumns[2]}>
                         <a href={`#src-${n(row.sourceId)}`}>[{n(row.sourceId)}]</a>
                       </td>
                     </tr>

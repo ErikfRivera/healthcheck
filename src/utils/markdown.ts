@@ -518,7 +518,7 @@ export async function renderLlmsTxt(origin: URL | undefined): Promise<string> {
   /* Condition pages with something published, as in the sitemap. */
   const conditions = useCases
     .filter((u) => shownItems(u).length > 0)
-    .map((u) => `- [${u.name} reviews](${abs(`/reviews/${u.slug}/`)}): ${u.blurb}.`);
+    .map((u) => `- [${u.name} guides and reviews](${abs(`/reviews/${u.slug}.md`)}): ${u.blurb}.`);
   const section = (heading: string, lines: string[]) => (lines.length ? [`## ${heading}`, '', lines.join('\n'), ''] : []);
   return [
     `# ${site.name}`,

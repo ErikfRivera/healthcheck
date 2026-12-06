@@ -103,13 +103,13 @@ const graph = {
                   )
                 ) : (
                   <div class="table-wrap">
-                    <table>
+                    <table class:list={[{ 't-stack': b.table.columns.length > 2 }]}>
                       <thead>
                         <tr>{b.table.columns.map((c) => <th scope="col">{c}</th>)}</tr>
                       </thead>
                       <tbody>
                         {b.table.rows.map((r) => (
-                          <tr>{r.map((c, i) => (i === 0 ? <th scope="row" set:html={inlineHtml(c)} /> : <td set:html={inlineHtml(c)} />))}</tr>
+                          <tr>{r.map((c, i) => (i === 0 ? <th scope="row" set:html={inlineHtml(c)} /> : <td data-label={b.table!.columns[i]} set:html={inlineHtml(c)} />))}</tr>
                         ))}
                       </tbody>
                     </table>

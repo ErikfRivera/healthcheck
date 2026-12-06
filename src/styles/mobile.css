@@ -1,0 +1,204 @@
+/*
+ * Mobile refinements, inlined by Base.astro on every page except
+ * /diabetic-gift-guide/, which is kept exactly as it is.
+ *
+ * The rules follow the checklist in audits/mobile-ux-2026-12.md:
+ * - Touch targets at least 24 × 24 CSS px (WCAG 2.2 SC 2.5.8), and close
+ *   to 44 px for navigation, footers and tables of contents. Hit areas are
+ *   enlarged with padding and negative margins, or a transparent
+ *   pseudo-element, so the visual layout does not move.
+ * - Tables with three or more columns become labelled cards under 640 px
+ *   (each cell carries data-label with its column name), so nobody has to
+ *   scroll sideways through a table cut off mid-word.
+ * - Forms stack to one column with full-width controls at 16 px, so iOS
+ *   does not zoom on focus.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a,
+button,
+summary,
+select,
+input,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--color-support) 16%, transparent);
+}
+
+/* Jump links land with breathing room above the heading. */
+:target,
+[id] {
+  scroll-margin-top: 16px;
+}
+
+/* Citation numbers ("3", "[3]"): a larger invisible hit area around a small
+   number, about 26 × 40 px, without moving the text. */
+a[href^='#src-'] {
+  position: relative;
+}
+a[href^='#src-']::after {
+  content: '';
+  position: absolute;
+  inset: -12px -9px;
+}
+
+@media (max-width: 640px) {
+  /* — tables → labelled cards ─────────────────────────────────────────── */
+  :root .table-wrap:has(> table.t-stack) {
+    overflow: visible;
+  }
+  :root table.t-stack.t-stack {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+  }
+  :root table.t-stack.t-stack caption {
+    display: block;
+    text-align: left;
+    padding: 0 0 8px;
+  }
+  :root table.t-stack.t-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :root table.t-stack.t-stack tbody,
+  :root table.t-stack.t-stack tr {
+    display: block;
+  }
+  :root table.t-stack.t-stack tr {
+    padding: 16px 0;
+    border-bottom: var(--rule) solid var(--color-divider);
+  }
+  :root table.t-stack.t-stack tr:first-child {
+    border-top: var(--rule) solid var(--color-line);
+  }
+  :root table.t-stack.t-stack th,
+  :root table.t-stack.t-stack td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  :root table.t-stack.t-stack tbody th {
+    margin: 0 0 8px;
+  }
+  :root table.t-stack.t-stack td {
+    display: grid;
+    grid-template-columns: minmax(92px, 36%) minmax(0, 1fr);
+    gap: 14px;
+    padding: 5px 0;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  :root table.t-stack.t-stack td::before {
+    content: attr(data-label);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 23px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-64);
+  }
+  :root table.t-stack.t-stack td:not([data-label])::before,
+  :root table.t-stack.t-stack td[data-label='']::before {
+    content: none;
+  }
+  :root table.t-stack.t-stack td:not([data-label]),
+  :root table.t-stack.t-stack td[data-label=''] {
+    display: block;
+  }
+
+  /* — forms ───────────────────────────────────────────────────────────── */
+  :root .hub-search.finder {
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  :root .hub-search .hub-search-select {
+    flex: none;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    font-size: 16px;
+  }
+  :root .hub-search .hub-search-select:focus-visible {
+    border-color: var(--color-support);
+  }
+  :root .hub-search .finder-submit {
+    width: 100%;
+    height: 52px;
+    justify-content: center;
+  }
+
+  /* — navigation and link lists ───────────────────────────────────────── */
+  :root .subnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  /* A fade on the right edge says the condition list scrolls. */
+  :root .subnav {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  :root .subnav-inner {
+    padding-right: 32px;
+  }
+
+  :root .crumbs a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+
+  :root .page-toc li {
+    padding: 0;
+  }
+  :root .page-toc a {
+    display: block;
+    padding: 10px 0;
+  }
+
+  :root .site-footer .footer-col ul {
+    gap: 0;
+  }
+  :root .site-footer .footer-col a,
+  :root .site-footer .footer-strip a {
+    display: inline-block;
+    padding: 11px 0;
+  }
+  :root .site-footer .footer-strip ul {
+    gap: 0 24px;
+  }
+
+  /* Disclosure toggles such as "Chart data" (the nav menu button is already 44 px). */
+  :root details:not(.nav-menu) > summary {
+    padding-block: 11px;
+  }
+
+  /* Buttons fill the width where they stand alone in a narrow column. */
+  :root .btn {
+    min-height: 44px;
+  }
+}

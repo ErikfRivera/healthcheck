@@ -12,6 +12,7 @@ import { scans } from '../data/site';
 import { hubPage, useCases } from '../data/reviews/catalog';
 import { useCaseIntros } from '../data/reviews/articles';
 import { organizationNode, websiteNode } from '../utils/org';
+import { publishedArticles, articlePath } from '../data/articles';
 
 const origin = Astro.site?.href ?? '/';
 const abs = (path: string) => new URL(path, origin).href;
@@ -31,8 +32,21 @@ const graph = {
       isPartOf: { '@id': abs('#website') },
       about: { '@id': abs('#organization') },
       publisher: { '@id': abs('#organization') },
-      dateModified: [hubPage.updated, ...scans.map((s) => s.updated)].sort().at(-1),
+      dateModified: [hubPage.updated, ...scans.map((s) => s.updated), ...publishedArticles.map((a) => a.updated)].sort().at(-1),
       mainEntity: { '@id': abs('#conditions') },
+      hasPart: { '@id': abs('#latest') },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': abs('#latest'),
+      name: hubPage.latest.heading,
+      numberOfItems: publishedArticles.length,
+      itemListElement: publishedArticles.map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: a.question,
+        url: abs(articlePath(a)),
+      })),
     },
     {
       '@type': 'ItemList',

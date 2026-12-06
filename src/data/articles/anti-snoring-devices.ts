@@ -8,7 +8,7 @@ export const antiSnoringDevices: PublishedArticle = {
   question: 'Which anti-snoring devices actually work?',
   seoTitle: 'Anti-snoring devices compared: what the evidence shows',
   meta: "Mouthpieces, tongue devices, nasal strips, chin straps, mouth tape and smart pillows compared on evidence, safety and when snoring needs a sleep study.",
-  dek: "Seven kinds of snoring gadget, ranked by nothing but the research behind them, plus the signs that snoring is really sleep apnea.",
+  dek: "Seven kinds of snoring gadget compared on the research behind them, plus the signs that snoring is really sleep apnea.",
   type: 'Sleep products',
   format: 'Compared',
   thumb: 'Snore',

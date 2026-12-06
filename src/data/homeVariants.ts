@@ -131,8 +131,8 @@ export const panel = [
 /** The review standard. Each line describes what the scan pages already do. */
 export const standard = [
   {
-    title: 'A named physician signs off.',
-    copy: 'Each review shows who medically reviewed it and on what date, with a link to their profile. If no physician has read a page, the page says so.',
+    title: 'Credit only for real review.',
+    copy: 'Scan reviews show the physician who medically reviewed them, the date and a link to their profile. Evidence guides are written and fact-checked by our editors, and say so; no page credits a doctor who has not read it.',
   },
   {
     title: 'Every figure has a source.',

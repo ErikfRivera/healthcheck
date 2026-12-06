@@ -321,9 +321,9 @@ export const hubPage = {
   latest: {
     heading: 'Latest guides and reviews',
     lead: articleCards[0],
-    side: articleCards.slice(1, 4),
-    /** A second row under the lead, so the newest work fills the top of the page. */
-    more: [...articleCards.slice(4, 6), ...scanCards([['full-body-mri', 'MRI'], ['coronary-calcium-ct', 'CT']])],
+    side: articleCards.slice(1, 5),
+    /** A second row, so the newest work fills the top of the page. */
+    more: [...articleCards.slice(5, 8), ...scanCards([['full-body-mri', 'MRI']])],
   },
   typesHeading: 'Browse by product type',
   formatsNote: 'Each page is an evidence review of one product or test, or a head-to-head comparison of the options.',

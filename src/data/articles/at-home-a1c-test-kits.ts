@@ -4,10 +4,11 @@ export const atHomeA1cTestKits: PublishedArticle = {
   slug: 'at-home-a1c-test-kits',
   useCase: 'diabetes',
   title: 'At-home A1C test kits',
+  headings: { whoFor: 'Who should use an at-home A1C test?', notFor: 'Who should skip an at-home A1C test?', cost: 'How much does an at-home A1C test cost?' },
   question: 'Are at-home A1C test kits accurate?',
   seoTitle: 'Are at-home A1C test kits accurate? What to know',
   meta: "How accurate at-home A1C tests are, which are FDA-cleared, why they can’t diagnose diabetes, what skews results, how often to test and what kits cost.",
-  dek: "Finger-prick A1C kits can track diabetes control, but none is cleared to diagnose it. Here is what the FDA labels, the NGSP standard and the studies say.",
+  dek: "Finger-prick A1C kits can track diabetes control, but they are cleared for monitoring, not diagnosis. Here is what the FDA labels, the NGSP standard and the studies say.",
   type: 'At-home tests',
   format: 'Review',
   thumb: 'A1C',
@@ -33,7 +34,7 @@ export const atHomeA1cTestKits: PublishedArticle = {
     { label: 'Accuracy standard to look for', value: 'NGSP certification: 36 of 40 results within ±5% of a reference lab [src:ngsp-criteria]' },
     { label: 'Who should not rely on it', value: 'People with anemia, hemoglobin variants, kidney failure or dialysis, or who are pregnant [src:ada-soc-2026-diagnosis]' },
     { label: 'Fasting needed', value: 'No [src:niddk-a1c]' },
-    { label: 'Typical cost (December 2026)', value: 'About $39 for a lab-drawn test to $79 for a mail-in kit; $64.99 for a 4-test home analyzer pack [src:labcorp-ondemand-prices] [src:tdhealthstore-a1cnow]' },
+    { label: 'Typical cost (December 2026)', value: '$39 for a self-ordered lab-drawn test at Labcorp; $64.99 for a 4-test home analyzer pack [src:labcorp-ondemand-prices] [src:tdhealthstore-a1cnow]' },
   ],
 
   sections: [
@@ -59,7 +60,7 @@ export const atHomeA1cTestKits: PublishedArticle = {
       id: 'are-at-home-a1c-tests-fda-cleared',
       heading: 'Are at-home A1C test kits FDA-cleared, and what for?',
       paragraphs: [
-        "Several at-home A1C tests are FDA-cleared, but every home or mail-in kit we found in FDA records is cleared for monitoring diabetes, not for diagnosing it. The FDA regulates glycosylated hemoglobin assays as Class II devices. [src:fda-864-7470]",
+        "Several at-home A1C tests are FDA-cleared, but the home and mail-in A1C kits in FDA records reviewed for this guide are cleared for monitoring diabetes, not for diagnosing it. The FDA regulates glycosylated hemoglobin assays as Class II devices. [src:fda-864-7470]",
         "There are two basic designs. A home analyzer gives a result in minutes: the A1CNow Self Check, for example, was cleared for home and professional use for monitoring glycemic control in people with diabetes. [src:fda-k090413] A mail-in kit has you collect drops of blood onto filter paper and post it to a laboratory: the Home Access A1C Test is cleared for monitoring the long-term control of blood sugar in people with diabetes, and its label says it is not to be used to diagnose or screen for diabetes. [src:fda-k141944] A newer mail-in test, the Q-Pad A1c Test, measures A1C from menstrual blood collected on a modified pad; it is cleared over the counter for monitoring women with diabetes and carries the same no-diagnosis, no-screening limit. [src:fda-k231465]",
         "This matters because many direct-to-consumer A1C kits are marketed with words like “diabetes risk” or “screening.” Some of those are laboratory-developed services run by CLIA-certified labs rather than FDA-cleared home devices. CLIA is the federal program, run by the Centers for Medicare & Medicaid Services, that sets quality standards for laboratories testing human samples. [src:cms-clia] A CLIA-certified lab is a meaningful quality floor, but it is not the same as FDA clearance for home diagnosis, and no home kit replaces the confirmatory test the ADA calls for. [src:ada-soc-2026-diagnosis]",
       ],
@@ -99,14 +100,14 @@ export const atHomeA1cTestKits: PublishedArticle = {
       paragraphs: [
         "At-home A1C tests are most useful for people already diagnosed with diabetes who want an extra check between appointments, and least useful as a stand-alone screening test. The ADA recommends that point-of-care A1C testing for screening and diagnosis be limited to FDA-approved devices in CLIA-certified labs doing moderate-complexity or higher testing with trained staff. [src:ada-soc-2026-diagnosis] The NIDDK is blunter: point-of-care tests should not be used for diagnosis. [src:niddk-a1c]",
         "The case for knowing your number is strong. The CDC estimates 40.1 million Americans, 12.0% of the population, had diabetes in 2023, and 27.6% of adults with diabetes, about 11.0 million people, were undiagnosed. [src:cdc-ndsr] Another 115.2 million adults have prediabetes, including an estimated 52.1% of people 65 and older. [src:cdc-ndsr]",
-        "So a home or mail-in kit can be a prompt: a result of 5.7% or more is a good reason to book a visit. [src:ada-soc-2026-diagnosis] But a normal home result does not rule anything out if you have symptoms or strong risk factors, and an abnormal one is not a diagnosis. The ADA recommends screening everyone from age 35, and earlier for adults with overweight or obesity plus other risk factors, using a lab A1C, fasting glucose or glucose tolerance test, any of which a primary care visit can arrange. [src:ada-soc-2026-diagnosis]",
+        "So a home or mail-in kit can be a prompt: a result of 5.7% or more is a good reason to book a visit. [src:ada-soc-2026-diagnosis] But a normal home result does not rule anything out if you have symptoms or strong risk factors, and an abnormal one is not a diagnosis. The ADA recommends screening everyone from age 35, and testing at any age for adults with overweight or obesity who have one or more other risk factors, using a lab A1C, fasting glucose or glucose tolerance test, any of which a primary care visit can arrange. [src:ada-soc-2026-diagnosis]",
       ],
     },
     {
       id: 'how-often-to-test-a1c',
       heading: 'How often should you check your A1C at home?',
       paragraphs: [
-        "Most people with diabetes need an A1C at least twice a year, and more often when treatment is changing or goals are not being met. [src:niddk-a1c] Because A1C reflects about three months of glucose, testing more often than every three months adds little. [src:niddk-a1c]",
+        "Most people with diabetes need an A1C at least twice a year, and more often when treatment is changing or goals are not being met. [src:niddk-a1c] Because A1C reflects about three months of glucose [src:niddk-a1c], checking it much more often than that tells you little that is new.",
         "For people without diabetes, the ADA suggests yearly testing if you have prediabetes and repeat screening at least every three years if your results are normal. [src:ada-soc-2026-diagnosis] A home kit can fill a gap between those checks, but it should not replace the lab test your clinician uses to adjust treatment.",
       ],
     },
@@ -129,7 +130,7 @@ export const atHomeA1cTestKits: PublishedArticle = {
     "See a clinician if a home A1C is 5.7% or higher, so it can be confirmed with an NGSP-certified laboratory test; a diabetes diagnosis needs a second abnormal result unless symptoms are obvious. [src:ada-soc-2026-diagnosis] [src:niddk-a1c] Seek care promptly for excessive thirst, frequent urination or unexplained weight loss, which can signal high blood sugar regardless of your A1C. [src:ada-soc-2026-diagnosis] If you have diabetes, talk to your care team before changing any medicine on the basis of a home reading, and ask for a lab test if home results do not match your glucose meter. [src:ada-soc-2026-diagnosis]",
 
   cost:
-    "Prices checked in December 2026: Labcorp OnDemand listed its HbA1c test at $39 with a blood draw at a Labcorp location and $79 for its at-home collection kit. [src:labcorp-ondemand-prices] An online diabetes-supply retailer listed a four-test A1CNow Self Check home analyzer pack at $64.99, though it showed as sold out. [src:tdhealthstore-a1cnow] Many direct-to-consumer A1C kits are HSA or FSA eligible. An A1C ordered by your own clinician as part of diabetes screening or care is usually covered by insurance, which often makes it the cheapest route.",
+    "Prices checked in December 2026: Labcorp OnDemand listed its Diabetes Risk (HbA1c) Test at $39, with the blood drawn at a Labcorp location. [src:labcorp-ondemand-prices] Mail-in fingerstick kits from consumer testing companies usually cost more than a self-ordered lab draw. An online diabetes-supply retailer listed a four-test A1CNow Self Check home analyzer pack at $64.99, though it showed as sold out. [src:tdhealthstore-a1cnow] An A1C ordered by your own clinician as part of diabetes screening or care is usually covered by insurance, which often makes it the cheapest route.",
 
   faqs: [
     {
@@ -158,7 +159,7 @@ export const atHomeA1cTestKits: PublishedArticle = {
     },
     {
       q: 'How much does an at-home A1C test cost?',
-      a: "In December 2026, a mail-in A1C kit from Labcorp OnDemand cost $79 and an in-lab version $39. [src:labcorp-ondemand-prices] A four-test home analyzer pack was listed at $64.99. [src:tdhealthstore-a1cnow]",
+      a: "In December 2026, Labcorp OnDemand listed a self-ordered A1C test with a blood draw at its locations at $39; mail-in fingerstick kits generally cost more. [src:labcorp-ondemand-prices] A four-test home analyzer pack was listed at $64.99. [src:tdhealthstore-a1cnow]",
     },
     {
       q: 'What does NGSP certified mean on an A1C test?',
@@ -181,7 +182,7 @@ export const atHomeA1cTestKits: PublishedArticle = {
 
   sources: [
     { id: 'ada-soc-2026-diagnosis', title: '2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026', publisher: 'American Diabetes Association (Diabetes Care)', url: 'https://doi.org/10.2337/dc26-S002', date: '2026' },
-    { id: 'niddk-a1c', title: 'The A1C Test & Diabetes', publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases', url: 'https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test', date: '2018-04' },
+    { id: 'niddk-a1c', title: 'The A1C Test & Diabetes', publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases', url: 'https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test', date: '2018' },
     { id: 'cdc-ndsr', title: 'National Diabetes Statistics Report', publisher: 'Centers for Disease Control and Prevention', url: 'https://www.cdc.gov/diabetes/php/data-research/index.html', date: '2026-09-16' },
     { id: 'ngsp-criteria', title: 'Summary of NGSP Criteria', publisher: 'NGSP', url: 'https://ngsp.org/critsumm.asp', date: 'accessed 2026-12' },
     { id: 'fda-864-7470', title: '21 CFR 864.7470: Glycosylated hemoglobin assay', publisher: 'U.S. Food and Drug Administration (Electronic Code of Federal Regulations)', url: 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-864/subpart-H/section-864.7470', date: 'accessed 2026-12' },

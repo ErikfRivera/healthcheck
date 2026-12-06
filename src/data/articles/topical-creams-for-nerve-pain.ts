@@ -6,7 +6,7 @@ export const topicalCreamsForNervePain: PublishedArticle = {
   title: 'Topical creams for nerve pain compared',
   question: 'Which topical creams work for nerve pain?',
   seoTitle: 'Topical creams for nerve pain: what works, compared',
-  meta: 'Capsaicin, lidocaine, menthol and CBD creams for neuropathy compared: what Cochrane reviews and the AAN guideline show, how to apply them and safety on numb feet.',
+  meta: 'Capsaicin, lidocaine, menthol and CBD creams for neuropathy compared: what Cochrane reviews and the AAN guideline show, how to apply them, safety on numb feet.',
   dek: 'The 8% capsaicin patch has the strongest evidence; drugstore creams and patches are cheaper but less proven.',
   type: 'Pain relief and mobility',
   format: 'Compared',

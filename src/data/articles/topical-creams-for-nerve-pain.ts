@@ -4,6 +4,7 @@ export const topicalCreamsForNervePain: PublishedArticle = {
   slug: 'topical-creams-for-nerve-pain',
   useCase: 'foot-neuropathy',
   title: 'Topical creams for nerve pain compared',
+  headings: { whoFor: 'Who should try a topical cream for nerve pain?', notFor: 'Who should skip topical nerve-pain creams?', cost: 'How much do topical creams for nerve pain cost?' },
   question: 'Which topical creams work for nerve pain?',
   seoTitle: 'Topical creams for nerve pain: what works, compared',
   meta: 'Capsaicin, lidocaine, menthol and CBD creams for neuropathy compared: what Cochrane reviews and the AAN guideline show, how to apply them, safety on numb feet.',

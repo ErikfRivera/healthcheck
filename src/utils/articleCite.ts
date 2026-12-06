@@ -40,6 +40,7 @@ const fmtLong = (iso: string) =>
 /** The Markdown twin of an article page. */
 export function renderArticleMarkdown(a: PublishedArticle, url: string, siteName: string): string {
   const n = checkArticle(a);
+  const h = fixedHeadings(a);
   const c = (t: string) => citeMd(t, n);
   const out: string[] = [
     `# ${a.question}`,
@@ -52,7 +53,7 @@ export function renderArticleMarkdown(a: PublishedArticle, url: string, siteName
     '',
     ...a.takeaways.map((t) => `- ${c(t)}`),
     '',
-    `## ${a.title} at a glance`,
+    `## ${h.glance}`,
     '',
     '| | |',
     '| --- | --- |',
@@ -67,7 +68,6 @@ export function renderArticleMarkdown(a: PublishedArticle, url: string, siteName
       out.push(...s.table.rows.map((r) => `| ${r.map((x) => c(x).replace(/\|/g, '\\|')).join(' | ')} |`), '');
     }
   }
-  const h = fixedHeadings(a);
   if (a.quotes?.length) {
     out.push(`## ${h.quotes}`, '');
     for (const q of a.quotes) out.push(`> “${q.text}” — ${q.attribution} [${n(q.sourceId)}]`, '');

@@ -4,6 +4,7 @@ export const magnesiumForSleep: PublishedArticle = {
   slug: 'magnesium-for-sleep',
   useCase: 'sleep',
   title: 'Magnesium for sleep',
+  headings: { whoFor: 'Who might try magnesium for sleep?', notFor: 'Who should skip magnesium supplements?', cost: 'How much do magnesium supplements cost?' },
   question: 'Does magnesium help you sleep?',
   seoTitle: 'Magnesium for sleep: does it work, which form, how much',
   meta: 'Does magnesium help you sleep? What the small trials show, glycinate vs citrate vs oxide vs threonate, the 350 mg supplement limit, and who should avoid it.',

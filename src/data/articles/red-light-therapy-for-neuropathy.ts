@@ -4,6 +4,7 @@ export const redLightTherapyForNeuropathy: PublishedArticle = {
   slug: 'red-light-therapy-for-neuropathy',
   useCase: 'foot-neuropathy',
   title: 'Red light therapy for neuropathy',
+  headings: { whoFor: 'Who might try red light therapy for neuropathy?', notFor: 'Who should skip red light therapy for neuropathy?', cost: 'How much do red light therapy devices cost?' },
   question: 'Does red light therapy work for neuropathy?',
   seoTitle: 'Red light therapy for neuropathy: does it work?',
   meta: 'Does red light or infrared therapy help neuropathy? What sham-controlled trials found, why Medicare won’t cover it, what FDA clearance means, and burn risks.',

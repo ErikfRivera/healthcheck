@@ -4,6 +4,7 @@ export const melatoninSupplements: PublishedArticle = {
   slug: 'melatonin-supplements',
   useCase: 'sleep',
   title: 'Melatonin supplements',
+  headings: { whoFor: 'Who should try melatonin?', notFor: 'Who should skip melatonin?', cost: 'How much do melatonin supplements cost?' },
   question: 'Does melatonin work for sleep, and how much should you take?',
   seoTitle: 'Melatonin for sleep: does it work, dose and safety',
   meta: 'Does melatonin work for sleep? What trials show for insomnia, jet lag, shift work and kids, the doses studied, label accuracy problems and who should skip it.',

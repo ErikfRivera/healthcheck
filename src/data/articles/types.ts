@@ -85,7 +85,9 @@ export interface PublishedArticle {
 /** The fixed-section headings, with defaults built from the title. */
 export function fixedHeadings(a: PublishedArticle) {
   const noun = a.title.replace(/ compared$/, '').replace(/^Do (.*) work\?$/, '$1').toLowerCase();
+  const short = a.title.replace(/ compared$/, '').replace(/^Do (.*) work\?$/, (_, x: string) => x[0].toUpperCase() + x.slice(1));
   return {
+    glance: `${short} at a glance`,
     whoFor: a.headings?.whoFor ?? `Who should consider ${noun}?`,
     notFor: a.headings?.notFor ?? `Who should skip ${noun}?`,
     cost: a.headings?.cost ?? `How much do ${noun} cost?`,

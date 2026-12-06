@@ -4,6 +4,7 @@ export const doPostureCorrectorsWork: PublishedArticle = {
   slug: 'do-posture-correctors-work',
   useCase: 'back-pain',
   title: 'Do posture correctors work?',
+  headings: { whoFor: 'Who might benefit from a posture corrector?', notFor: 'Who should skip a posture corrector?', cost: 'How much do posture correctors cost?' },
   question: 'Do posture correctors work?',
   seoTitle: 'Do Posture Correctors Work? What the Evidence Shows',
   meta: 'Do posture correctors work for back pain? What trials and guidelines say about braces, straps and sensor trainers, the muscle-reliance worry, and what helps.',

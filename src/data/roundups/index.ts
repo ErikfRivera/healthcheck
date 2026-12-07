@@ -9,7 +9,13 @@ import type { Roundup } from './types';
 
 export const roundups: Roundup[] = [bestDiabeticSocks, bestSocksForNeuropathy];
 
-export const roundupPath = (r: Roundup) => `/reviews/${r.useCase}/${r.slug}/`;
+/**
+ * Pages live at a versioned path, /reviews/<use case>/<slug>/v1/, so a later
+ * redesign can sit beside the current one. The bare path redirects to it
+ * (vercel.json).
+ */
+export const roundupVersion = 'v1';
+export const roundupPath = (r: Roundup) => `/reviews/${r.useCase}/${r.slug}/${roundupVersion}/`;
 
 export function roundupBySlug(slug: string): Roundup {
   const r = roundups.find((x) => x.slug === slug);

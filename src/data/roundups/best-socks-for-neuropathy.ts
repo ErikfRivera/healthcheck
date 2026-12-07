@@ -1,5 +1,5 @@
 /**
- * /reviews/foot-neuropathy/best-socks-for-neuropathy/: "The Best Socks for
+ * /reviews/foot-neuropathy/best-socks-for-neuropathy/v1/: "The Best Socks for
  * Peripheral Neuropathy in 2026".
  *
  * Copy from the approved mockup (handoff, Dec 7 2026). Before changing
@@ -20,6 +20,7 @@ const circufiberImage = {
 export const bestSocksForNeuropathy: Roundup = {
   slug: 'best-socks-for-neuropathy',
   useCase: 'foot-neuropathy',
+  condition: 'Peripheral neuropathy',
   cardTitle: 'Best socks for peripheral neuropathy',
   dek: 'Five socks for numb or painful feet compared on seams, cuffs, padding, warmth and fabric.',
   thumb: 'Socks',
@@ -190,7 +191,7 @@ export const bestSocksForNeuropathy: Roundup = {
     },
     {
       q: "What's the difference between diabetic socks and neuropathy socks?",
-      a: 'There\'s a lot of overlap. Diabetes is the leading cause of peripheral neuropathy in the U.S. [src:ninds], so many "diabetic" socks are built with numb feet in mind. But neuropathy has other causes too, including some chemotherapy drugs and vitamin B12 deficiency [src:ninds][src:cleveland]. Whatever the cause, look for the same basics: a flat toe, a gentle cuff and padding. If you have diabetes, see our guide: [Best socks for diabetics](/reviews/diabetes/best-diabetic-socks/).',
+      a: 'There\'s a lot of overlap. Diabetes is the leading cause of peripheral neuropathy in the U.S. [src:ninds], so many "diabetic" socks are built with numb feet in mind. But neuropathy has other causes too, including some chemotherapy drugs and vitamin B12 deficiency [src:ninds][src:cleveland]. Whatever the cause, look for the same basics: a flat toe, a gentle cuff and padding. If you have diabetes, see our guide: [Best socks for diabetics](/reviews/diabetes/best-diabetic-socks/v1/).',
     },
   ],
   sources: [

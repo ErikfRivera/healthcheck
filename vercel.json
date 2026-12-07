@@ -17,6 +17,36 @@
       "statusCode": 301
     },
     {
+      "source": "/reviews/diabetes/best-diabetic-socks",
+      "destination": "/reviews/diabetes/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/best-diabetic-socks/",
+      "destination": "/reviews/diabetes/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/best-diabetic-socks.md",
+      "destination": "/reviews/diabetes/best-diabetic-socks/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy",
+      "destination": "/reviews/foot-neuropathy/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy/",
+      "destination": "/reviews/foot-neuropathy/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy.md",
+      "destination": "/reviews/foot-neuropathy/best-socks-for-neuropathy/v1.md",
+      "statusCode": 301
+    },
+    {
       "source": "/home-reviews/",
       "destination": "/",
       "statusCode": 301

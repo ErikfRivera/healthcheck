@@ -7,7 +7,7 @@ import { statsPages } from './src/data/statistics/index.ts';
 import { useCases, hubPage } from './src/data/reviews/catalog.ts';
 import { reviewers } from './src/data/reviewers.ts';
 import { publishedArticles } from './src/data/articles/index.ts';
-import { roundups } from './src/data/roundups/index.ts';
+import { roundups, roundupPath } from './src/data/roundups/index.ts';
 import { diabeticGiftGuide } from './src/data/guides/diabetic-gift-guide.ts';
 import { trustPages } from './src/data/trust.ts';
 
@@ -41,7 +41,7 @@ for (const p of trustPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
 // A published condition page moves with the newest review it lists; a reviewer's
 // profile with their latest review.
 for (const a of publishedArticles) lastmod.set(`${site}/reviews/${a.useCase}/${a.slug}/`, a.updated);
-for (const r of roundups) lastmod.set(`${site}/reviews/${r.useCase}/${r.slug}/`, r.updated);
+for (const r of roundups) lastmod.set(`${site}${roundupPath(r)}`, r.updated);
 for (const u of useCases) {
   const dates = u.items
     .map((i) =>

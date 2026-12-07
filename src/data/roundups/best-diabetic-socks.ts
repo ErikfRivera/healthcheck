@@ -27,8 +27,6 @@ export const bestDiabeticSocks: Roundup = {
   updated: '2026-12-07',
   updatedLabel: 'Updated December 2026',
   checkedLabel: 'Fact-checked by the HealthCheck editorial team · Dec 2026',
-  medicalNote:
-    'This page is general information, not medical advice. Ask your doctor or podiatrist which socks suit you, especially if you have a foot sore, poor circulation or numbness.',
   hero: {
     src: img('hero.jpg'),
     alt: 'Seven folded pairs of crew socks in white, cream, grey, navy and black fanned out on warm beige linen, with a black pair with grey cushioned soles set in front',

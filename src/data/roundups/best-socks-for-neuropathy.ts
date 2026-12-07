@@ -93,7 +93,6 @@ export const bestSocksForNeuropathy: Roundup = {
       ],
       cons: ['Only available online'],
       cta: { label: 'Shop Circufiber', href: circufiber, paid: false },
-      note: 'Circufiber socks are not intended to diagnose, treat, cure, or prevent any disease.',
     },
     {
       rank: 2,

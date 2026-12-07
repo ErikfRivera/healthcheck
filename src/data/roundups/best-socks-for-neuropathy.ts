@@ -34,8 +34,6 @@ export const bestSocksForNeuropathy: Roundup = {
   updated: '2026-12-07',
   updatedLabel: 'Updated December 2026',
   checkedLabel: 'Fact-checked by the HealthCheck editorial team · Dec 2026',
-  medicalNote:
-    'This page is general information, not medical advice. Ask your doctor or podiatrist which socks suit you, especially if you have a foot sore, poor circulation or numbness.',
   hero: {
     src: img('hero.jpg'),
     alt: 'A pair of soft light grey cushioned socks on a cream rug beside a sofa and a sage-green knit throw, in warm afternoon light',
@@ -92,8 +90,7 @@ export const bestSocksForNeuropathy: Roundup = {
         '30-day money-back guarantee',
       ],
       cons: ['Only available online'],
-      cta: { label: 'Shop Circufiber', href: circufiber, paid: true },
-      note: 'Circufiber socks are not intended to diagnose, treat, cure, or prevent any disease.',
+      cta: { label: 'Shop Circufiber', href: circufiber, paid: false },
     },
     {
       rank: 2,

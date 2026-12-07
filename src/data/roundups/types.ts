@@ -95,8 +95,6 @@ export interface Roundup {
   /** "Updated December 2026". */
   updatedLabel: string;
   checkedLabel: string;
-  /** Shown above the sources. */
-  medicalNote: string;
   hero: RoundupImage;
   intro: string[];
   /** Pill links under the byline. */

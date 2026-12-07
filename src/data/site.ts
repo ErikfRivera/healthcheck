@@ -23,6 +23,17 @@ export const site = {
 } as const;
 
 /** Root-relative anchors so the nav works from subpages too. */
+/**
+ * Circufiber's EdgeTag (src/components/EdgeTag.astro). It loads only on pages
+ * that link to one of `linkHosts`, and reports a PageView plus `clickEvent`
+ * for each click on such a link.
+ */
+export const edgetag = {
+  edgeURL: 'https://sroef.circufiber.com',
+  linkHosts: ['www.circufiber.com', 'circufiber.com'],
+  clickEvent: 'OutboundClick',
+};
+
 export const nav = [
   { label: 'Reviews', href: '/#explore' },
   { label: 'Scans', href: '/scans/' },

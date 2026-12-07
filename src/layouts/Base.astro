@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 import mobileCss from '../styles/mobile.css?raw';
+import EdgeTag from '../components/EdgeTag.astro';
 
 interface Props {
   title: string;
@@ -110,5 +111,6 @@ const docTitle = title.length > TITLE_MAX ? bareTitle : title;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <EdgeTag />
   </body>
 </html>

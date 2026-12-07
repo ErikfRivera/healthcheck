@@ -5,7 +5,8 @@ medically reviewed reviews of the health products and services people buy for
 themselves. It sells no products of its own.
 
 Built with [Astro](https://astro.build). Static output, no UI framework, one
-small inline script.
+small inline script. Pages that link to circufiber.com also load Circufiber's
+EdgeTag (`src/components/EdgeTag.astro`, settings in `site.ts`).
 
 ## Getting started
 

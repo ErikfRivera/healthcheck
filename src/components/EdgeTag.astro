@@ -1,0 +1,35 @@
+---
+/**
+ * Circufiber's EdgeTag, loaded only on pages that link to circufiber.com.
+ * A page with no such link loads nothing and sends nothing. Where there is
+ * one, the page sends a PageView, and each click on a Circufiber link sends
+ * the click event. Settings are in src/data/site.ts (`edgetag`).
+ */
+import { edgetag as cfg } from '../data/site';
+---
+
+<script is:inline define:vars={{ cfg }}>
+  (function () {
+    var selector = cfg.linkHosts.map(function (h) { return 'a[href*="//' + h + '"]'; }).join(',');
+    if (!document.querySelector(selector)) return;
+
+    window.edgetag = window.edgetag || function () { (edgetag.stubs = edgetag.stubs || []).push(arguments); };
+    edgetag('init', { edgeURL: cfg.edgeURL, disableConsentCheck: true });
+    edgetag('tag', 'PageView');
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = cfg.edgeURL + '/load';
+    document.head.appendChild(s);
+
+    // Capture phase, and auxclick too, so middle-click and new-tab opens count.
+    function onClick(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var a = e.target && e.target.closest && e.target.closest(selector);
+      if (!a) return;
+      edgetag('tag', cfg.clickEvent, { url: a.href, label: (a.textContent || '').trim(), page: location.pathname }, {}, { method: 'beacon' });
+    }
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+  })();
+</script>

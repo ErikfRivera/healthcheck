@@ -1,14 +1,19 @@
 ---
 /**
- * The site footer: a full-width linen band with the logo, a line about the
- * site and four columns of links, the medical disclaimer, then a dark strip
- * with the copyright and the main trust links. The disclaimer must stay on
- * every page (BRAND.md §1). Link labels come from the data files.
+ * The site footer: one full-width linen band. A brand column (logo, line,
+ * social links) beside three columns of link groups, then a hairline and a
+ * small bottom row with the medical disclaimer, copyright and "Report an
+ * error". The disclaimer must stay on every page (BRAND.md §1). Link labels
+ * come from the data files.
  *
- * It sits after `<main>`, as its own `.page` frame, so the page's main content
- * holds nothing but the page. The column labels are not headings, which keeps
- * them out of every page's outline. The two bands reach the viewport edges
- * with a box-shadow spread clipped to the band's own height.
+ * Groups are balanced into three columns of similar length: reviews and
+ * guides, scans, then about and policies. On phones each group folds into a
+ * disclosure row so the footer stays short while tap targets stay at 44px;
+ * without JavaScript every group stays open.
+ *
+ * It sits after `<main>`, as its own `.page` frame. The group labels are not
+ * headings, which keeps them out of every page's outline. The band reaches
+ * the viewport edges with a box-shadow spread clipped to its own height.
  */
 import { advertise, archive, footer, mriFloridaHub, scans, scansIndex, site } from '../data/site';
 import { statsPages } from '../data/statistics';
@@ -18,25 +23,14 @@ import { icons } from '../data/reviews/icons';
 import { trustPages, trustPage, trustPath, trustCopy } from '../data/trust';
 
 const trustLink = (slug: string) => ({ label: trustPage(slug).title, href: trustPath(slug) });
-/** Every trust page, then advertising and the archive. */
-const company = [
-  ...trustPages.map((p) => trustLink(p.slug)),
-  { label: advertise.title, href: advertise.path },
-  { label: archive.footerLink, href: archive.index.path },
-];
-/** The dark strip: the few a reader looks for, plus where to report an error. */
-const strip = [...trustCopy.stripLinks.map(trustLink), { label: trustCopy.reportError, href: `${trustPath('corrections')}#report` }];
 
-const columns = [
-  {
-    heading: footer.columns.reviews,
-    links: useCases.map((u) => ({ label: u.name, href: `/reviews/${u.slug}/` })),
-  },
-  {
-    heading: footer.columns.scans,
-    links: scans.map((sc) => ({ label: sc.title, href: `/scans/${sc.slug}/` })),
-  },
-  {
+/** Every trust page lands in exactly one group; one left out of both lists is added to Policies. */
+const grouped = new Set<string>([...trustCopy.footerAbout, ...trustCopy.footerPolicies]);
+const strays = trustPages.map((p) => p.slug).filter((slug) => !grouped.has(slug));
+
+const groups = {
+  reviews: { heading: footer.columns.reviews, links: useCases.map((u) => ({ label: u.name, href: `/reviews/${u.slug}/` })) },
+  guides: {
     heading: footer.columns.guides,
     links: [
       { label: scansIndex.title, href: scansIndex.path },
@@ -45,120 +39,127 @@ const columns = [
       { label: diabeticGiftGuide.footerLink, href: `/${diabeticGiftGuide.slug}/` },
     ],
   },
-  { heading: footer.columns.company, links: company },
-];
+  scans: { heading: footer.columns.scans, links: scans.map((sc) => ({ label: sc.title, href: `/scans/${sc.slug}/` })) },
+  about: {
+    heading: footer.columns.about,
+    links: [
+      ...trustCopy.footerAbout.map(trustLink),
+      { label: advertise.title, href: advertise.path },
+      { label: archive.footerLink, href: archive.index.path },
+    ],
+  },
+  policies: { heading: footer.columns.policies, links: [...trustCopy.footerPolicies, ...strays].map(trustLink) },
+};
+
+/** Three columns of similar length. */
+const columns = [[groups.reviews, groups.guides], [groups.scans], [groups.about, groups.policies]];
 ---
 
 <footer class="site-footer page">
-  <div class="footer-main">
-    <a class="footer-logo" href="/"><img src="/logo.svg" alt={site.name} width="227" height="40" loading="lazy" /></a>
-    <div class="footer-top">
-      <div class="footer-brand">
-        <p class="footer-tagline">{footer.tagline}</p>
-        <a class="btn btn-primary" href={advertise.path}>{advertise.title}</a>
-        <ul class="footer-social" aria-label={footer.socialLabel}>
-          {
-            footer.social.map((s) => (
-              <li>
-                <a href={s.href} rel="me noopener" target="_blank" aria-label={`${site.name} on ${s.label}`}>
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                    <path d={icons[s.icon]} />
-                  </svg>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      {
-        columns.map((col) => (
-          <nav class="footer-col" aria-label={col.heading}>
-            <p class="footer-heading">{col.heading}</p>
-            <ul>
-              {col.links.map((l) => (
-                <li>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/"><img src="/logo.svg" alt={site.name} width="227" height="40" loading="lazy" /></a>
+      <p class="footer-tagline">{footer.tagline}</p>
+      <ul class="footer-social" aria-label={footer.socialLabel}>
+        {
+          footer.social.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener" target="_blank" aria-label={`${site.name} on ${s.label}`}>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d={icons[s.icon]} />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    <p class="footer-disclaimer">{footer.disclaimer}</p>
+    {
+      columns.map((col) => (
+        <div class="footer-col">
+          {col.map((g) => (
+            <details class="footer-group" open>
+              <summary class="footer-heading">{g.heading}</summary>
+              <nav aria-label={g.heading}>
+                <ul>
+                  {g.links.map((l) => (
+                    <li>
+                      <a href={l.href}>{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </details>
+          ))}
+        </div>
+      ))
+    }
   </div>
-  <div class="footer-strip">
-    <p>{footer.copyright}</p>
-    <ul>
-      {
-        strip.map((l) => (
-          <li>
-            <a href={l.href}>{l.label}</a>
-          </li>
-        ))
-      }
-    </ul>
+  <div class="footer-base">
+    <p class="footer-disclaimer">{footer.disclaimer}</p>
+    <p class="footer-meta">
+      <span>{footer.copyright}</span>
+      <a href={`${trustPath('corrections')}#report`}>{trustCopy.reportError}</a>
+    </p>
   </div>
 </footer>
+
+<script is:inline>
+  // Phones: fold the link groups so the footer stays short. Wider screens keep them open.
+  (function () {
+    var mq = window.matchMedia('(max-width: 640px)');
+    var set = function () {
+      document.querySelectorAll('.footer-group').forEach(function (d) {
+        d.open = !mq.matches;
+      });
+    };
+    set();
+    mq.addEventListener('change', set);
+  })();
+</script>
 
 <style>
   .site-footer {
     font-size: 15px;
     line-height: 22px;
     color: var(--color-text);
-  }
-  /* Full-bleed bands from inside the page frame. */
-  .footer-main,
-  .footer-strip {
-    clip-path: inset(0 -100vmax);
-  }
-  .footer-main {
     background: var(--color-surface);
     box-shadow: 0 0 0 100vmax var(--color-surface);
-    padding: 56px 0 40px;
-  }
-  .footer-strip {
-    /* Painted above the linen band so no seam shows where the two meet. */
-    position: relative;
-    background: var(--color-text);
-    box-shadow: 0 0 0 100vmax var(--color-text);
-    color: var(--color-bg);
-    padding: 24px 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 40px;
-    font-size: 14px;
+    clip-path: inset(0 -100vmax);
+    padding-block: 64px 32px;
   }
 
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+    gap: 40px clamp(24px, 4vw, 64px);
+  }
+
+  /* brand column */
   .footer-logo {
     display: inline-block;
+    margin-left: -4px;
   }
   .footer-logo img {
-    height: 40px;
+    display: block;
+    height: 36px;
     width: auto;
-  }
-  .footer-top {
-    margin-top: 36px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
-    gap: 40px clamp(20px, 3vw, 48px);
   }
   .footer-tagline {
     font-family: var(--font-heading);
     font-weight: var(--font-heading-weight);
-    font-size: 21px;
-    line-height: 1.3;
-    margin: 0 0 20px;
-    max-width: 22ch;
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--ink-78);
+    margin: 18px 0 0;
+    max-width: 20ch;
   }
   .footer-social {
     list-style: none;
     margin: 24px 0 0;
     padding: 0;
     display: flex;
-    gap: 12px;
+    gap: 10px;
   }
   .footer-social a {
     display: grid;
@@ -179,63 +180,76 @@ const columns = [
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
+  /* link groups */
+  .footer-col {
+    display: grid;
+    align-content: start;
+    gap: 36px;
+  }
   .footer-heading {
-    color: var(--color-text);
-    font-family: var(--font-body);
+    display: block;
+    list-style: none;
     font-size: 15px;
     line-height: 22px;
     font-weight: 600;
-    letter-spacing: 0;
     margin: 0 0 14px;
+    pointer-events: none;
   }
-  .footer-col ul {
+  .footer-heading::-webkit-details-marker {
+    display: none;
+  }
+  .footer-group ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: 10px;
   }
-  .footer-col a {
+  .footer-group a {
     color: var(--ink-78);
     text-decoration: none;
   }
-  .footer-col a:hover {
+  .footer-group a:hover {
     color: var(--color-support);
     text-decoration: underline;
   }
-  .footer-disclaimer {
-    margin: 48px 0 0;
+
+  /* bottom row */
+  .footer-base {
+    margin-top: 56px;
     padding-top: 24px;
-    border-top: var(--rule) solid var(--color-line);
+    border-top: var(--rule) solid var(--color-divider);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px 48px;
     font-size: 13px;
     line-height: 20px;
     color: var(--ink-70);
   }
-
-  .footer-strip p {
+  .footer-disclaimer {
+    flex: 1 1 32rem;
+    max-width: 78ch;
     margin: 0;
   }
-  .footer-strip ul {
-    list-style: none;
+  .footer-meta {
     margin: 0;
-    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 28px;
+    align-items: baseline;
+    gap: 4px 24px;
+    white-space: nowrap;
   }
-  .footer-strip a {
-    color: inherit;
-    text-decoration: none;
+  .footer-meta a {
+    color: var(--color-text);
     font-weight: 500;
-  }
-  .footer-strip a:hover {
-    color: inherit;
-    text-decoration: underline;
   }
 
   @media (max-width: 1000px) {
-    .footer-top {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .footer-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .footer-brand {
       grid-column: 1 / -1;
@@ -244,9 +258,60 @@ const columns = [
       max-width: 30ch;
     }
   }
+
+  /* Phones: one column, each group a disclosure row with hairlines between. */
   @media (max-width: 640px) {
-    .footer-top {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .site-footer {
+      padding-top: 48px;
+    }
+    .footer-meta {
+      align-items: baseline;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .footer-brand {
+      padding-bottom: 32px;
+    }
+    .footer-col {
+      gap: 0;
+    }
+    .footer-group {
+      border-top: var(--rule) solid var(--color-divider);
+    }
+    .footer-col:last-child .footer-group:last-child {
+      border-bottom: var(--rule) solid var(--color-divider);
+    }
+    .footer-heading {
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      margin: 0;
+    }
+    .footer-heading::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-right: 1.6px solid currentColor;
+      border-bottom: 1.6px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 0.15s;
+    }
+    .footer-group[open] .footer-heading::after {
+      transform: translateY(2px) rotate(-135deg);
+    }
+    .footer-group ul {
+      gap: 0;
+      padding-bottom: 12px;
+    }
+    .footer-base {
+      margin-top: 32px;
+      border-top: 0;
+      padding-top: 0;
     }
   }
 </style>

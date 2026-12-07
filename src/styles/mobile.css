@@ -183,13 +183,10 @@ a[href^='#src-']::after {
   :root .site-footer .footer-col ul {
     gap: 0;
   }
-  :root .site-footer .footer-col a,
-  :root .site-footer .footer-strip a {
+  :root .site-footer .footer-group a,
+  :root .site-footer .footer-meta a {
     display: inline-block;
     padding: 11px 0;
-  }
-  :root .site-footer .footer-strip ul {
-    gap: 0 24px;
   }
 
   /* Disclosure toggles such as "Chart data" (the nav menu button is already 44 px). */

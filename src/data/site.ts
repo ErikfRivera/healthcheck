@@ -350,8 +350,8 @@ export const footer = {
   copyright: `© ${new Date().getFullYear()} HealthCheck.org`,
   /** One line under the footer logo. */
   tagline: 'Independent research for every health purchase.',
-  /** Column headings. The `company` links repeat in the dark strip. */
-  columns: { reviews: 'Reviews by condition', scans: 'Preventive scans', guides: 'Guides and data', company: 'HealthCheck' },
+  /** Link group headings. */
+  columns: { reviews: 'Reviews by condition', scans: 'Preventive scans', guides: 'Guides and data', about: 'Company', policies: 'Policies' },
   howWeReview: 'How we review',
   /** HealthCheck's own social profiles. Shown in the footer and listed as the Organization's `sameAs`. */
   social: [

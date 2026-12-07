@@ -1,5 +1,5 @@
 /**
- * The Markdown twin (/diabetic-gift-guide/v1.md) of the gift guide. It renders
+ * The Markdown twin (/reviews/diabetic-gift-guide/v1.md) of the gift guide. It renders
  * the same object the HTML page does, so the two can't disagree.
  */
 import { diabeticGiftGuide as g } from '../data/guides/diabetic-gift-guide';

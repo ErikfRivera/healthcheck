@@ -1,13 +1,20 @@
 ---
 /**
- * JSON-LD for a roundup: WebPage, Article, ItemList (the picks in rank
- * order, as Products), FAQPage and BreadcrumbList, with the shared
- * Organization and WebSite nodes. No ratings: the scores are editorial
- * grades, so no AggregateRating or Review nodes are emitted.
+ * JSON-LD for a roundup: WebPage, Article (about the condition), ItemList
+ * (the picks in rank order, as Products), FAQPage and BreadcrumbList, with
+ * the shared Organization and WebSite nodes.
+ *
+ * Each Product carries one editorial Review by HealthCheck: the score shown
+ * on its card (out of 10) and its pros and cons as positiveNotes and
+ * negativeNotes, which is Google's markup for editorial product reviews.
+ * Everything here is visible on the page. Never AggregateRating: there are
+ * no customer ratings on the page. No Offer either: prices are approximate
+ * and change on the makers' sites.
  */
 import { useCases } from '../../data/reviews/catalog';
 import { roundupPath, type Roundup } from '../../data/roundups';
 import { breadcrumbNode, organizationNode, websiteNode } from '../../utils/org';
+import { site } from '../../data/site';
 import { roundupText } from '../../utils/roundupCite';
 
 interface Props {
@@ -23,6 +30,11 @@ const orgId = `${origin}#organization`;
 const siteId = `${origin}#website`;
 const pageId = `${url}#webpage`;
 const heroId = `${url}#primaryimage`;
+const notes = (items: string[]) => ({
+  '@type': 'ItemList',
+  itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: roundupText(x) })),
+});
+const condition = { '@type': 'MedicalCondition', name: r.condition };
 
 const graph = {
   '@context': 'https://schema.org',
@@ -53,6 +65,8 @@ const graph = {
       dateModified: r.updated,
       inLanguage: 'en-US',
       articleSection: useCase.name,
+      about: condition,
+      mentions: r.picks.map((p) => ({ '@id': `${url}#pick-${p.rank}` })),
       author: { '@id': orgId },
       publisher: { '@id': orgId },
       isPartOf: { '@id': siteId },
@@ -76,6 +90,19 @@ const graph = {
           description: roundupText(p.summary),
           image: abs(p.image.src),
           brand: { '@type': 'Brand', name: p.brand },
+          review: {
+            '@type': 'Review',
+            name: `${p.name} review`,
+            url: `${url}#pick-${p.rank}`,
+            author: { '@type': 'Organization', '@id': orgId, name: site.name, url: origin },
+            publisher: { '@id': orgId },
+            datePublished: r.published,
+            dateModified: r.updated,
+            reviewBody: roundupText(p.summary),
+            reviewRating: { '@type': 'Rating', ratingValue: p.score, bestRating: '10', worstRating: '0' },
+            ...(p.pros.length ? { positiveNotes: notes(p.pros) } : {}),
+            ...(p.cons.length ? { negativeNotes: notes(p.cons) } : {}),
+          },
         },
       })),
     },

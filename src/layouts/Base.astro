@@ -21,7 +21,7 @@ interface Props {
 
 const { title, description, mdPath, ogImage = '/og.png', modified, noindex = false } = Astro.props;
 /* The diabetic gift guide is kept exactly as published: it gets none of the mobile refinements. */
-const mobileTuned = !Astro.url.pathname.startsWith('/diabetic-gift-guide');
+const mobileTuned = !Astro.url.pathname.startsWith('/reviews/diabetic-gift-guide/');
 /* The default share image has its own description; a page that sets its own image sets its own alt. */
 const ogImageAlt = Astro.props.ogImageAlt ?? (ogImage === '/og.png' ? site.shareImageAlt : undefined);
 const ogImageUrl = new URL(ogImage, Astro.site).href;

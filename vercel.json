@@ -2,18 +2,168 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/reviews/diabetes/best-diabetic-socks",
+      "destination": "/reviews/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/best-diabetic-socks/",
+      "destination": "/reviews/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/best-diabetic-socks.md",
+      "destination": "/reviews/best-diabetic-socks/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/best-diabetic-socks/v1",
+      "destination": "/reviews/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/best-diabetic-socks/v1/",
+      "destination": "/reviews/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/best-diabetic-socks/v1.md",
+      "destination": "/reviews/best-diabetic-socks/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/best-diabetic-socks",
+      "destination": "/reviews/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/best-diabetic-socks/",
+      "destination": "/reviews/best-diabetic-socks/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/best-diabetic-socks.md",
+      "destination": "/reviews/best-diabetic-socks/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy",
+      "destination": "/reviews/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy/",
+      "destination": "/reviews/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy.md",
+      "destination": "/reviews/best-socks-for-neuropathy/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy/v1",
+      "destination": "/reviews/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy/v1/",
+      "destination": "/reviews/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/foot-neuropathy/best-socks-for-neuropathy/v1.md",
+      "destination": "/reviews/best-socks-for-neuropathy/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/best-socks-for-neuropathy",
+      "destination": "/reviews/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/best-socks-for-neuropathy/",
+      "destination": "/reviews/best-socks-for-neuropathy/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/best-socks-for-neuropathy.md",
+      "destination": "/reviews/best-socks-for-neuropathy/v1.md",
+      "statusCode": 301
+    },
+    {
       "source": "/diabetic-gift-guide",
-      "destination": "/diabetic-gift-guide/v1/",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
       "statusCode": 301
     },
     {
       "source": "/diabetic-gift-guide/",
-      "destination": "/diabetic-gift-guide/v1/",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
       "statusCode": 301
     },
     {
       "source": "/diabetic-gift-guide.md",
-      "destination": "/diabetic-gift-guide/v1.md",
+      "destination": "/reviews/diabetic-gift-guide/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/diabetic-gift-guide/v1",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/diabetic-gift-guide/v1/",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/diabetic-gift-guide/v1.md",
+      "destination": "/reviews/diabetic-gift-guide/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide/",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide.md",
+      "destination": "/reviews/diabetic-gift-guide/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide/v1",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide/v1/",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide/v1.md",
+      "destination": "/reviews/diabetic-gift-guide/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetic-gift-guide",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetic-gift-guide/",
+      "destination": "/reviews/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetic-gift-guide.md",
+      "destination": "/reviews/diabetic-gift-guide/v1.md",
       "statusCode": 301
     },
     {

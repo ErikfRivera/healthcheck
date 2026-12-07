@@ -74,6 +74,8 @@ export interface Roundup {
   slug: string;
   /** Condition slug from src/data/reviews/catalog.ts. */
   useCase: string;
+  /** The condition the page is about, as a MedicalCondition name in JSON-LD. */
+  condition: string;
   /** Card title and breadcrumb label. */
   cardTitle: string;
   /** One line for the review card. */

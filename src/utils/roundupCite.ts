@@ -39,8 +39,8 @@ export function checkRoundup(r: Roundup) {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** The slug a /reviews/ link is tracked under, e.g. "best-diabetic-socks". */
-const reviewSlug = (href: string) => href.replace(/\/$/, '').split('/').pop() ?? href;
+/** The slug a /reviews/ link is tracked under, e.g. "best-diabetic-socks" (a trailing /v1/ is skipped). */
+const reviewSlug = (href: string) => href.replace(/\/$/, '').replace(/\/v\d+$/, '').split('/').pop() ?? href;
 
 /** Prose → HTML: links, *emphasis* and numbered citation links. The text is escaped. */
 export function roundupHtml(text: string, n: (id: string) => number): string {

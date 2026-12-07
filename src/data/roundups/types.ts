@@ -40,9 +40,8 @@ export interface PickCta {
   label: string;
   href: string;
   /**
-   * True when HealthCheck may earn from the click (an affiliate link, or the
-   * sister company's store). Paid links get rel="sponsored nofollow" and the
-   * "Paid link" label.
+   * True when HealthCheck may earn from the click (an affiliate link).
+   * Paid links get rel="sponsored nofollow" and the "Paid link" label.
    */
   paid: boolean;
 }

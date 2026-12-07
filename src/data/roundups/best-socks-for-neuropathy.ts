@@ -92,7 +92,7 @@ export const bestSocksForNeuropathy: Roundup = {
         '30-day money-back guarantee',
       ],
       cons: ['Only available online'],
-      cta: { label: 'Shop Circufiber', href: circufiber, paid: true },
+      cta: { label: 'Shop Circufiber', href: circufiber, paid: false },
       note: 'Circufiber socks are not intended to diagnose, treat, cure, or prevent any disease.',
     },
     {

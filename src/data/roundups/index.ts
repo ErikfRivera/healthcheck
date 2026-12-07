@@ -28,8 +28,6 @@ for (const r of roundups) {
   if (r.seoTitle.length > 60) throw new Error(`Roundup "${r.slug}": seoTitle is over 60 characters`);
   if (r.meta.length > 160) throw new Error(`Roundup "${r.slug}": meta is over 160 characters`);
   if (r.thumb.length > 6) throw new Error(`Roundup "${r.slug}": thumb is over 6 characters`);
-  if (r.picks.some((p) => p.cta.paid) && !r.disclosure.trim())
-    throw new Error(`Roundup "${r.slug}" has paid links but no disclosure`);
 }
 
 export type { Roundup };

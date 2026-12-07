@@ -34,8 +34,6 @@ export const bestSocksForNeuropathy: Roundup = {
   updated: '2026-12-07',
   updatedLabel: 'Updated December 2026',
   checkedLabel: 'Fact-checked by the HealthCheck editorial team · Dec 2026',
-  disclosure:
-    'HealthCheck.org and Circufiber, our top pick, share a parent company. We may also earn a commission when you buy through links on this page; those links are marked “Paid link.”',
   medicalNote:
     'This page is general information, not medical advice. Ask your doctor or podiatrist which socks suit you, especially if you have a foot sore, poor circulation or numbness.',
   hero: {

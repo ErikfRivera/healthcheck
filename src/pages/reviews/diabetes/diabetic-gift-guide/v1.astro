@@ -1,16 +1,20 @@
 ---
 /**
- * /diabetic-gift-guide/v1/: an independent gift guide. Copy is in
+ * /reviews/diabetes/diabetic-gift-guide/v1/: an independent gift guide. Copy is in
  * src/data/guides/diabetic-gift-guide.ts. The article keeps its own look
  * (Barlow Semi Condensed and Figtree on warm neutrals) inside the site's
  * header and footer; every class is prefixed `gg-` so nothing leaks either way.
  */
-import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import { site } from '../../data/site';
-import { siteSummary } from '../../utils/markdown';
-import { diabeticGiftGuide as g } from '../../data/guides/diabetic-gift-guide';
+import Base from '../../../../layouts/Base.astro';
+import Nav from '../../../../components/Nav.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import { site } from '../../../../data/site';
+import { siteSummary } from '../../../../utils/markdown';
+import { diabeticGiftGuide as g } from '../../../../data/guides/diabetic-gift-guide';
+import { useCases } from '../../../../data/reviews/catalog';
+
+const section = useCases.find((u) => u.slug === 'diabetes');
+if (!section) throw new Error('Gift guide: no "diabetes" use case in the reviews catalog');
 
 const url = new URL(`/${g.slug}/`, Astro.site).href;
 const abs = (path: string) => new URL(path, Astro.site).href;
@@ -102,7 +106,8 @@ const jsonLd = {
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: g.breadcrumbHome, item: origin },
-        { '@type': 'ListItem', position: 2, name: g.title, item: url },
+        { '@type': 'ListItem', position: 2, name: section.name, item: new URL(`/reviews/${section.slug}/`, origin).href },
+        { '@type': 'ListItem', position: 3, name: g.title, item: url },
       ],
     },
   ],

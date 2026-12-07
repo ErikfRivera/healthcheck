@@ -3,17 +3,47 @@
   "redirects": [
     {
       "source": "/diabetic-gift-guide",
-      "destination": "/diabetic-gift-guide/v1/",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1/",
       "statusCode": 301
     },
     {
       "source": "/diabetic-gift-guide/",
-      "destination": "/diabetic-gift-guide/v1/",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/diabetic-gift-guide/v1",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/diabetic-gift-guide/v1/",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide/",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1/",
       "statusCode": 301
     },
     {
       "source": "/diabetic-gift-guide.md",
-      "destination": "/diabetic-gift-guide/v1.md",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/diabetic-gift-guide/v1.md",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews/diabetes/diabetic-gift-guide.md",
+      "destination": "/reviews/diabetes/diabetic-gift-guide/v1.md",
       "statusCode": 301
     },
     {

@@ -1,8 +1,8 @@
 /**
- * /reviews/diabetes/diabetic-gift-guide/v1/: "6 Best Gifts for People With Diabetes in 2026".
+ * /reviews/diabetic-gift-guide/v1/: "6 Best Gifts for People With Diabetes in 2026".
  *
  * An independent gift guide published by HealthCheck. All of the page's copy
- * is here; src/pages/reviews/diabetes/diabetic-gift-guide/v1.astro only lays it out.
+ * is here; src/pages/reviews/diabetic-gift-guide/v1.astro only lays it out.
  *
  * Before changing `updated`, recheck the third-party links, the claims made
  * for each product on its maker's page, and that the BOGO50 code still runs.
@@ -27,10 +27,10 @@ const circufiberShop = 'https://www.circufiber.com/discount/BOGO50?redirect=/col
 
 export const diabeticGiftGuide = {
   /**
-   * The page lives at /reviews/diabetes/diabetic-gift-guide/v1/. The old /diabetic-gift-guide/ and
+   * The page lives at /reviews/diabetic-gift-guide/v1/. The old /diabetic-gift-guide/ and
    * /diabetic-gift-guide/v1/ URLs redirect here (vercel.json). Images stay under /diabetic-gift-guide/.
    */
-  slug: 'reviews/diabetes/diabetic-gift-guide/v1',
+  slug: 'reviews/diabetic-gift-guide/v1',
   title: '6 Best Gifts for People With Diabetes in 2026',
   metaDescription:
     'Six useful gifts for someone with diabetes: diabetic socks, an insulin cooling wallet, a diabetes cookbook, a medical ID bracelet, a Fitbit and a supply backpack.',

@@ -1,17 +1,17 @@
 ---
 /**
- * /reviews/diabetes/diabetic-gift-guide/v1/: an independent gift guide. Copy is in
+ * /reviews/diabetic-gift-guide/v1/: an independent gift guide. Copy is in
  * src/data/guides/diabetic-gift-guide.ts. The article keeps its own look
  * (Barlow Semi Condensed and Figtree on warm neutrals) inside the site's
  * header and footer; every class is prefixed `gg-` so nothing leaks either way.
  */
-import Base from '../../../../layouts/Base.astro';
-import Nav from '../../../../components/Nav.astro';
-import SiteFooter from '../../../../components/SiteFooter.astro';
-import { site } from '../../../../data/site';
-import { siteSummary } from '../../../../utils/markdown';
-import { diabeticGiftGuide as g } from '../../../../data/guides/diabetic-gift-guide';
-import { useCases } from '../../../../data/reviews/catalog';
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { site } from '../../../data/site';
+import { siteSummary } from '../../../utils/markdown';
+import { diabeticGiftGuide as g } from '../../../data/guides/diabetic-gift-guide';
+import { useCases } from '../../../data/reviews/catalog';
 
 const section = useCases.find((u) => u.slug === 'diabetes');
 if (!section) throw new Error('Gift guide: no "diabetes" use case in the reviews catalog');

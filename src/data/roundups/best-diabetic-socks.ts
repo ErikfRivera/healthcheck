@@ -1,5 +1,5 @@
 /**
- * /reviews/diabetes/best-diabetic-socks/v1/: "The Best Socks for Diabetics in 2026".
+ * /reviews/best-diabetic-socks/v1/: "The Best Socks for Diabetics in 2026".
  *
  * Copy from the approved mockup (handoff, Dec 7 2026). Before changing
  * `updated`, recheck every price, the stock of each pick (Feetures and
@@ -194,7 +194,7 @@ export const bestDiabeticSocks: Roundup = {
     },
     {
       q: 'Do diabetic socks help with neuropathy?',
-      a: "Socks can't treat neuropathy. What they can do is reduce some everyday risks: rubbing seams, tight cuffs and damp skin. That matters more when you have less feeling in your feet. The ADA notes that up to half of diabetic nerve damage cases may cause no symptoms [src:ada-standards], so daily foot checks still come first. For picks built around nerve-related foot discomfort, see our guide: [Best socks for peripheral neuropathy](/reviews/foot-neuropathy/best-socks-for-neuropathy/v1/).",
+      a: "Socks can't treat neuropathy. What they can do is reduce some everyday risks: rubbing seams, tight cuffs and damp skin. That matters more when you have less feeling in your feet. The ADA notes that up to half of diabetic nerve damage cases may cause no symptoms [src:ada-standards], so daily foot checks still come first. For picks built around nerve-related foot discomfort, see our guide: [Best socks for peripheral neuropathy](/reviews/best-socks-for-neuropathy/v1/).",
     },
   ],
   sources: [

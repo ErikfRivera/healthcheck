@@ -15,7 +15,7 @@ export const roundups: Roundup[] = [bestDiabeticSocks, bestSocksForNeuropathy];
  * (vercel.json).
  */
 export const roundupVersion = 'v1';
-export const roundupPath = (r: Roundup) => `/reviews/${r.useCase}/${r.slug}/${roundupVersion}/`;
+export const roundupPath = (r: Roundup) => `/reviews/${r.slug}/${roundupVersion}/`;
 
 export function roundupBySlug(slug: string): Roundup {
   const r = roundups.find((x) => x.slug === slug);

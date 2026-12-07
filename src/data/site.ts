@@ -383,6 +383,17 @@ export const advertise = {
   ctaPrimary: 'Email partnerships',
   ctaSecondary: { label: 'Read the advertising policy', href: '/advertising-policy/' },
 
+  /** Short alt text for the hero diagram, and the words drawn inside it. */
+  heroArt: {
+    alt: 'Diagram of a HealthCheck guide page: the article and its ranked list on the left, a placement marked “Advertisement” beside it on the right.',
+    adLabel: 'Advertisement',
+    adBrand: 'Your brand',
+    adLine: 'Your message, beside the topic it fits',
+    calloutLabel: 'Labeled in text',
+    calloutRank: 'Kept out of every ranking',
+  },
+  /** Section labels, numbered like slides. */
+  slides: { why: '01 · Why HealthCheck', topics: '02 · Audience', formats: '03 · Formats', independence: '04 · Independence', steps: '05 · Process', faq: '06 · Questions' },
   figuresHeading: 'HealthCheck by the numbers',
   /** Labels for the computed figures, in display order. */
   figureLabels: {
@@ -401,7 +412,14 @@ export const advertise = {
     { title: 'Managed by people.', copy: 'You deal directly with our business side, which checks each advertisement against our published advertising policy before it runs.' },
   ],
 
+  topicsHeading: 'Where your message can run',
+  topicsDeck: 'Readers arrive by condition and by purchase. Each condition has its own guide hub, and placements run beside the topic they belong to.',
+  topicsCount: (n: number) => (n === 1 ? '1 published guide' : `${n} published guides`),
+  topicsSoon: 'Guides in progress',
+
   formatsHeading: 'Ways to work with us',
+  /** Words drawn inside the two format illustrations. */
+  formatArt: { ad: 'Advertisement', product: 'Product name', buy: 'Check price', paid: 'Paid link' },
   formatsDeck: 'Two formats, both handled by the business side and both kept out of reviews and rankings.',
   formats: [
     {
@@ -424,6 +442,16 @@ export const advertise = {
     'A sponsored review or an advertisement styled as one',
     'A listing, or a higher position for a clinic or imaging center',
   ],
+
+  independenceHeading: 'Two teams, one wall between them',
+  independenceDeck: 'Money and judgement are kept in separate hands, so an advertiser’s budget never reaches a review.',
+  independence: {
+    editorial: { title: 'Editorial team', points: ['Chooses what to cover', 'Buys products anonymously, with its own money', 'Scores against published criteria', 'Locks scores and rankings'] },
+    business: { title: 'Business side', points: ['Sells labeled placements', 'Adds affiliate links after the lock', 'Deals with advertisers and billing', 'Cannot view, edit or request changes to reviews'] },
+    wall: ['No previews', 'No edits', 'No paid rankings'],
+    wallLabel: 'The firewall',
+    link: { label: 'Read the editorial policy', href: '/editorial-policy/#firewall' },
+  },
 
   stepsHeading: 'How it works',
   steps: [

@@ -1,25 +1,42 @@
 ---
 /**
  * /advertise/: the footer's "Advertise with us" page, laid out like a
- * publisher's partner page. Copy is `advertise` in src/data/site.ts. The
- * figures are counted from published pages, never typed in.
+ * presentation: a hero diagram, then numbered "slides" (why, audience,
+ * formats, independence, process, questions) and a closing contact slide.
+ * Copy is `advertise` in src/data/site.ts. Figures and topic counts are
+ * counted from published pages, never typed in. Graphics are inline SVG in
+ * the brand's line style (BRAND.md §4–5): no photography, no shadows.
  */
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { advertise as a, site, scans } from '../data/site';
-import { hubLedger, catalogCounts } from '../data/reviews/catalog';
+import { hubLedger, catalogCounts, useCases, shownItems } from '../data/reviews/catalog';
+import { icon, tones, defaultTone } from '../data/reviews/icons';
 import { pageGraph } from '../utils/org';
 
 const figures = [
-  { value: hubLedger.published, label: a.figureLabels.published },
-  { value: hubLedger.sources, label: a.figureLabels.sources },
-  { value: catalogCounts.useCases, label: a.figureLabels.conditions },
-  { value: scans.length, label: a.figureLabels.scans },
+  { value: hubLedger.published, label: a.figureLabels.published, icon: 'page' },
+  { value: hubLedger.sources, label: a.figureLabels.sources, icon: 'book' },
+  { value: catalogCounts.useCases, label: a.figureLabels.conditions, icon: 'grid' },
+  { value: scans.length, label: a.figureLabels.scans, icon: 'MRI' },
 ].filter((f) => f.value > 0);
 
+const whyIcons = ['target', 'layers', 'shield', 'person'];
+
+const topics = useCases.map((u) => ({
+  name: u.name,
+  blurb: u.blurb,
+  href: `/reviews/${u.slug}/`,
+  count: shownItems(u).length,
+  tone: tones[u.slug] ?? defaultTone,
+  icon: icon(u.slug),
+}));
+
 const mailto = `mailto:${a.email}`;
-const pad = (n: number) => String(n).padStart(2, '0');
+const art = a.heroArt;
+const fa = a.formatArt;
+const ind = a.independence;
 
 const base = pageGraph(Astro.site?.href ?? '/', { path: a.path, name: a.title, description: a.metaDescription, trail: [[a.title, a.path]] });
 const pageUrl = new URL(a.path, Astro.site?.href ?? 'https://www.healthcheck.org/').href;
@@ -40,7 +57,8 @@ const graph = {
 <Base title={`${a.title} — ${site.name}`} description={a.metaDescription}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   <Nav />
-  <main id="main">
+  <main id="main" class="adv">
+    <!-- hero -->
     <div class="page">
       <nav class="crumbs" aria-label="Breadcrumb">
         <ol>
@@ -49,44 +67,126 @@ const graph = {
         </ol>
       </nav>
 
-      <header class="adv-hero">
-        <span class="kicker">{a.kicker}</span>
-        <h1>{a.headline}</h1>
-        <p class="adv-deck">{a.deck}</p>
-        <div class="adv-ctas">
-          <a class="btn btn-primary" href={mailto}>{a.ctaPrimary}</a>
-          <a class="btn btn-secondary" href={a.ctaSecondary.href}>{a.ctaSecondary.label}</a>
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="kicker">{a.kicker}</span>
+          <h1>{a.headline}</h1>
+          <p class="deck">{a.deck}</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href={mailto}>{a.ctaPrimary}</a>
+            <a class="btn btn-secondary" href={a.ctaSecondary.href}>{a.ctaSecondary.label}</a>
+          </div>
         </div>
+
+        <figure class="hero-art">
+          <svg viewBox="0 0 560 460" role="img" aria-label={art.alt}>
+            <rect x="0" y="0" width="560" height="460" rx="28" class="f-linen" />
+            <!-- browser window -->
+            <rect x="36" y="40" width="488" height="380" rx="16" class="f-white" />
+            <circle cx="60" cy="62" r="5" class="f-line" />
+            <circle cx="78" cy="62" r="5" class="f-line" />
+            <circle cx="96" cy="62" r="5" class="f-line" />
+            <rect x="124" y="56" width="180" height="12" rx="6" class="f-divider" />
+            <line x1="36" y1="84" x2="524" y2="84" class="s-divider" />
+
+            <!-- article column -->
+            <rect x="60" y="106" width="70" height="9" rx="4.5" class="f-green" />
+            <rect x="60" y="126" width="236" height="16" rx="5" class="f-ink" />
+            <rect x="60" y="148" width="180" height="16" rx="5" class="f-ink" />
+            <rect x="60" y="178" width="250" height="7" rx="3.5" class="f-quiet" />
+            <rect x="60" y="192" width="236" height="7" rx="3.5" class="f-quiet" />
+            <rect x="60" y="206" width="210" height="7" rx="3.5" class="f-quiet" />
+
+            <!-- ranked list -->
+            <g class="rank">
+              <rect x="60" y="232" width="250" height="160" rx="12" class="f-linen" />
+              <g>
+                <circle cx="84" cy="258" r="10" class="f-green-100" />
+                <text x="84" y="262" class="t-num">1</text>
+                <rect x="104" y="252" width="130" height="8" rx="4" class="f-ink" />
+                <rect x="104" y="264" width="90" height="6" rx="3" class="f-quiet" />
+              </g>
+              <g>
+                <circle cx="84" cy="304" r="10" class="f-green-100" />
+                <text x="84" y="308" class="t-num">2</text>
+                <rect x="104" y="298" width="116" height="8" rx="4" class="f-ink" />
+                <rect x="104" y="310" width="100" height="6" rx="3" class="f-quiet" />
+              </g>
+              <g>
+                <circle cx="84" cy="350" r="10" class="f-green-100" />
+                <text x="84" y="354" class="t-num">3</text>
+                <rect x="104" y="344" width="124" height="8" rx="4" class="f-ink" />
+                <rect x="104" y="356" width="82" height="6" rx="3" class="f-quiet" />
+              </g>
+            </g>
+
+            <!-- the placement -->
+            <text x="334" y="112" class="t-label">{art.adLabel}</text>
+            <rect x="334" y="122" width="166" height="190" rx="12" class="f-green-100 s-green" />
+            <circle cx="417" cy="182" r="26" class="f-white" />
+            <path d="M405 182h24M417 170v24" class="s-green-thick" />
+            <text x="417" y="236" class="t-brand">{art.adBrand}</text>
+            <rect x="358" y="250" width="118" height="6" rx="3" class="f-green-200" />
+            <rect x="370" y="262" width="94" height="6" rx="3" class="f-green-200" />
+            <rect x="372" y="280" width="90" height="18" rx="9" class="f-ink" />
+
+            <!-- callouts -->
+            <g class="callout">
+              <circle cx="362" cy="99" r="3.5" class="f-ink" />
+              <path d="M362 99 V27 H396" class="s-ink" />
+              <rect x="396" y="14" width="124" height="26" rx="13" class="f-ink" />
+              <text x="458" y="31" class="t-callout">{art.calloutLabel}</text>
+            </g>
+            <g class="callout">
+              <circle cx="310" cy="392" r="3.5" class="f-ink" />
+              <path d="M310 392 L336 432" class="s-ink" />
+              <rect x="300" y="420" width="190" height="26" rx="13" class="f-ink" />
+              <text x="395" y="437" class="t-callout">{art.calloutRank}</text>
+            </g>
+          </svg>
+        </figure>
       </header>
     </div>
 
+    <!-- figures band -->
     {
       figures.length > 0 && (
-        <section class="adv-band" aria-labelledby="adv-figures">
+        <section class="band band--linen" aria-labelledby="adv-figures">
           <div class="page">
-            <h2 id="adv-figures" class="adv-band-h">{a.figuresHeading}</h2>
-            <dl class="adv-figures">
+            <h2 id="adv-figures" class="band-h">{a.figuresHeading}</h2>
+            <dl class="figures">
               {figures.map((f) => (
-                <div>
-                  <dt class="adv-figure-label">{f.label}</dt>
-                  <dd class="adv-figure-value tnum">{f.value.toLocaleString('en-US')}</dd>
+                <div class="figure">
+                  <dt class="figure-label">
+                    <svg class="ico ico--green" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={icon(f.icon)} />
+                    </svg>
+                    {f.label}
+                  </dt>
+                  <dd class="figure-value tnum">{f.value.toLocaleString('en-US')}</dd>
                 </div>
               ))}
             </dl>
-            <p class="adv-note">{a.figuresNote}</p>
+            <p class="note">{a.figuresNote}</p>
           </div>
         </section>
       )
     }
 
     <div class="page">
-      <section class="adv-section" aria-labelledby="adv-why">
-        <h2 id="adv-why" class="adv-h2">{a.whyHeading}</h2>
-        <ol class="adv-why">
+      <!-- 01 why -->
+      <section class="slide" aria-labelledby="adv-why">
+        <span class="kicker">{a.slides.why}</span>
+        <h2 id="adv-why" class="slide-h">{a.whyHeading}</h2>
+        <ol class="why">
           {
             a.why.map((w, i) => (
-              <li>
-                <span class="adv-num tnum" aria-hidden="true">{pad(i + 1)}</span>
+              <li class="why-card">
+                <span class="ico-disc">
+                  <svg class="ico ico--green" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={icon(whyIcons[i] ?? 'target')} />
+                  </svg>
+                </span>
                 <h3>{w.title}</h3>
                 <p>{w.copy}</p>
               </li>
@@ -97,43 +197,142 @@ const graph = {
 
       <hr class="rule" />
 
-      <section class="adv-section" aria-labelledby="adv-formats">
-        <h2 id="adv-formats" class="adv-h2">{a.formatsHeading}</h2>
-        <p class="adv-sub">{a.formatsDeck}</p>
-        <div class="adv-formats">
+      <!-- 02 audience -->
+      <section class="slide" aria-labelledby="adv-topics">
+        <span class="kicker">{a.slides.topics}</span>
+        <h2 id="adv-topics" class="slide-h">{a.topicsHeading}</h2>
+        <p class="slide-deck">{a.topicsDeck}</p>
+        <ul class="topics">
           {
-            a.formats.map((f) => (
-              <article class="adv-card">
-                <h3>{f.title}</h3>
-                <p>{f.copy}</p>
-                <ul>
-                  {f.points.map((pt) => (
-                    <li>{pt}</li>
-                  ))}
-                </ul>
-              </article>
+            topics.map((t) => (
+              <li>
+                <a class="topic" href={t.href} style={`--tint:${t.tone.tint};--tone:${t.tone.ink}`}>
+                  <span class="topic-disc">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={t.icon} />
+                    </svg>
+                  </span>
+                  <span class="topic-name">{t.name}</span>
+                  <span class="topic-blurb">{t.blurb}</span>
+                  <span class="topic-count tnum">{t.count > 0 ? a.topicsCount(t.count) : a.topicsSoon}</span>
+                </a>
+              </li>
             ))
           }
-          <aside class="adv-card adv-card--limits" aria-labelledby="adv-limits">
-            <h3 id="adv-limits">{a.limitsHeading}</h3>
-            <p>{a.limitsDeck}</p>
-            <ul>
-              {a.limits.map((l) => <li>{l}</li>)}
-            </ul>
-            <a class="adv-link" href={a.ctaSecondary.href}>{a.ctaSecondary.label}</a>
-          </aside>
-        </div>
+        </ul>
       </section>
 
       <hr class="rule" />
 
-      <section class="adv-section" aria-labelledby="adv-steps">
-        <h2 id="adv-steps" class="adv-h2">{a.stepsHeading}</h2>
-        <ol class="adv-steps">
+      <!-- 03 formats -->
+      <section class="slide" aria-labelledby="adv-formats">
+        <span class="kicker">{a.slides.formats}</span>
+        <h2 id="adv-formats" class="slide-h">{a.formatsHeading}</h2>
+        <p class="slide-deck">{a.formatsDeck}</p>
+        <div class="formats">
+          {
+            a.formats.map((f, i) => (
+              <article class="card">
+                <div class="card-art" aria-hidden="true">
+                  {i === 0 ? (
+                    <svg viewBox="0 0 320 150">
+                      <rect x="20" y="16" width="280" height="134" rx="12" class="f-white" />
+                      <rect x="40" y="38" width="120" height="10" rx="5" class="f-ink" />
+                      <rect x="40" y="56" width="90" height="10" rx="5" class="f-ink" />
+                      <rect x="40" y="80" width="140" height="6" rx="3" class="f-quiet" />
+                      <rect x="40" y="92" width="130" height="6" rx="3" class="f-quiet" />
+                      <rect x="40" y="104" width="136" height="6" rx="3" class="f-quiet" />
+                      <rect x="40" y="116" width="110" height="6" rx="3" class="f-quiet" />
+                      <text x="206" y="40" class="t-label t-small">{fa.ad}</text>
+                      <rect x="206" y="48" width="74" height="84" rx="8" class="f-green-100 s-green" />
+                      <path d="M234 90h18M243 81v18" class="s-green-thick" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 320 150">
+                      <rect x="20" y="16" width="280" height="134" rx="12" class="f-white" />
+                      <rect x="40" y="40" width="60" height="60" rx="10" class="f-green-100" />
+                      <path d={icon('Cream')} transform="translate(52 52) scale(1.5)" class="s-green-icon" />
+                      <rect x="116" y="44" width="110" height="10" rx="5" class="f-ink" />
+                      <rect x="116" y="62" width="150" height="6" rx="3" class="f-quiet" />
+                      <rect x="116" y="74" width="120" height="6" rx="3" class="f-quiet" />
+                      <rect x="116" y="96" width="104" height="30" rx="15" class="f-ink" />
+                      <text x="168" y="115" class="t-btn">{fa.buy}</text>
+                      <rect x="228" y="102" width="62" height="18" rx="9" class="f-linen s-line" />
+                      <text x="259" y="115" class="t-tag">{fa.paid}</text>
+                    </svg>
+                  )}
+                </div>
+                <div class="card-body">
+                  <h3>{f.title}</h3>
+                  <p>{f.copy}</p>
+                  <ul class="checks">
+                    {f.points.map((pt) => (
+                      <li>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))
+          }
+          <aside class="card card--limits" aria-labelledby="adv-limits">
+            <div class="card-body">
+              <h3 id="adv-limits">{a.limitsHeading}</h3>
+              <p>{a.limitsDeck}</p>
+              <ul class="crosses">
+                {a.limits.map((l) => <li>{l}</li>)}
+              </ul>
+              <a class="more" href={a.ctaSecondary.href}>{a.ctaSecondary.label}</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- 04 independence -->
+    <section class="band band--green" aria-labelledby="adv-ind">
+      <div class="page slide slide--band">
+        <span class="kicker">{a.slides.independence}</span>
+        <h2 id="adv-ind" class="slide-h">{a.independenceHeading}</h2>
+        <p class="slide-deck">{a.independenceDeck}</p>
+        <div class="wall">
+          <div class="wall-side">
+            <h3>{ind.editorial.title}</h3>
+            <ul class="checks">{ind.editorial.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <div class="wall-mid">
+            <span class="wall-label">{ind.wallLabel}</span>
+            <ul>
+              {
+                ind.wall.map((w) => (
+                  <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico--ink">
+                      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8" />
+                    </svg>
+                    {w}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="wall-side">
+            <h3>{ind.business.title}</h3>
+            <ul class="checks">{ind.business.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </div>
+        <a class="more" href={ind.link.href}>{ind.link.label}</a>
+      </div>
+    </section>
+
+    <div class="page">
+      <!-- 05 steps -->
+      <section class="slide" aria-labelledby="adv-steps">
+        <span class="kicker">{a.slides.steps}</span>
+        <h2 id="adv-steps" class="slide-h">{a.stepsHeading}</h2>
+        <ol class="steps">
           {
             a.steps.map((s, i) => (
               <li>
-                <span class="adv-step tnum" aria-hidden="true">{i + 1}</span>
+                <span class="step-num tnum" aria-hidden="true">{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.copy}</p>
               </li>
@@ -144,9 +343,11 @@ const graph = {
 
       <hr class="rule" />
 
-      <section class="adv-section" aria-labelledby="adv-faq">
-        <h2 id="adv-faq" class="adv-h2">{a.faqHeading}</h2>
-        <div class="adv-faq">
+      <!-- 06 faq -->
+      <section class="slide" aria-labelledby="adv-faq">
+        <span class="kicker">{a.slides.faq}</span>
+        <h2 id="adv-faq" class="slide-h">{a.faqHeading}</h2>
+        <div class="faq">
           {
             a.faqs.map((f) => (
               <div>
@@ -157,25 +358,66 @@ const graph = {
           }
         </div>
       </section>
+    </div>
 
-      <section class="adv-contact" id="contact" aria-labelledby="adv-contact">
+    <!-- closing slide -->
+    <section class="closing" id="contact" aria-labelledby="adv-contact">
+      <div class="page closing-inner">
         <div>
           <h2 id="adv-contact">{a.contactHeading}</h2>
           <p>{a.contactBody}</p>
-          <p class="adv-note">{a.contactNote.before}<a href={a.contactNote.href}>{a.contactNote.label}</a>{a.contactNote.after}</p>
+          <p class="closing-note">{a.contactNote.before}<a href={a.contactNote.href}>{a.contactNote.label}</a>{a.contactNote.after}</p>
         </div>
-        <div class="adv-contact-actions">
-          <a class="btn btn-primary" href={mailto}>{a.emailLabel}</a>
-          <a class="adv-email" href={mailto}>{a.email}</a>
+        <div class="closing-actions">
+          <a class="btn btn-invert" href={mailto}>{a.emailLabel}</a>
+          <a class="closing-email" href={mailto}>{a.email}</a>
         </div>
-      </section>
-      <hr class="rule" />
-    </div>
+      </div>
+    </section>
   </main>
   <SiteFooter />
 </Base>
 
 <style>
+  /* — svg fills and strokes, from tokens ───────────────── */
+  .adv svg .f-linen { fill: var(--color-surface); }
+  .adv svg .f-white { fill: var(--color-bg); }
+  .adv svg .f-line { fill: var(--color-line); }
+  .adv svg .f-divider { fill: var(--color-divider); }
+  .adv svg .f-ink { fill: var(--color-text); }
+  .adv svg .f-quiet { fill: var(--color-divider); }
+  .adv svg .f-green { fill: var(--color-support); }
+  .adv svg .f-green-100 { fill: var(--color-support-100); }
+  .adv svg .f-green-200 { fill: var(--color-support-200); }
+  .adv svg .s-divider { stroke: var(--color-divider); stroke-width: 1; }
+  .adv svg .s-line { stroke: var(--color-line); stroke-width: 1; }
+  .adv svg .s-green { stroke: var(--color-support); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .adv svg .s-green-thick { stroke: var(--color-support); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .adv svg .s-green-icon { stroke: var(--color-support); stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .adv svg .s-ink { stroke: var(--color-text); stroke-width: 1.5; fill: none; }
+  .adv svg text { font-family: var(--font-body); }
+  .adv svg .t-label { font-size: 12px; font-weight: 600; fill: var(--color-support); }
+  .adv svg .t-small { font-size: 10px; }
+  .adv svg .t-brand { font-family: var(--font-heading); font-weight: 600; font-size: 18px; fill: var(--color-text); text-anchor: middle; }
+  .adv svg .t-num { font-size: 11px; font-weight: 600; fill: var(--color-support); text-anchor: middle; }
+  .adv svg .t-callout { font-size: 12px; font-weight: 600; fill: var(--color-bg); text-anchor: middle; }
+  .adv svg .t-btn { font-size: 12px; font-weight: 600; fill: var(--color-bg); text-anchor: middle; }
+  .adv svg .t-tag { font-size: 10px; font-weight: 500; fill: var(--ink-70); text-anchor: middle; }
+
+  .ico {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ico--green { color: var(--color-support); }
+  .ico--ink { color: var(--color-text); }
+
+  /* — crumbs ───────────────────────────────────────────── */
   .crumbs {
     padding: 28px 0 0;
     font-size: 13px;
@@ -195,204 +437,412 @@ const graph = {
     margin-right: 8px;
     color: var(--ink-64);
   }
-  .crumbs a {
-    color: inherit;
-  }
+  .crumbs a { color: inherit; }
 
   /* — hero ─────────────────────────────────────────────── */
-  .adv-hero {
-    padding: 48px 0 64px;
-    max-width: 52rem;
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: center;
+    gap: 40px clamp(32px, 5vw, 72px);
+    padding: 40px 0 72px;
   }
-  .adv-hero h1 {
+  .hero h1 {
     font-size: clamp(38px, 5vw, 62px);
     line-height: 1.05;
     letter-spacing: -0.02em;
     margin: 0 0 22px;
   }
-  .adv-deck {
+  .deck {
     font-size: 19px;
     line-height: 1.6;
     color: var(--ink-78);
     max-width: 34em;
     margin: 0 0 32px;
   }
-  .adv-ctas {
+  .ctas {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
   }
-
-  /* — figures band ─────────────────────────────────────── */
-  .adv-band {
-    background: var(--color-surface);
-    padding: 56px 0;
+  .hero-art {
+    margin: 0;
   }
-  .adv-band-h {
+  .hero-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* — bands ────────────────────────────────────────────── */
+  .band--linen { background: var(--color-surface); padding: 56px 0; }
+  .band--green { background: var(--color-support-100); }
+  .band-h {
     font-size: clamp(22px, 2.4vw, 26px);
     margin: 0 0 32px;
   }
-  .adv-figures {
+  .figures {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 32px 28px;
+    gap: 20px;
     margin: 0;
   }
-  .adv-figures > div {
+  .figure {
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: 24px;
   }
-  .adv-figure-value {
+  .figure-value {
     font-family: var(--font-heading);
     font-weight: var(--font-heading-weight);
-    font-size: clamp(40px, 4.4vw, 56px);
+    font-size: clamp(44px, 4.6vw, 60px);
     line-height: 1;
-    margin: 0 0 10px;
+    margin: 0 0 14px;
   }
-  .adv-figure-label {
+  .figure-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     font-size: 15px;
     line-height: 22px;
     color: var(--ink-70);
   }
-  .adv-note {
+  .note {
     font-size: 13px;
     line-height: 20px;
     color: var(--ink-64);
-    margin: 28px 0 0;
+    margin: 24px 0 0;
   }
 
-  /* — sections ─────────────────────────────────────────── */
-  .adv-section {
-    padding: 64px 0;
+  /* — slides ───────────────────────────────────────────── */
+  .slide { padding: 72px 0; }
+  .slide--band { padding-block: 72px; }
+  .slide-h {
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+    max-width: 24em;
   }
-  .adv-h2 {
-    font-size: clamp(26px, 3vw, 34px);
-    line-height: 1.15;
-    margin: 0 0 32px;
-  }
-  .adv-sub {
+  .slide-deck {
     color: var(--ink-70);
+    font-size: 17px;
+    line-height: 1.6;
     max-width: 34em;
-    margin: -16px 0 32px;
+    margin: 0;
   }
-  .adv-section h3 {
+  .slide-h + :is(ol, ul, div) { margin-top: 40px; }
+  .slide-deck + * { margin-top: 40px; }
+  .slide h3 {
     font-size: 21px;
     line-height: 1.22;
     margin: 0 0 8px;
   }
-  .adv-section p,
-  .adv-section li {
+  .slide p,
+  .slide li {
     font-size: 15px;
     line-height: 24px;
     color: var(--ink-70);
   }
-  .adv-section p {
-    margin: 0;
-  }
+  .slide p { margin: 0; }
 
-  .adv-why,
-  .adv-steps {
+  /* why */
+  .why {
     list-style: none;
-    margin: 0;
     padding: 0;
+    margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 36px 32px;
-  }
-  .adv-num {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-support);
-    margin-bottom: 12px;
-  }
-  .adv-step {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--color-support-100);
-    color: var(--color-support);
-    font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 14px;
-  }
-
-  .adv-formats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
   }
-  .adv-card {
+  .why-card {
     background: var(--color-surface);
     border-radius: var(--radius-lg);
     padding: 28px;
   }
-  .adv-card--limits {
+  .ico-disc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
     background: var(--color-support-100);
+    margin-bottom: 20px;
   }
-  .adv-card ul {
-    margin: 16px 0 0;
-    padding-left: 20px;
+
+  /* audience topics */
+  .topics {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
   }
-  .adv-card li + li {
-    margin-top: 6px;
+  .topic {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background: var(--tint);
+    color: var(--color-text);
+    text-decoration: none;
   }
-  .adv-link {
+  .topic:hover { box-shadow: inset 0 0 0 1px var(--tone); }
+  .topic-disc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--tone);
+    margin-bottom: 16px;
+  }
+  .topic-name {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .topic-blurb {
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ink-78);
+    margin: 6px 0 14px;
+  }
+  .topic-count {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tone);
+  }
+
+  /* formats */
+  .formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-art {
+    background: var(--color-divider);
+    padding: 14px 14px 0;
+  }
+  .card-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .card-body { padding: 26px 28px 30px; }
+  .card--limits { background: var(--color-text); }
+  .card--limits h3 { color: var(--color-bg); }
+  .card--limits p,
+  .card--limits li { color: color-mix(in srgb, var(--color-bg) 82%, transparent); }
+  .card--limits .more { color: var(--color-bg); }
+
+  .checks,
+  .crosses {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+  }
+  .checks li,
+  .crosses li {
+    position: relative;
+    padding-left: 28px;
+  }
+  .checks li + li,
+  .crosses li + li { margin-top: 8px; }
+  .checks li::before,
+  .crosses li::before {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 18px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .checks li::before {
+    content: '✓';
+    background: var(--color-support-100);
+    color: var(--color-support);
+  }
+  .crosses li::before {
+    content: '×';
+    font-size: 14px;
+    background: color-mix(in srgb, var(--color-bg) 16%, transparent);
+    color: var(--color-bg);
+  }
+  .more {
     display: inline-block;
-    margin-top: 18px;
+    margin-top: 22px;
     font-size: 15px;
     font-weight: 600;
   }
 
-  .adv-faq {
+  /* independence: the wall */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .wall-side {
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .wall-mid {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--color-bg) 6%, transparent) 14px 28px
+    );
+  }
+  .wall-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-support-200);
+    margin-bottom: 16px;
+  }
+  .wall-mid ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .wall-mid li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: 21px;
+    line-height: 1.3;
+    color: var(--color-bg);
+  }
+  .wall-mid li + li { margin-top: 14px; }
+  .wall-mid .ico { color: var(--color-bg); }
+  .band--green .more { color: var(--color-support-700); }
+
+  /* steps: a timeline */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    position: relative;
+  }
+  .steps li { position: relative; }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 56px;
+    right: -24px;
+    height: 2px;
+    background: var(--color-support-200);
+  }
+  /* Stacked on a phone, the connector would point at nothing. */
+  @media (max-width: 719px) {
+    .steps li::after { display: none; }
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-support);
+    color: var(--color-bg);
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  /* faq */
+  .faq {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 36px clamp(24px, 4vw, 72px);
   }
-  .adv-faq h3 {
+  .faq h3 {
     font-size: 19px;
     line-height: 26px;
   }
 
-  /* — contact ──────────────────────────────────────────── */
-  .adv-contact {
-    background: var(--color-surface);
-    border-radius: var(--radius-lg);
-    padding: clamp(28px, 4vw, 48px);
-    margin: 8px 0 72px;
+  /* — closing slide ────────────────────────────────────── */
+  .closing {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .closing-inner {
+    padding-block: clamp(56px, 8vw, 96px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 24px 40px;
+    gap: 32px 48px;
   }
-  .adv-contact > div:first-child {
-    flex: 1 1 26rem;
+  .closing-inner > div:first-child { flex: 1 1 28rem; }
+  .closing h2 {
+    font-size: clamp(34px, 4.4vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    color: var(--color-bg);
   }
-  .adv-contact h2 {
-    font-size: clamp(26px, 3vw, 34px);
-    line-height: 1.15;
-    margin: 0 0 12px;
-  }
-  .adv-contact p {
-    color: var(--ink-78);
+  .closing p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-bg) 82%, transparent);
     max-width: 34em;
     margin: 0;
   }
-  .adv-contact .adv-note {
-    margin-top: 12px;
+  .closing .closing-note {
+    font-size: 14px;
+    margin-top: 14px;
   }
-  .adv-contact-actions {
+  .closing a { color: var(--color-bg); }
+  .closing-actions {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 14px;
   }
-  .adv-email {
-    font-size: 15px;
+  .btn-invert {
+    background: var(--color-bg);
+    color: var(--color-text) !important;
+    padding: 14px 28px;
+    font-size: 16px;
   }
+  .btn-invert:hover { background: var(--color-support-100); }
+  .closing-email { font-size: 15px; }
 </style>

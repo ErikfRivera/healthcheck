@@ -73,11 +73,6 @@ const sourceLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').rep
           </span>
         </div>
 
-        <aside class="rl-disclosure" aria-label="Disclosure">
-          <p>{r.disclosure} <a href={disclosure.linkHref}>{disclosure.linkLabel}</a></p>
-          <p>{r.medicalNote}</p>
-        </aside>
-
         {
           r.toc && (
             <nav aria-label="On this page" class="rl-tocnav">
@@ -446,22 +441,6 @@ const sourceLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').rep
     gap: 6px;
     color: #0b5246;
     font-weight: 600;
-  }
-  .rl-disclosure {
-    margin: 16px 0 0;
-    padding: 12px 16px;
-    border-left: 3px solid #b5431c;
-    background: #fbf6ef;
-    border-radius: 0 10px 10px 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #3b3833;
-  }
-  .rl-disclosure p {
-    margin: 0;
-  }
-  .rl-disclosure p + p {
-    margin-top: 6px;
   }
   .rl-tocnav {
     margin-top: 22px;

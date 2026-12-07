@@ -140,58 +140,6 @@ export const articles: Record<string, Article> = {
     ],
   },
 
-  'best-diabetic-socks': {
-    question: 'What are the best diabetic socks?',
-    meta: 'What diabetic socks do, who needs them, and how non-binding, seamless and moisture-wicking socks compare.',
-    answer:
-      'Diabetic socks are socks designed to protect feet with reduced sensation or circulation: they have non-binding tops, smooth or seamless toes, and fabrics that keep skin dry. They help most for people with diabetic neuropathy, swelling or a history of foot sores, and add little for people with healthy feet.',
-    takeaways: [
-      'Seams and tight elastic can rub or constrict without being felt when nerves are damaged.',
-      'Moisture-wicking fabric helps keep skin dry, which lowers the chance of blisters and fungal infection.',
-      'Diabetic socks are not the same as compression socks; compression should be chosen with a clinician if circulation is poor.',
-      'No sock replaces a daily foot check.',
-    ],
-    picks: [
-      { label: 'Best overall', forWho: 'Everyday wear with neuropathy' },
-      { label: 'Best for swelling', forWho: 'People whose ankles or feet swell during the day' },
-      { label: 'Best for warm weather', forWho: 'People whose feet sweat' },
-    ],
-    criteria: [
-      { name: 'Non-binding top', why: 'Stays up without leaving a mark on the leg.' },
-      { name: 'Seamless toe', why: 'No ridge to rub where sensation is reduced.' },
-      { name: 'Fabric', why: 'Moisture-wicking blends that dry quickly.' },
-      { name: 'Padding and fit', why: 'Cushioning without bunching inside the shoe.' },
-    ],
-    whoFor: [
-      'People with diabetic peripheral neuropathy.',
-      'People with foot swelling, previous ulcers or fragile skin.',
-    ],
-    notFor: [
-      'People who need compression for a circulation problem; that is a separate product chosen with a clinician.',
-    ],
-    doctor:
-      'See a clinician promptly for any foot sore, blister, color change or warmth that does not improve, especially if you have diabetes. Foot wounds in diabetes can worsen quickly.',
-    cost: 'The finished review will list the price per pair for each pick and note which are eligible for HSA or FSA purchase.',
-    faqs: [
-      {
-        q: 'What is the difference between diabetic socks and compression socks?',
-        a: 'Diabetic socks are loose at the top and seamless to avoid rubbing and constriction. Compression socks squeeze the leg on purpose to help blood flow and should be chosen with a clinician if you have circulation problems.',
-      },
-      {
-        q: 'Do you need diabetic socks if you have diabetes?',
-        a: 'Not everyone with diabetes needs them. They help most when you have neuropathy, swelling or a history of foot problems.',
-      },
-      {
-        q: 'How often should diabetic socks be replaced?',
-        a: 'Replace socks when the fabric thins, the top loosens or the inside becomes rough, since those changes bring back the rubbing the sock is meant to prevent.',
-      },
-    ],
-    sources: [
-      'American Diabetes Association guidance on foot care',
-      'American Podiatric Medical Association',
-    ],
-  },
-
   'at-home-a1c-test-kits': {
     question: 'Are at-home A1C test kits accurate?',
     meta: 'How at-home and mail-in A1C test kits compare with a lab A1C test, and when a home kit is useful.',

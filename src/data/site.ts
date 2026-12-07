@@ -362,22 +362,92 @@ export const footer = {
 } as const;
 
 /**
- * /advertise/: where the footer's "Advertise with us" link goes.
+ * /advertise/: where the footer's "Advertise with us" link goes. Laid out like
+ * a publisher's partner page: hero, figures, why, formats, what money cannot
+ * buy, how it works, questions, contact.
+ * The figures are computed in src/pages/advertise.astro from published pages,
+ * so they cannot claim more than the site holds. There are no audience figures
+ * (visitors, readers, demographics) on purpose: add them only from real
+ * analytics, with a date.
+ * Formats and refusals must match the advertising policy in src/data/trust.ts.
  * PLACEHOLDER: `email` has not been confirmed as a working inbox.
  */
 export const advertise = {
   path: '/advertise/',
   title: 'Advertise with us',
-  metaDescription: 'Advertise on HealthCheck.org to reach readers researching a health product, scan or test. Advertising is labeled and cannot buy coverage, a rating or a ranking.',
-  deck: 'HealthCheck is written for people researching a health product, scan or test before they buy. We carry a small amount of advertising, always labeled and kept apart from our reviews.',
-  /** What advertising cannot buy. Shown above the contact panel. */
-  limits: 'Advertising never buys coverage, a rating or a place in a ranking, and advertisers do not see reviews before they are published.',
-  policyLink: { label: 'Read the advertising policy', href: '/advertising-policy/' },
+  metaDescription: 'Advertise on HealthCheck.org to reach readers researching a health product, scan or test before they buy. Placements are labeled and cannot buy coverage, a rating or a ranking.',
+  breadcrumbHome: 'Home',
+  kicker: 'Advertising and partnerships',
+  headline: 'Reach people while they decide what to buy for their health.',
+  deck: 'HealthCheck is read by people comparing a scan, a test or a health product before they pay for it. We carry a small amount of advertising, always labeled and kept apart from our reviews.',
+  ctaPrimary: 'Email partnerships',
+  ctaSecondary: { label: 'Read the advertising policy', href: '/advertising-policy/' },
+
+  figuresHeading: 'HealthCheck by the numbers',
+  /** Labels for the computed figures, in display order. */
+  figureLabels: {
+    published: 'Published guides and scan reviews',
+    sources: 'Sources cited across them',
+    conditions: 'Health conditions with their own guide hub',
+    scans: 'Preventive scans and tests covered',
+  },
+  figuresNote: 'Counted from the pages on the site when it was last built.',
+
+  whyHeading: 'Why advertise with HealthCheck',
+  why: [
+    { title: 'Readers close to a decision.', copy: 'People arrive comparing prices, waits and evidence for a specific scan, test or product. They are researching a purchase, not scrolling.' },
+    { title: 'Context that matches.', copy: 'Placements run beside the topic they belong to: imaging next to scan guides, at-home tests next to testing guides. Nothing runs inside a ranking.' },
+    { title: 'A page readers trust.', copy: 'Every page cites its sources, and medically reviewed pages carry a dated sign-off from a named, licensed reviewer. Your message appears next to work held to that standard.' },
+    { title: 'Managed by people.', copy: 'You deal directly with our business side, which checks each advertisement against our published advertising policy before it runs.' },
+  ],
+
+  formatsHeading: 'Ways to work with us',
+  formatsDeck: 'Two formats, both handled by the business side and both kept out of reviews and rankings.',
+  formats: [
+    {
+      title: 'Display advertising',
+      copy: 'Labeled placements on scan pages, guides and condition hubs. Each is marked “Advertisement” in text, next to the placement, on every screen size.',
+      points: ['Placed by topic, never inside a “best of” list or comparison', 'Your creative, checked against the policy before launch'],
+    },
+    {
+      title: 'Affiliate partnerships',
+      copy: 'If you run an affiliate program, we can join it. Links are added only after a page’s scores are locked, and every paid button is marked “Paid link”.',
+      points: ['Programs are named on our funding page before their links appear', 'The best option is recommended whether it pays or not'],
+    },
+  ],
+
+  limitsHeading: 'What advertising cannot buy',
+  limitsDeck: 'Advertisers do not see reviews before they are published, cannot ask for changes and cannot have coverage withheld.',
+  limits: [
+    'Coverage, a review or a rating',
+    'A place in a ranking, comparison or “best of” list',
+    'A sponsored review or an advertisement styled as one',
+    'A listing, or a higher position for a clinic or imaging center',
+  ],
+
+  stepsHeading: 'How it works',
+  steps: [
+    { title: 'Tell us what you have in mind', copy: 'Your product, who it is for, the dates and the budget.' },
+    { title: 'We check it against the policy', copy: 'Lawful products with claims supported by reliable evidence. Some categories we refuse outright.' },
+    { title: 'Agree placement and labels', copy: 'We propose where it runs and how it is marked, and confirm terms in writing.' },
+    { title: 'It runs, labeled', copy: 'Outside every ranking and review, with the label next to it on every screen.' },
+  ],
+
+  faqHeading: 'Questions advertisers ask',
+  faqs: [
+    { q: 'Who reads HealthCheck?', a: 'HealthCheck is written for people researching a health purchase before they make it: adults paying out of pocket for preventive scans, at-home tests and health products, who compare price, wait and evidence.' },
+    { q: 'What can be advertised?', a: 'Lawful health products and services whose claims are supported by competent and reliable scientific evidence, from companies that agree to our advertising policy.' },
+    { q: 'What do you refuse?', a: 'Drugs or devices that need FDA approval or clearance and lack it, claims that a supplement treats, cures or prevents a disease, ads designed to look like our reviews, paid placement in any list or comparison, and tobacco, vaping or illegal products.' },
+    { q: 'Can advertising affect a review?', a: 'No. Advertising is handled by the business side, which cannot view, edit or request changes to reviews or scores. Advertisers do not see reviews before publication.' },
+    { q: 'If we advertise, will you review our product?', a: 'Coverage is decided by editors alone, and advertising neither earns it nor prevents it. If we review your product, we buy it ourselves like any customer.' },
+    { q: 'Is there a media kit?', a: 'Email us with what you have in mind and we will reply with the placements available and current terms.' },
+  ],
+
   contactHeading: 'Get in touch',
   contactBody: 'Tell us about your product, who it is for and what you have in mind. We will reply with what is available.',
   email: 'partnerships@healthcheck.org',
   emailLabel: 'Email us',
-  breadcrumbHome: 'Home',
+  contactNote: { before: 'This inbox is read by the business side only. For editorial questions, see the ', label: 'contact page', href: '/contact/', after: '.' },
 } as const;
 
 /**

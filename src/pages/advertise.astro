@@ -1,12 +1,40 @@
 ---
-/** /advertise/: the footer's "Advertise with us" page. Copy is `advertise` in src/data/site.ts. */
+/**
+ * /advertise/: the footer's "Advertise with us" page, laid out like a
+ * publisher's partner page. Copy is `advertise` in src/data/site.ts. The
+ * figures are counted from published pages, never typed in.
+ */
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { advertise as a, site } from '../data/site';
+import { advertise as a, site, scans } from '../data/site';
+import { hubLedger, catalogCounts } from '../data/reviews/catalog';
 import { pageGraph } from '../utils/org';
 
-const graph = pageGraph(Astro.site?.href ?? '/', { path: a.path, name: a.title, description: a.metaDescription, trail: [[a.title, a.path]] });
+const figures = [
+  { value: hubLedger.published, label: a.figureLabels.published },
+  { value: hubLedger.sources, label: a.figureLabels.sources },
+  { value: catalogCounts.useCases, label: a.figureLabels.conditions },
+  { value: scans.length, label: a.figureLabels.scans },
+].filter((f) => f.value > 0);
+
+const mailto = `mailto:${a.email}`;
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const base = pageGraph(Astro.site?.href ?? '/', { path: a.path, name: a.title, description: a.metaDescription, trail: [[a.title, a.path]] });
+const pageUrl = new URL(a.path, Astro.site?.href ?? 'https://www.healthcheck.org/').href;
+const graph = {
+  ...base,
+  '@graph': [
+    ...base['@graph'],
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      isPartOf: { '@id': `${pageUrl}#webpage` },
+      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
 ---
 
 <Base title={`${a.title} — ${site.name}`} description={a.metaDescription}>
@@ -20,17 +48,127 @@ const graph = pageGraph(Astro.site?.href ?? '/', { path: a.path, name: a.title, 
           <li aria-current="page">{a.title}</li>
         </ol>
       </nav>
-      <article class="adv">
-        <h1>{a.title}</h1>
+
+      <header class="adv-hero">
+        <span class="kicker">{a.kicker}</span>
+        <h1>{a.headline}</h1>
         <p class="adv-deck">{a.deck}</p>
-        <p class="adv-limits">{a.limits} <a href={a.policyLink.href}>{a.policyLink.label}</a>.</p>
-        <div class="adv-panel">
-          <h2>{a.contactHeading}</h2>
-          <p>{a.contactBody}</p>
-          <a class="btn btn-primary" href={`mailto:${a.email}`}>{a.emailLabel}</a>
-          <a class="adv-email" href={`mailto:${a.email}`}>{a.email}</a>
+        <div class="adv-ctas">
+          <a class="btn btn-primary" href={mailto}>{a.ctaPrimary}</a>
+          <a class="btn btn-secondary" href={a.ctaSecondary.href}>{a.ctaSecondary.label}</a>
         </div>
-      </article>
+      </header>
+    </div>
+
+    {
+      figures.length > 0 && (
+        <section class="adv-band" aria-labelledby="adv-figures">
+          <div class="page">
+            <h2 id="adv-figures" class="adv-band-h">{a.figuresHeading}</h2>
+            <dl class="adv-figures">
+              {figures.map((f) => (
+                <div>
+                  <dt class="adv-figure-label">{f.label}</dt>
+                  <dd class="adv-figure-value tnum">{f.value.toLocaleString('en-US')}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="adv-note">{a.figuresNote}</p>
+          </div>
+        </section>
+      )
+    }
+
+    <div class="page">
+      <section class="adv-section" aria-labelledby="adv-why">
+        <h2 id="adv-why" class="adv-h2">{a.whyHeading}</h2>
+        <ol class="adv-why">
+          {
+            a.why.map((w, i) => (
+              <li>
+                <span class="adv-num tnum" aria-hidden="true">{pad(i + 1)}</span>
+                <h3>{w.title}</h3>
+                <p>{w.copy}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="adv-section" aria-labelledby="adv-formats">
+        <h2 id="adv-formats" class="adv-h2">{a.formatsHeading}</h2>
+        <p class="adv-sub">{a.formatsDeck}</p>
+        <div class="adv-formats">
+          {
+            a.formats.map((f) => (
+              <article class="adv-card">
+                <h3>{f.title}</h3>
+                <p>{f.copy}</p>
+                <ul>
+                  {f.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+          <aside class="adv-card adv-card--limits" aria-labelledby="adv-limits">
+            <h3 id="adv-limits">{a.limitsHeading}</h3>
+            <p>{a.limitsDeck}</p>
+            <ul>
+              {a.limits.map((l) => <li>{l}</li>)}
+            </ul>
+            <a class="adv-link" href={a.ctaSecondary.href}>{a.ctaSecondary.label}</a>
+          </aside>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="adv-section" aria-labelledby="adv-steps">
+        <h2 id="adv-steps" class="adv-h2">{a.stepsHeading}</h2>
+        <ol class="adv-steps">
+          {
+            a.steps.map((s, i) => (
+              <li>
+                <span class="adv-step tnum" aria-hidden="true">{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.copy}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <hr class="rule" />
+
+      <section class="adv-section" aria-labelledby="adv-faq">
+        <h2 id="adv-faq" class="adv-h2">{a.faqHeading}</h2>
+        <div class="adv-faq">
+          {
+            a.faqs.map((f) => (
+              <div>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="adv-contact" id="contact" aria-labelledby="adv-contact">
+        <div>
+          <h2 id="adv-contact">{a.contactHeading}</h2>
+          <p>{a.contactBody}</p>
+          <p class="adv-note">{a.contactNote.before}<a href={a.contactNote.href}>{a.contactNote.label}</a>{a.contactNote.after}</p>
+        </div>
+        <div class="adv-contact-actions">
+          <a class="btn btn-primary" href={mailto}>{a.emailLabel}</a>
+          <a class="adv-email" href={mailto}>{a.email}</a>
+        </div>
+      </section>
       <hr class="rule" />
     </div>
   </main>
@@ -60,44 +198,199 @@ const graph = pageGraph(Astro.site?.href ?? '/', { path: a.path, name: a.title, 
   .crumbs a {
     color: inherit;
   }
-  .adv {
-    padding: 40px 0 72px;
-    max-width: 72ch;
+
+  /* — hero ─────────────────────────────────────────────── */
+  .adv-hero {
+    padding: 48px 0 64px;
+    max-width: 52rem;
   }
-  .adv h1 {
-    font-size: clamp(34px, 4.4vw, 54px);
-    line-height: 1.06;
+  .adv-hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.05;
     letter-spacing: -0.02em;
-    margin: 0 0 20px;
+    margin: 0 0 22px;
   }
   .adv-deck {
     font-size: 19px;
     line-height: 1.6;
     color: var(--ink-78);
-    margin: 0 0 40px;
+    max-width: 34em;
+    margin: 0 0 32px;
   }
-  .adv-limits {
-    color: var(--ink-78);
-    margin: -16px 0 40px;
+  .adv-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
-  .adv-panel {
+
+  /* — figures band ─────────────────────────────────────── */
+  .adv-band {
+    background: var(--color-surface);
+    padding: 56px 0;
+  }
+  .adv-band-h {
+    font-size: clamp(22px, 2.4vw, 26px);
+    margin: 0 0 32px;
+  }
+  .adv-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px 28px;
+    margin: 0;
+  }
+  .adv-figures > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .adv-figure-value {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: clamp(40px, 4.4vw, 56px);
+    line-height: 1;
+    margin: 0 0 10px;
+  }
+  .adv-figure-label {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--ink-70);
+  }
+  .adv-note {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-64);
+    margin: 28px 0 0;
+  }
+
+  /* — sections ─────────────────────────────────────────── */
+  .adv-section {
+    padding: 64px 0;
+  }
+  .adv-h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.15;
+    margin: 0 0 32px;
+  }
+  .adv-sub {
+    color: var(--ink-70);
+    max-width: 34em;
+    margin: -16px 0 32px;
+  }
+  .adv-section h3 {
+    font-size: 21px;
+    line-height: 1.22;
+    margin: 0 0 8px;
+  }
+  .adv-section p,
+  .adv-section li {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-70);
+  }
+  .adv-section p {
+    margin: 0;
+  }
+
+  .adv-why,
+  .adv-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 36px 32px;
+  }
+  .adv-num {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-support);
+    margin-bottom: 12px;
+  }
+  .adv-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-support-100);
+    color: var(--color-support);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  .adv-formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .adv-card {
     background: var(--color-surface);
     border-radius: var(--radius-lg);
-    padding: 32px;
+    padding: 28px;
+  }
+  .adv-card--limits {
+    background: var(--color-support-100);
+  }
+  .adv-card ul {
+    margin: 16px 0 0;
+    padding-left: 20px;
+  }
+  .adv-card li + li {
+    margin-top: 6px;
+  }
+  .adv-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .adv-faq {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 36px clamp(24px, 4vw, 72px);
+  }
+  .adv-faq h3 {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  /* — contact ──────────────────────────────────────────── */
+  .adv-contact {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 4vw, 48px);
+    margin: 8px 0 72px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px 20px;
+    justify-content: space-between;
+    gap: 24px 40px;
   }
-  .adv-panel h2 {
-    flex: 1 1 100%;
-    font-size: 25px;
+  .adv-contact > div:first-child {
+    flex: 1 1 26rem;
+  }
+  .adv-contact h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .adv-contact p {
+    color: var(--ink-78);
+    max-width: 34em;
     margin: 0;
   }
-  .adv-panel p {
-    flex: 1 1 100%;
-    margin: 0 0 8px;
-    color: var(--ink-78);
+  .adv-contact .adv-note {
+    margin-top: 12px;
+  }
+  .adv-contact-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
   .adv-email {
     font-size: 15px;

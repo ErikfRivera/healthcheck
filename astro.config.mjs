@@ -7,6 +7,7 @@ import { statsPages } from './src/data/statistics/index.ts';
 import { useCases, hubPage } from './src/data/reviews/catalog.ts';
 import { reviewers } from './src/data/reviewers.ts';
 import { publishedArticles } from './src/data/articles/index.ts';
+import { roundups } from './src/data/roundups/index.ts';
 import { diabeticGiftGuide } from './src/data/guides/diabetic-gift-guide.ts';
 import { trustPages } from './src/data/trust.ts';
 
@@ -26,7 +27,7 @@ const newest = scans.map((s) => s.updated).sort().at(-1);
 /** @type {Map<string, string | undefined>} */
 const lastmod = new Map();
 // The homepage also moves when its own copy changes (hubPage.updated).
-lastmod.set(`${site}/`, [hubPage.updated, newest, ...publishedArticles.map((a) => a.updated)].sort().at(-1));
+lastmod.set(`${site}/`, [hubPage.updated, newest, ...publishedArticles.map((a) => a.updated), ...roundups.map((r) => r.updated)].sort().at(-1));
 lastmod.set(`${site}/scans/`, newest);
 for (const s of scans) lastmod.set(`${site}/scans/${s.slug}/`, s.updated);
 // The Florida MRI hub moves with the newest of its own content and its cities.
@@ -40,6 +41,7 @@ for (const p of trustPages) lastmod.set(`${site}/${p.slug}/`, p.updated);
 // A published condition page moves with the newest review it lists; a reviewer's
 // profile with their latest review.
 for (const a of publishedArticles) lastmod.set(`${site}/reviews/${a.useCase}/${a.slug}/`, a.updated);
+for (const r of roundups) lastmod.set(`${site}/reviews/${r.useCase}/${r.slug}/`, r.updated);
 for (const u of useCases) {
   const dates = u.items
     .map((i) =>
@@ -47,7 +49,9 @@ for (const u of useCases) {
         ? scans.find((s) => s.slug === i.scan)?.updated
         : i.status === 'published'
           ? publishedArticles.find((a) => a.slug === i.article)?.updated
-          : undefined,
+          : i.status === 'roundup'
+            ? roundups.find((r) => r.slug === i.roundup)?.updated
+            : undefined,
     )
     .filter(Boolean);
   if (dates.length) lastmod.set(`${site}/reviews/${u.slug}/`, dates.sort().at(-1));

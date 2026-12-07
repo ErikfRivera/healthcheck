@@ -71,6 +71,22 @@ are written and fact-checked by the editorial team, are not hands-on product
 tests (no picks, scores or rankings) and credit no physician until one has
 read the page.
 
+Product roundups ("best of" pages) live in `src/data/roundups/` (shape in
+`types.ts`, registry in `index.ts`) and are listed in the catalog with
+`roundup('<slug>')`. Each one is mounted by its own small page file under
+`src/pages/reviews/<condition>/`, with a `.md.ts` twin beside it, and rendered
+by `src/components/roundup/Roundup.astro`: hero, buying guide, ranked picks,
+bottom line, FAQ and sources, in the page-scoped `rl-` look of the approved
+mockups. Citations work as on the guides (`src/utils/roundupCite.ts` fails the
+build on an unknown or unused source). A pick's `cta.paid` sets
+`rel="sponsored nofollow"` and the "Paid link" label. JSON-LD carries Article,
+ItemList and FAQPage, and never AggregateRating. Links carry `data-track`
+attributes (`cta_click` with `data-rank` and `data-position`, `quicklink_click`,
+`toc_click`, `faq_open`, `internal_link_click`); a small script in the component
+forwards them to `window.posthog.capture` and `gtag` when either is on the
+page. Neither analytics snippet is installed yet. Images are in
+`public/reviews/<slug>/`.
+
 Draft entries in the catalog (`status: 'draft'`) are planning notes for future
 scored reviews (`src/data/reviews/articles.ts`). They get no page and are not
 shown on the homepage or condition pages.

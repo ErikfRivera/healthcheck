@@ -17,6 +17,7 @@ import {
   mriFloridaHub,
   type Scan,
 } from '../data/site';
+import { roundups, roundupPath } from '../data/roundups';
 import { hubPage, hubLedger, useCases, productTypes, shownItems, toCard, typeCount, type CatalogItem } from '../data/reviews/catalog';
 import { publishedArticles } from '../data/articles';
 import { hub, ledger, standard } from '../data/homeVariants';
@@ -104,6 +105,12 @@ export const pages: readonly Page[] = [
     title: diabeticGiftGuide.title,
     blurb: diabeticGiftGuide.metaDescription,
   },
+  ...roundups.map((r) => ({
+    path: roundupPath(r),
+    mdPath: roundupPath(r).replace(/\/$/, '.md'),
+    title: r.seoTitle,
+    blurb: r.meta,
+  })),
   ...trustPages.map((p) => ({
     path: trustPath(p.slug),
     mdPath: `/${p.slug}.md`,
@@ -528,10 +535,10 @@ export async function renderLlmsTxt(origin: URL | undefined): Promise<string> {
     `Pages are linked to their Markdown versions where one exists. Statistics and guideline positions are cited to their sources on each page. ${footer.disclaimer}`,
     '',
     ...section('Start here', [line(pages[0]), ...conditions]),
-    ...section(
-      'Supplements, at-home tests and health products',
-      publishedArticles.map((a) => `- [${a.title}](${abs(`/reviews/${a.useCase}/${a.slug}.md`)}): ${a.dek}`),
-    ),
+    ...section('Supplements, at-home tests and health products', [
+      ...publishedArticles.map((a) => `- [${a.title}](${abs(`/reviews/${a.useCase}/${a.slug}.md`)}): ${a.dek}`),
+      ...roundups.map((r) => `- [${r.cardTitle}](${abs(roundupPath(r).replace(/\/$/, '.md'))}): ${r.dek}`),
+    ]),
     ...section('Preventive scans and screening tests', under('/scans/').map(line)),
     ...section('MRI prices in Florida', under('/fl/mri/').map(line)),
     ...section(

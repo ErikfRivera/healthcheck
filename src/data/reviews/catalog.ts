@@ -18,6 +18,7 @@
 import { products, ledger, type ProductRow } from '../homeVariants';
 import { icon, tones, defaultTone } from './icons';
 import { publishedArticles, articleBySlug } from '../articles';
+import { roundups, roundupBySlug, roundupPath } from '../roundups';
 
 export type ProductType =
   | 'Preventive scans'
@@ -57,7 +58,13 @@ export interface ArticleRef {
   article: string;
 }
 
-export type CatalogItem = DraftReview | ScanRef | ArticleRef;
+/** A published product roundup (src/data/roundups/), at /reviews/<use case>/<slug>/. */
+export interface RoundupRef {
+  status: 'roundup';
+  roundup: string;
+}
+
+export type CatalogItem = DraftReview | ScanRef | ArticleRef | RoundupRef;
 
 export interface UseCase {
   slug: string;
@@ -78,6 +85,10 @@ const draft = (title: string, dek: string, type: ProductType, format: Format, th
   path: '',
 });
 const scan = (slug: string, thumb: string): ScanRef => ({ status: 'reviewed', scan: slug, thumb });
+const roundup = (slug: string): RoundupRef => {
+  roundupBySlug(slug);
+  return { status: 'roundup', roundup: slug };
+};
 const article = (slug: string): ArticleRef => {
   if (!publishedArticles.some((a) => a.slug === slug)) throw new Error(`No published article "${slug}" (src/data/articles/index.ts)`);
   return { status: 'published', article: slug };
@@ -101,7 +112,7 @@ export const useCases: UseCase[] = [
     items: [
       draft('Best continuous glucose monitors', 'How over-the-counter and prescription CGMs compare on accuracy, wear time, apps and cost.', 'Devices and wearables', 'Best of', 'CGM'),
       draft('Best blood glucose meters', 'Fingerstick meters compared on accuracy standards, strip prices and ease of use.', 'Devices and wearables', 'Best of', 'Meter'),
-      draft('Best diabetic socks', 'What non-binding, seamless and moisture-wicking socks do, and who needs them.', 'Footwear and apparel', 'Best of', 'Socks'),
+      roundup('best-diabetic-socks'),
       article('at-home-a1c-test-kits'),
     ],
   },
@@ -110,6 +121,7 @@ export const useCases: UseCase[] = [
     name: 'Foot neuropathy',
     blurb: 'Shoes, devices and creams for numb or painful feet',
     items: [
+      roundup('best-socks-for-neuropathy'),
       draft('Best shoes for peripheral neuropathy', 'What podiatrists look for in shoes for numb feet: depth, seams, width and support.', 'Footwear and apparel', 'Best of', 'Shoes'),
       article('topical-creams-for-nerve-pain'),
       article('red-light-therapy-for-neuropathy'),
@@ -216,7 +228,9 @@ const useCaseOf = (item: CatalogItem) =>
         ? i.status === 'reviewed' && i.scan === item.scan
         : item.status === 'published'
           ? i.status === 'published' && i.article === item.article
-          : i === item,
+          : item.status === 'roundup'
+            ? i.status === 'roundup' && i.roundup === item.roundup
+            : i === item,
     ),
   );
 
@@ -224,6 +238,21 @@ const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 export function toCard(item: CatalogItem): Card {
+  if (item.status === 'roundup') {
+    const r = roundupBySlug(item.roundup);
+    return {
+      key: r.slug,
+      href: roundupPath(r),
+      title: r.cardTitle,
+      kicker: r.type,
+      corner: r.format,
+      thumb: r.thumb,
+      icon: icon(r.thumb),
+      tone: tones[r.useCase] || defaultTone,
+      dek: r.dek,
+      review: { kind: 'editorial', date: fmtDate(r.updated) },
+    };
+  }
   if (item.status === 'published') {
     const a = articleBySlug(item.article);
     return {
@@ -273,6 +302,7 @@ export function toCard(item: CatalogItem): Card {
 export const catalogCounts = {
   useCases: useCases.length,
   articles: publishedArticles.length,
+  roundups: roundups.length,
   drafts: useCases.flatMap((u) => u.items).filter((i) => i.status === 'draft').length,
   reviewed: products.length,
 };
@@ -281,22 +311,22 @@ export const catalogCounts = {
 
 const fmtShort = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const newestArticle = publishedArticles.map((a) => a.updated).sort().at(-1) ?? '';
+const newestArticle = [...publishedArticles, ...roundups].map((a) => a.updated).sort().at(-1) ?? '';
 const latestPage = [newestArticle, ledger.latestReview].sort().at(-1) as string;
 
 /** True by construction: counts only pages that exist. */
 export const hubLedger = {
-  published: ledger.reviewed + publishedArticles.length,
+  published: ledger.reviewed + publishedArticles.length + roundups.length,
   scans: ledger.reviewed,
   articles: publishedArticles.length,
-  sources: ledger.sources + publishedArticles.reduce((n, a) => n + a.sources.length, 0),
+  sources: ledger.sources + [...publishedArticles, ...roundups].reduce((n, a) => n + a.sources.length, 0),
   latest: latestPage,
   latestLabel: fmtShort(latestPage),
 };
 
 /** Published pages filed under a product type (scan reviews count as preventive scans). */
 export const typeCount = (t: ProductType) =>
-  t === 'Preventive scans' ? ledger.reviewed : publishedArticles.filter((a) => a.type === t).length;
+  t === 'Preventive scans' ? ledger.reviewed : [...publishedArticles, ...roundups].filter((a) => a.type === t).length;
 
 /* — homepage copy (/) ─────────────────────────────────────────────────── */
 

@@ -1,0 +1,98 @@
+---
+/**
+ * JSON-LD for a roundup: WebPage, Article, ItemList (the picks in rank
+ * order, as Products), FAQPage and BreadcrumbList, with the shared
+ * Organization and WebSite nodes. No ratings: the scores are editorial
+ * grades, so no AggregateRating or Review nodes are emitted.
+ */
+import { useCases } from '../../data/reviews/catalog';
+import { roundupPath, type Roundup } from '../../data/roundups';
+import { breadcrumbNode, organizationNode, websiteNode } from '../../utils/org';
+import { roundupText } from '../../utils/roundupCite';
+
+interface Props {
+  roundup: Roundup;
+}
+const { roundup: r } = Astro.props;
+const origin = new URL('/', Astro.site ?? 'https://www.healthcheck.org').href;
+const abs = (p: string) => new URL(p, origin).href;
+const url = abs(roundupPath(r));
+const useCase = useCases.find((u) => u.slug === r.useCase);
+if (!useCase) throw new Error(`Roundup "${r.slug}" names unknown condition "${r.useCase}"`);
+const orgId = `${origin}#organization`;
+const siteId = `${origin}#website`;
+const pageId = `${url}#webpage`;
+const heroId = `${url}#primaryimage`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': pageId,
+      url,
+      name: r.seoTitle,
+      description: r.meta,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': siteId },
+      primaryImageOfPage: { '@id': heroId },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: { '@id': `${url}#article` },
+      datePublished: r.published,
+      dateModified: r.updated,
+    },
+    { '@type': 'ImageObject', '@id': heroId, url: abs(r.hero.src), width: r.hero.width, height: r.hero.height, caption: r.hero.alt },
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      url,
+      headline: r.h1,
+      description: r.meta,
+      image: { '@id': heroId },
+      datePublished: r.published,
+      dateModified: r.updated,
+      inLanguage: 'en-US',
+      articleSection: useCase.name,
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isPartOf: { '@id': siteId },
+      mainEntityOfPage: { '@id': pageId },
+      citation: r.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, publisher: { '@type': 'Organization', name: s.publisher } })),
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${url}#picks`,
+      name: r.h1,
+      numberOfItems: r.picks.length,
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      itemListElement: r.picks.map((p) => ({
+        '@type': 'ListItem',
+        position: p.rank,
+        url: `${url}#pick-${p.rank}`,
+        item: {
+          '@type': 'Product',
+          '@id': `${url}#pick-${p.rank}`,
+          name: p.name,
+          description: roundupText(p.summary),
+          image: abs(p.image.src),
+          brand: { '@type': 'Brand', name: p.brand },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      isPartOf: { '@id': pageId },
+      mainEntity: r.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: roundupText(f.a) } })),
+    },
+    breadcrumbNode(origin, url, [
+      [useCase.name, `/reviews/${useCase.slug}/`],
+      [r.cardTitle, roundupPath(r)],
+    ]),
+    organizationNode(origin),
+    websiteNode(origin),
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />

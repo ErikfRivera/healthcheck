@@ -1,0 +1,988 @@
+---
+/**
+ * A product roundup page (src/data/roundups/), built from the approved
+ * listicle mockups: hero, buying guide, five ranked picks, a bottom-line band,
+ * FAQ and numbered sources.
+ *
+ * The article keeps the mockups' own look (Barlow Semi Condensed and Figtree
+ * on warm neutrals) inside the site's header and footer, as the gift guide
+ * does. Every class is prefixed `rl-` and every rule is scoped under `.rl`,
+ * so nothing leaks either way. Styles are global because cited prose is
+ * injected with set:html.
+ *
+ * Links carry `data-track` attributes (cta_click with data-rank and
+ * data-position, quicklink_click, toc_click, faq_open, internal_link_click);
+ * the script at the bottom forwards them to PostHog and GA4 when either is
+ * loaded on the page, and does nothing otherwise.
+ */
+import Base from '../../layouts/Base.astro';
+import ReviewsNav from '../hub/ReviewsNav.astro';
+import SiteFooter from '../SiteFooter.astro';
+import RoundupStructuredData from './RoundupStructuredData.astro';
+import { disclosure } from '../../data/trust';
+import { roundupPath, type Roundup } from '../../data/roundups';
+import type { GuideIcon, Pick } from '../../data/roundups/types';
+import { checkRoundup, roundupHtml } from '../../utils/roundupCite';
+
+interface Props {
+  roundup: Roundup;
+}
+const { roundup: r } = Astro.props;
+const n = checkRoundup(r);
+const html = (t: string) => roundupHtml(t, n);
+const path = roundupPath(r);
+const top = r.picks[0];
+
+const icons: Record<GuideIcon, string> = {
+  seam: '<path d="M3 15c3-6 6-6 9-3s6 3 9-3"></path>',
+  cuff: '<ellipse cx="12" cy="7" rx="7" ry="3"></ellipse><path d="M5 7v9c0 1.7 3.1 3 7 3s7-1.3 7-3V7"></path>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>',
+  sun: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>',
+  expand: '<path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path>',
+  thermo: '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"></path>',
+};
+
+const rel = (p: Pick) => (p.cta.paid ? 'sponsored nofollow noopener' : 'noopener');
+const sourceLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<Base title={r.seoTitle} description={r.meta} modified={r.updated} mdPath={path.replace(/\/$/, '.md')} ogImage={r.hero.src} ogImageAlt={r.hero.alt}>
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;600;700&family=Inter:wght@400;600&display=swap"
+    />
+    <RoundupStructuredData roundup={r} />
+  </Fragment>
+
+  <ReviewsNav current={r.useCase} />
+
+  <main id="main" class="rl">
+    <article>
+      <div class="rl-wrap rl-top">
+        <p class="rl-eyebrow">{r.eyebrow}</p>
+        <h1 class="rl-hd rl-h1">{r.h1}</h1>
+        <p class="rl-lede">{r.lede}</p>
+
+        <div class="rl-small rl-byline">
+          <span><time datetime={r.updated}>{r.updatedLabel}</time></span>
+          <span class="rl-checked">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            {r.checkedLabel}
+          </span>
+        </div>
+
+        <aside class="rl-disclosure" aria-label="Disclosure">
+          <p>{r.disclosure} <a href={disclosure.linkHref}>{disclosure.linkLabel}</a></p>
+          <p>{r.medicalNote}</p>
+        </aside>
+
+        {
+          r.toc && (
+            <nav aria-label="On this page" class="rl-tocnav">
+              <div class="rl-toc">
+                {r.toc.map((t) => (
+                  <a href={`#${t.id}`} data-track="toc_click" data-target={t.id}>
+                    {t.label}
+                  </a>
+                ))}
+              </div>
+            </nav>
+          )
+        }
+
+        <figure class="rl-hero">
+          <img src={r.hero.src} alt={r.hero.alt} width={r.hero.width} height={r.hero.height} fetchpriority="high" decoding="async" />
+        </figure>
+
+        <div class="rl-body rl-intro">
+          {r.intro.map((p) => <p set:html={html(p)} />)}
+        </div>
+
+        {
+          r.jumpLabel && (
+            <nav aria-label="Jump to a product" class="rl-jump">
+              <p class="rl-small rl-jump-label">{r.jumpLabel}</p>
+              <div class="rl-qls">
+                {r.picks.map((p) => (
+                  <a href={`#pick-${p.rank}`} data-track="quicklink_click" data-rank={p.rank} data-label={p.shortName} class:list={['rl-ql', { 'rl-ql-top': p.rank === 1 }]}>
+                    <span class="rl-ql-n">{p.rank}</span>
+                    {p.shortName}
+                  </a>
+                ))}
+              </div>
+            </nav>
+          )
+        }
+      </div>
+
+      <section id="what-to-look-for" aria-labelledby="guide-title" class:list={['rl-guide', { 'rl-guide-tight': r.jumpLabel }]}>
+        <div class="rl-wide">
+          <div class="rl-split">
+            <div>
+              <p class="rl-eyebrow rl-eyebrow-s">{r.guide.eyebrow}</p>
+              <h2 id="guide-title" class="rl-hd rl-h2">{r.guide.heading}</h2>
+              <p class="rl-body rl-lead" set:html={html(r.guide.lead)} />
+            </div>
+            <figure class="rl-guide-fig">
+              <img src={r.guide.image.src} alt={r.guide.image.alt} width={r.guide.image.width} height={r.guide.image.height} loading="lazy" decoding="async" />
+              <figcaption class="rl-small">{r.guide.caption}</figcaption>
+            </figure>
+          </div>
+
+          <div class="rl-guide-grid">
+            {
+              r.guide.points.map((g) => (
+                <div class="rl-panel">
+                  <div class="rl-icon-dot">
+                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[g.icon]} />
+                  </div>
+                  <h3 class="rl-hd rl-h4">{g.title}</h3>
+                  <p set:html={html(g.body)} />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="top-picks" aria-labelledby="picks-title" class="rl-picks-intro">
+        <div class="rl-wrap">
+          <p class="rl-eyebrow rl-eyebrow-s">{r.picksIntro.eyebrow}</p>
+          <h2 id="picks-title" class="rl-hd rl-h2">{r.picksIntro.heading}</h2>
+          <p class="rl-body rl-lead" set:html={html(r.picksIntro.lead)} />
+        </div>
+      </section>
+
+      <div aria-label="Product reviews">
+        {
+          r.picks.map((p) => (
+            <section id={`pick-${p.rank}`} aria-labelledby={`pick-${p.rank}-title`} class="rl-pick">
+              <div class="rl-wide">
+                <div class:list={['rl-pcard', { 'rl-pcard-top': p.rank === 1 }]}>
+                  <div class="rl-pimg">
+                    <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
+                  </div>
+                  <div class="rl-min0">
+                    <span class="rl-pill">{p.badge}</span>
+                    <h3 id={`pick-${p.rank}-title`} class="rl-hd rl-h3">{p.name}</h3>
+                    <div class="rl-meta">
+                      <span class="rl-score" aria-label={`Score ${p.score} out of 10, grade ${p.gradeSpoken}`}>
+                        <span class="rl-score-n" aria-hidden="true">{p.score}</span>
+                        <span class="rl-score-g" aria-hidden="true">{p.grade}</span>
+                      </span>
+                      {p.price && (
+                        <span class="rl-price">
+                          {p.price.main} {p.price.note && <span>{p.price.note}</span>}
+                        </span>
+                      )}
+                    </div>
+                    <p class="rl-summary" set:html={html(p.summary)} />
+                    <ul class="rl-pc">
+                      {p.pros.map((x) => (
+                        <li>
+                          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f6b5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                          <span class="rl-sr">Pro: </span>
+                          <span set:html={html(x)} />
+                        </li>
+                      ))}
+                      {p.cons.map((x) => (
+                        <li class="rl-con">
+                          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8f2a10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="12" y1="8" x2="12" y2="12.5" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                          <span class="rl-sr">Con: </span>
+                          <span set:html={html(x)} />
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="rl-cta-row">
+                      <a class:list={['rl-btn', { 'rl-btn-2': p.rank !== 1 }]} href={p.cta.href} target="_blank" rel={rel(p)} data-track="cta_click" data-rank={p.rank} data-position="card">
+                        {p.cta.label}
+                      </a>
+                      {p.cta.paid && <span class="rl-paid">{disclosure.paidLinkLabel}</span>}
+                    </div>
+                    {p.note && <p class="rl-small rl-note">{p.note}</p>}
+                  </div>
+                </div>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <section id="bottom-line" aria-labelledby="bl-title" class="rl-bl">
+        <div class="rl-wide">
+          <div class="rl-pcard rl-pcard-bl">
+            <div class="rl-pimg rl-pimg-bl">
+              <img src={top.image.src} alt={top.image.alt} width={top.image.width} height={top.image.height} loading="lazy" decoding="async" />
+            </div>
+            <div class="rl-min0">
+              <span class="rl-pill rl-pill-light">{r.bottomLine.badge}</span>
+              <h2 id="bl-title" class="rl-hd rl-h2 rl-bl-title">{r.bottomLine.heading}</h2>
+              <div class="rl-meta">
+                <span class="rl-score rl-score-light" aria-label={`Score ${top.score} out of 10, grade ${top.gradeSpoken}`}>
+                  <span class="rl-score-n" aria-hidden="true">{top.score}</span>
+                  <span class="rl-score-g" aria-hidden="true">{top.grade}</span>
+                </span>
+                <span class="rl-bl-note">{r.bottomLine.scoreNote}</span>
+              </div>
+              <p class="rl-bl-body" set:html={html(r.bottomLine.body)} />
+              <ul class="rl-pc rl-pc-bl">
+                {
+                  r.bottomLine.points.map((x) => (
+                    <li>
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fd3c7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span set:html={html(x)} />
+                    </li>
+                  ))
+                }
+              </ul>
+              <div class="rl-cta-row">
+                <a class="rl-btn rl-btn-lg" href={top.cta.href} target="_blank" rel={rel(top)} data-track="cta_click" data-rank={top.rank} data-position="bottom_line">
+                  {top.cta.label}
+                </a>
+                {top.cta.paid && <span class="rl-paid rl-paid-light">{disclosure.paidLinkLabel}</span>}
+              </div>
+              <p class="rl-small rl-bl-small">{r.bottomLine.shippingNote}</p>
+              {top.note && <p class="rl-small rl-bl-small">{top.note}</p>}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title" class="rl-faq-band">
+        <div class="rl-wrap rl-faq">
+          <p class="rl-eyebrow rl-eyebrow-s">FAQ</p>
+          <h2 id="faq-title" class="rl-hd rl-h2 rl-faq-title">{r.faqHeading}</h2>
+          {
+            r.faqs.map((f, i) => (
+              <details data-track="faq_open" data-q={i + 1}>
+                <summary>
+                  <h3 class="rl-hd rl-h4">{f.q}</h3>
+                  <svg class="rl-chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </summary>
+                <p class="rl-ans" set:html={html(f.a)} />
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="sources" class="rl-sources">
+        <div class="rl-wrap">
+          <h2 class="rl-hd rl-src-title" id="sources">Sources</h2>
+          <ol class="rl-small rl-src-list">
+            {
+              r.sources.map((s, i) => (
+                <li id={`src-${i + 1}`}>
+                  {s.publisher}. "{s.title}." {s.detail && <>{s.detail.startsWith('(') ? s.detail : <em>{s.detail}</em>} </>}
+                  <a href={s.url} rel="noopener" target="_blank">{sourceLabel(s.url)}</a>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="rl-small rl-src-note">{r.productData}</p>
+          <p class="rl-small rl-src-note">{r.medicalNote}</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <SiteFooter />
+
+  <script is:inline>
+    (() => {
+      const send = (event, props) => {
+        if (window.posthog && typeof window.posthog.capture === 'function') window.posthog.capture(event, props);
+        if (typeof window.gtag === 'function') window.gtag('event', event, props);
+      };
+      const props = (el) => {
+        const out = { page_path: location.pathname };
+        for (const [k, v] of Object.entries(el.dataset)) if (k !== 'track' && k !== 'label') out[k.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase())] = v;
+        if (el.href) {
+          out.href = el.href;
+          out.label = el.dataset.label || el.textContent.trim();
+        }
+        return out;
+      };
+      const root = document.querySelector('main.rl');
+      if (!root) return;
+      root.addEventListener('click', (e) => {
+        const el = e.target.closest('a[data-track]');
+        if (el) send(el.dataset.track, props(el));
+      });
+      root.addEventListener(
+        'toggle',
+        (e) => {
+          const el = e.target;
+          if (el.matches && el.matches('details[data-track]') && el.open) send(el.dataset.track, props(el));
+        },
+        true,
+      );
+    })();
+  </script>
+</Base>
+
+<style is:global>
+  .rl {
+    font-family: Figtree, system-ui, sans-serif;
+    color: #1b1b1b;
+    background: #fff;
+  }
+  .rl *,
+  .rl *::before,
+  .rl *::after {
+    box-sizing: border-box;
+  }
+  .rl img {
+    display: block;
+    max-width: 100%;
+  }
+  .rl a {
+    color: #0f6b5c;
+  }
+  .rl a:hover {
+    color: #0b5246;
+  }
+  .rl-wrap {
+    max-width: 808px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .rl-wide {
+    max-width: 1088px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .rl-min0 {
+    min-width: 0;
+  }
+  .rl-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .rl-hd {
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 0;
+    color: #1b1b1b;
+  }
+  .rl-h1 {
+    font-size: 54px;
+    letter-spacing: -0.01em;
+  }
+  .rl-h2 {
+    font-size: 34px;
+  }
+  .rl-h3 {
+    font-size: 34px;
+    margin: 14px 0 12px;
+  }
+  .rl-h4 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .rl-lede {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #2b2925;
+    margin: 16px 0 18px;
+  }
+  .rl-body {
+    font-size: 20px;
+    line-height: 1.65;
+    color: #1e1c19;
+  }
+  .rl-body p {
+    margin: 0 0 18px;
+  }
+  .rl-lead {
+    margin: 14px 0 0;
+  }
+  .rl-small {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #55514b;
+  }
+  .rl-eyebrow {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #0f6b5c;
+    margin: 0 0 14px;
+  }
+  .rl-eyebrow-s {
+    margin: 0 0 10px;
+  }
+  .rl-cite {
+    font-size: 0.72em;
+    vertical-align: super;
+    line-height: 0;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  /* top of page */
+  .rl-top {
+    padding-top: 44px;
+  }
+  .rl-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    color: #4a4640;
+  }
+  .rl-checked {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #0b5246;
+    font-weight: 600;
+  }
+  .rl-disclosure {
+    margin: 16px 0 0;
+    padding: 12px 16px;
+    border-left: 3px solid #b5431c;
+    background: #fbf6ef;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3b3833;
+  }
+  .rl-disclosure p {
+    margin: 0;
+  }
+  .rl-disclosure p + p {
+    margin-top: 6px;
+  }
+  .rl-tocnav {
+    margin-top: 22px;
+  }
+  .rl-toc {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rl .rl-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid #d6cfc4;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #1e1c19;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .rl .rl-toc a:hover {
+    border-color: #0f6b5c;
+    color: #0b5246;
+  }
+  .rl-hero {
+    margin: 28px 0 0;
+  }
+  .rl-hero img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #efe6da;
+  }
+  .rl-intro {
+    margin-top: 32px;
+  }
+  .rl-jump {
+    margin: 4px 0 20px;
+    padding: 18px 20px;
+    background: #f7f5f2;
+    border: 1px solid #e4e1dc;
+    border-radius: 14px;
+  }
+  .rl-jump-label {
+    margin: 0 0 10px;
+    font-weight: 700;
+    color: #1e1c19;
+  }
+  .rl-qls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rl .rl-ql {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px 0 6px;
+    border: 1px solid #d6cfc4;
+    border-radius: 999px;
+    background: #fff;
+    color: #1e1c19;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .rl .rl-ql:hover {
+    border-color: #0f6b5c;
+    color: #0b5246;
+  }
+  .rl-ql-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1b1b1b;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .rl .rl-ql-top {
+    border-color: #b5431c;
+    background: #fbf6ef;
+  }
+  .rl-ql-top .rl-ql-n {
+    background: #b5431c;
+  }
+
+  /* buying guide */
+  .rl-guide {
+    background: #f7f5f2;
+    padding: 64px 0;
+    border-top: 1px solid #e4e1dc;
+  }
+  .rl-guide-tight {
+    padding-top: 48px;
+  }
+  .rl-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .rl-guide-fig {
+    margin: 0;
+  }
+  .rl-guide-fig img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #ece5da;
+  }
+  .rl-guide-fig figcaption {
+    margin-top: 8px;
+  }
+  .rl-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .rl-panel {
+    background: #fff;
+    border: 1px solid #e4e1dc;
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .rl-panel .rl-h4 {
+    margin: 16px 0 8px;
+  }
+  .rl-panel p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .rl-icon-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #e3f1f0;
+    color: #0f6b5c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* picks */
+  .rl-picks-intro {
+    padding: 64px 0 48px;
+  }
+  .rl-pick {
+    padding: 32px 0;
+  }
+  .rl-pick:first-of-type {
+    padding-top: 56px;
+  }
+  .rl-pick:last-of-type {
+    padding-bottom: 64px;
+  }
+  .rl-pcard {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    background: #fff;
+    border: 1px solid #e4e1dc;
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .rl-pick:nth-of-type(odd) .rl-pcard {
+    background: #faf7f2;
+  }
+  .rl .rl-pcard-top {
+    background: #fbf6ef;
+    border: 2px solid #b5431c;
+  }
+  .rl-pimg {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .rl-pimg img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+  .rl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1b1b1b;
+    color: #fff;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 7px 13px;
+    border-radius: 999px;
+    line-height: 1.2;
+  }
+  .rl-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+  .rl-score {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #0f6b5c;
+  }
+  .rl-score-n {
+    background: #0f6b5c;
+    color: #fff;
+    padding: 6px 11px;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .rl-score-g {
+    background: #fff;
+    color: #0b5246;
+    padding: 6px 11px;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+  }
+  .rl-price {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .rl-price span {
+    color: #55514b;
+    font-weight: 400;
+  }
+  .rl-summary {
+    margin: 18px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #1e1c19;
+  }
+  .rl-pc {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .rl-pc li {
+    display: flex;
+    gap: 10px;
+  }
+  .rl-pc svg {
+    flex: none;
+    margin-top: 3px;
+  }
+  .rl-pc .rl-con {
+    color: #45413b;
+  }
+  .rl-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 22px;
+  }
+  .rl .rl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: #b5431c;
+    color: #fff;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+    border: 2px solid #b5431c;
+  }
+  .rl .rl-btn:hover {
+    background: #963714;
+    border-color: #963714;
+    color: #fff;
+  }
+  .rl .rl-btn-2 {
+    background: #fff;
+    color: #1b1b1b;
+    border: 2px solid #1b1b1b;
+  }
+  .rl .rl-btn-2:hover {
+    background: #1b1b1b;
+    color: #fff;
+    border-color: #1b1b1b;
+  }
+  .rl .rl-btn-lg {
+    min-width: 240px;
+    min-height: 56px;
+    font-size: 18px;
+  }
+  .rl-paid {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #55514b;
+  }
+  .rl-paid-light {
+    color: #d8d3cc;
+  }
+  .rl-note {
+    margin: 10px 0 0;
+    font-size: 13px;
+  }
+
+  /* bottom line */
+  .rl-bl {
+    padding: 72px 0;
+    background: #1e1c19;
+    color: #fff;
+  }
+  .rl .rl-pcard-bl {
+    background: none;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    align-items: center;
+  }
+  .rl-pimg-bl {
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .rl-pill-light {
+    background: #fff;
+    color: #1b1b1b;
+  }
+  .rl .rl-bl-title {
+    color: #fff;
+    font-size: 40px;
+    margin: 16px 0 12px;
+  }
+  .rl-score-light {
+    border-color: #fff;
+  }
+  .rl-bl-note {
+    font-size: 17px;
+    font-weight: 700;
+    color: #efebe5;
+  }
+  .rl-bl-body {
+    margin: 20px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #efebe5;
+  }
+  .rl-pc-bl {
+    margin-top: 18px;
+    gap: 10px;
+    font-size: 18px;
+    color: #efebe5;
+  }
+  .rl-bl .rl-cite {
+    color: #8fd3c7;
+  }
+  .rl-bl .rl-cta-row {
+    margin-top: 26px;
+  }
+  .rl .rl-bl-small {
+    margin: 12px 0 0;
+    color: #d8d3cc;
+  }
+
+  /* FAQ */
+  .rl-faq-band {
+    padding: 64px 0;
+    background: #f7f5f2;
+    border-top: 1px solid #e4e1dc;
+  }
+  .rl-faq-title {
+    margin-bottom: 12px;
+  }
+  .rl-faq details {
+    border-bottom: 1px solid #e4e1dc;
+  }
+  .rl-faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 16px 0;
+  }
+  .rl-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .rl-chev {
+    transition: transform 0.2s;
+    flex: none;
+  }
+  .rl-faq details[open] .rl-chev {
+    transform: rotate(180deg);
+  }
+  .rl-ans {
+    font-size: 18px;
+    line-height: 1.65;
+    padding: 0 40px 22px 0;
+    margin: 0;
+  }
+
+  /* sources */
+  .rl-sources {
+    padding: 48px 0 56px;
+  }
+  .rl-src-title {
+    font-size: 24px;
+    margin: 0 0 12px;
+  }
+  .rl-src-list {
+    margin: 0;
+    padding-left: 22px;
+    display: grid;
+    gap: 10px;
+    color: #3b3833;
+  }
+  .rl-src-note {
+    margin: 16px 0 0;
+  }
+
+  @media (max-width: 960px) {
+    .rl-split {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .rl-guide-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .rl-pcard {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+    .rl-pimg {
+      max-width: 220px;
+    }
+  }
+  @media (max-width: 640px) {
+    .rl-wrap,
+    .rl-wide {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+    .rl-h1 {
+      font-size: 38px;
+    }
+    .rl-h2 {
+      font-size: 28px;
+    }
+    .rl-h3 {
+      font-size: 30px;
+    }
+    .rl-lede {
+      font-size: 18px;
+    }
+    .rl-body {
+      font-size: 18px;
+    }
+    .rl-guide-grid {
+      grid-template-columns: 1fr;
+    }
+    .rl-toc,
+    .rl-qls {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .rl .rl-ql {
+      white-space: nowrap;
+    }
+    .rl .rl-btn {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 14px;
+    }
+    .rl-cta-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .rl-paid {
+      text-align: center;
+    }
+    .rl-ans {
+      padding-right: 0;
+      font-size: 17px;
+    }
+    .rl .rl-bl-title {
+      font-size: 32px;
+    }
+  }
+</style>

@@ -766,7 +766,8 @@ export const trustCopy = {
   pledgeLink: 'Our mission and values',
   /** Links under the homepage "How we review" section. */
   standardLinks: ['how-we-test', 'editorial-policy', 'how-we-make-money', 'medical-review-board'],
-  /** Footer: the dark strip repeats these. */
-  stripLinks: ['about', 'editorial-policy', 'how-we-make-money', 'corrections', 'contact'],
+  /** Footer: trust pages grouped under "About HealthCheck" and "Policies". Every trust page must be in one. */
+  footerAbout: ['about', 'mission', 'team', 'medical-review-board', 'contact'],
+  footerPolicies: ['editorial-policy', 'how-we-test', 'how-we-make-money', 'advertising-policy', 'corrections', 'ai-policy'],
   reportError: 'Report an error',
 } as const;

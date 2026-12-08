@@ -34,6 +34,10 @@ export const bestDiabeticSocks: Roundup = {
     width: 1500,
     height: 1000,
   },
+  og: {
+    src: img('og.jpg'),
+    alt: 'The 5 Best Socks for Diabetics: a 2026 buyer’s guide from HealthCheck comparing seams, cuffs, padding and fit, beside crew socks in black, navy, grey, cream and white',
+  },
   intro: [
     'If you have diabetes, your socks have a bigger job than most. They sit against your skin all day. A tight cuff, a rough toe seam or a damp footbed can turn into a problem you might not feel right away.',
     "The good news? Finding a better pair isn't complicated. We compared five popular diabetic socks on the details that matter: seams, cuffs, padding, fit, fabric and value. Here's what we found, and who each one suits best.",
@@ -49,10 +53,10 @@ export const bestDiabeticSocks: Roundup = {
     heading: 'What makes for a good diabetic sock?',
     lead: '"Diabetic" is a label, not a standard. Skip the packaging and check for these six features, most of them straight from the American Diabetes Association [src:ada-feet].',
     image: {
-      src: img('buying-guide-illustration.jpg'),
-      alt: 'Simple line illustration of a light-colored sock with callouts marking a flat toe, a soft non-binding cuff and a cushioned sole',
-      width: 1200,
-      height: 900,
+      src: img('buying-guide-sock-diagram.jpg'),
+      alt: 'Illustration of a soft cream crew sock with a cutaway showing its cushioned sole, with callouts on the relaxed ribbed cuff, smooth toe and padded sole',
+      width: 1168,
+      height: 880,
     },
     caption: 'What to look for: a flat toe, a soft non-binding cuff and a cushioned sole.',
     points: [

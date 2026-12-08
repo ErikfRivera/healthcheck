@@ -53,7 +53,7 @@ const rel = (p: Pick) => (p.cta.paid ? 'sponsored nofollow noopener' : 'noopener
 const sourceLabel = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
-<Base title={r.seoTitle} description={r.meta} modified={r.updated} mdPath={path.replace(/\/$/, '.md')} ogImage={r.hero.src} ogImageAlt={r.hero.alt}>
+<Base title={r.seoTitle} description={r.meta} modified={r.updated} mdPath={path.replace(/\/$/, '.md')} ogImage={r.og?.src ?? r.hero.src} ogImageAlt={r.og?.alt ?? r.hero.alt}>
   <Fragment slot="head">
     <link
       rel="stylesheet"

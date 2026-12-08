@@ -1,6 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { scans } from './src/data/scans/index.ts';
 import { cities, floridaUpdated } from './src/data/locations/index.ts';
 import { statsPages } from './src/data/statistics/index.ts';
@@ -61,6 +64,33 @@ for (const r of Object.values(reviewers)) {
   if (latest) lastmod.set(`${site}${r.path}`, latest);
 }
 
+/**
+ * The chat widget (Base.astro) must never ship on a page under /reviews/.
+ * After the build, every file written there is read, and the build fails if
+ * one mentions the widget's host.
+ */
+const noChatWidgetOnReviews = {
+  name: 'no-chat-widget-on-reviews',
+  hooks: {
+    /** @param {{ dir: URL }} options */
+    'astro:build:done': ({ dir }) => {
+      const root = join(fileURLToPath(dir), 'reviews');
+      /** @type {string[]} */
+      const offenders = [];
+      /** @param {string} folder */
+      const walk = (folder) => {
+        for (const entry of readdirSync(folder, { withFileTypes: true })) {
+          const path = join(folder, entry.name);
+          if (entry.isDirectory()) walk(path);
+          else if (readFileSync(path, 'utf8').includes('leadconnectorhq')) offenders.push(path);
+        }
+      };
+      walk(root);
+      if (offenders.length) throw new Error(`Chat widget found on review pages:\n${offenders.join('\n')}`);
+    },
+  },
+};
+
 export default defineConfig({
   site,
   // Restored legacy pages are linked both as /faq and /faq/; both must resolve.
@@ -74,5 +104,6 @@ export default defineConfig({
         return date ? { ...item, lastmod: date } : item;
       },
     }),
+    noChatWidgetOnReviews,
   ],
 });

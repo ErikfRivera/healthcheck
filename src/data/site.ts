@@ -357,6 +357,7 @@ export const footer = {
   social: [
     { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/healthcheckorg' },
     { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/healthcheckorg' },
+    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/healthcheckorg/' },
   ],
   socialLabel: 'Follow HealthCheck',
 } as const;

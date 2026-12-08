@@ -41,6 +41,10 @@ export const bestSocksForNeuropathy: Roundup = {
     width: 806,
     height: 538,
   },
+  og: {
+    src: img('og.jpg'),
+    alt: 'The 5 Best Socks for Neuropathy: a 2026 buyer’s guide from HealthCheck comparing seams, cuffs, padding and warmth, beside soft grey socks and a green knit throw',
+  },
   intro: [
     "Numb toes. Pins and needles. Feet that burn at night, or feel cold no matter what. If you live with peripheral neuropathy, you know your feet don't always tell you what's going on. That's exactly why your socks matter.",
     "A good pair can't fix nerve damage, but it can help with pain. That means no rubbing seam you won't notice, no cuff that digs in, and soft padding where you need it. We compared five popular socks for neuropathy on those details. Here's what we found.",

@@ -5,7 +5,10 @@
  */
 const { chromium } = require('playwright');
 const R = require('path').resolve(__dirname, '../..') + '/';
-const jobs = [['og-best-diabetic-socks.html', 'public/reviews/best-diabetic-socks/og.jpg']];
+const jobs = [
+  ['og-best-diabetic-socks.html', 'public/reviews/best-diabetic-socks/og.jpg'],
+  ['og-best-socks-for-neuropathy.html', 'public/reviews/best-socks-for-neuropathy/og.jpg'],
+];
 (async () => {
   const b = await chromium.launch();
   for (const [src, out] of jobs) {

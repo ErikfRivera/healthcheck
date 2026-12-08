@@ -98,6 +98,8 @@ export interface Roundup {
   updatedLabel: string;
   checkedLabel: string;
   hero: RoundupImage;
+  /** Share image (og:image), 1200 x 630, with text. Falls back to the hero photo. Rendered by brand/tools/render-roundup-og.cjs. */
+  og?: { src: string; alt: string };
   intro: string[];
   /** Pill links under the byline. */
   toc?: { id: string; label: string }[];

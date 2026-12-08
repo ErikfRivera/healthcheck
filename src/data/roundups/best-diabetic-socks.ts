@@ -34,6 +34,10 @@ export const bestDiabeticSocks: Roundup = {
     width: 1500,
     height: 1000,
   },
+  og: {
+    src: img('og.jpg'),
+    alt: 'The 5 Best Socks for Diabetics: a 2026 buyer’s guide from HealthCheck comparing seams, cuffs, padding and fit, beside crew socks in black, navy, grey, cream and white',
+  },
   intro: [
     'If you have diabetes, your socks have a bigger job than most. They sit against your skin all day. A tight cuff, a rough toe seam or a damp footbed can turn into a problem you might not feel right away.',
     "The good news? Finding a better pair isn't complicated. We compared five popular diabetic socks on the details that matter: seams, cuffs, padding, fit, fabric and value. Here's what we found, and who each one suits best.",

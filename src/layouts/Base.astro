@@ -25,6 +25,8 @@ const mobileTuned = !Astro.url.pathname.startsWith('/reviews/diabetic-gift-guide
 /* The default share image has its own description; a page that sets its own image sets its own alt. */
 const ogImageAlt = Astro.props.ogImageAlt ?? (ogImage === '/og.png' ? site.shareImageAlt : undefined);
 const ogImageUrl = new URL(ogImage, Astro.site).href;
+/* The chat widget never loads on anything under /reviews/. The build fails if it does (astro.config.mjs). */
+const chatWidget = !/^\/reviews(\/|$)/.test(Astro.url.pathname);
 
 /**
  * Search results cut a title at about 60 characters, and what gets cut is the
@@ -110,5 +112,15 @@ const docTitle = title.length > TITLE_MAX ? bareTitle : title;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    {
+      chatWidget && (
+        <script
+          is:inline
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6b177a9ff836a040baadac5d"
+        />
+      )
+    }
   </body>
 </html>

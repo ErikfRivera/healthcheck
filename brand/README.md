@@ -39,6 +39,20 @@ Rules:
 | `facebook-page-preview.png` | — | How the two look together on a desktop page. Not for upload. |
 | `facebook-page-preview-reviews.png` | — | The same, with the reviews cover. Not for upload. |
 
+## LinkedIn (`social/`)
+
+| File | Size | Notes |
+| --- | --- | --- |
+| `linkedin-cover-2256x382.png` | 2256 × 382 | **Upload this.** The company page cover at 2x LinkedIn's 1128 × 191, so it stays sharp on high-density screens. Headline "Independent research for every health purchase" and six condition tiles on linen. |
+| `linkedin-cover-1128x191.png` | 1128 × 191 | The same at 1x, if an upload ever needs the exact size. |
+| `linkedin-page-preview.png` | — | Approximate desktop page header, with the logo overlapping the cover. Not for upload. |
+
+Logo: `facebook-profile-1080.png` (the crimson stacked lockup) works as the page logo; LinkedIn shows it square.
+
+Tagline (120 characters max): "Independent guides to health products, scans and tests. Every claim sourced. No paid rankings, ever."
+
+On desktop LinkedIn lays the page logo over the cover's bottom-left corner, and on phones it crops the sides, so the left 230px stay empty and the content sits between x 250 and 1080 (at 1x). Source: `tools/linkedin-cover.html`, laid out at 1128 × 191 CSS px and rendered at 2x with Playwright, like the Facebook cover.
+
 ## Regenerating
 
 `tools/generate_logo.py` rebuilds every SVG, and `public/logo.svg` and

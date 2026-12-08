@@ -51,10 +51,10 @@ export const bestSocksForNeuropathy: Roundup = {
     heading: 'What makes for a good neuropathy sock?',
     lead: 'Neuropathy can dull feeling or make even light touch hurt [src:mayo][src:ninds]. So the best sock is the one you barely notice. Look for these six things.',
     image: {
-      src: img('buying-guide-illustration.jpg'),
-      alt: 'Illustration of a soft cream crew sock with a cutaway showing its cushioned sole, with callouts on the relaxed cuff, smooth toe and padding',
-      width: 762,
-      height: 571,
+      src: img('buying-guide-sock-diagram.jpg'),
+      alt: 'Illustration of a soft cream crew sock with a cutaway showing its cushioned sole, with callouts on the relaxed ribbed cuff, smooth toe and padded sole',
+      width: 1168,
+      height: 880,
     },
     caption: 'What to look for: a flat toe, a soft non-binding cuff and a cushioned sole.',
     points: [

@@ -1,0 +1,35 @@
+---
+/**
+ * Blotout EdgeTag: loads the edge tag from iizlu.healthcheck.org and fires a PageView.
+ * Used in <head> on the review pages that feature Circufiber: the two sock roundups
+ * (via components/roundup/Roundup.astro) and the diabetic gift guide.
+ */
+---
+
+<script is:inline>
+  const edgeURL = 'https://iizlu.healthcheck.org';
+
+  !(function (u) {
+    window.edgetag =
+      window.edgetag ||
+      function () {
+        (edgetag.stubs = edgetag.stubs || []).push(arguments);
+      };
+    const t = document.createElement('script');
+    (t.type = 'text/javascript'), (t.src = u), (t.async = !0);
+    const e = document.getElementsByTagName('script')[0];
+    e.parentNode.insertBefore(t, e);
+  })(`${edgeURL}/load`);
+  !(function () {
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
+    const userId = params.get('et_u_id') || '';
+    edgetag('init', {
+      edgeURL,
+      disableConsentCheck: true,
+      userId,
+    });
+  })();
+
+  edgetag('tag', 'PageView');
+</script>

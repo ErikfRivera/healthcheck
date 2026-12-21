@@ -1,6 +1,7 @@
 ---
 /**
- * PostHog for the Circufiber review pages, sent to the Circufiber project.
+ * PostHog for the Circufiber review pages, sent to the Circufiber project, plus the click handoff
+ * that carries ad click IDs, UTMs and PostHog IDs to circufiber.com.
  * Used in <head> next to BlotoutTag: the two sock roundups (via components/roundup/Roundup.astro)
  * and the diabetic gift guide. Kept off the rest of the site so other pages don't land in Circufiber's data.
  */
@@ -14,4 +15,42 @@
     defaults: '2026-05-30',
     person_profiles: 'identified_only',
   });
+
+  // Circufiber handoff: on click, carry the ad click IDs and UTMs this visitor landed with, plus their
+  // PostHog IDs, onto circufiber.com links. Google needs the gclid on circufiber.com to credit the sale
+  // to the ad, and circufiber.com reads ph_did/ph_sid to continue the same PostHog person and session.
+  // Blotout adds et_u_id on its own.
+  (function () {
+    var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    var STORE = 'hc_ad_params';
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem(STORE) || '{}') || {}; } catch (e) {}
+    var here = new URLSearchParams(location.search);
+    var landed = {};
+    var hasNew = false;
+    for (var i = 0; i < KEYS.length; i++) {
+      var v = here.get(KEYS[i]);
+      if (v) { landed[KEYS[i]] = v; hasNew = true; }
+    }
+    if (hasNew) {
+      saved = landed;
+      try { sessionStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+    }
+    function handoff(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (!/(^|\.)circufiber\.com$/.test(u.hostname)) return;
+      for (var k in saved) { if (!u.searchParams.has(k)) u.searchParams.set(k, saved[k]); }
+      var ph = window.posthog;
+      if (ph && ph.__loaded) {
+        var id = ph.get_distinct_id(), sid = ph.get_session_id ? ph.get_session_id() : '';
+        if (id) u.searchParams.set('ph_did', id);
+        if (sid) u.searchParams.set('ph_sid', sid);
+      }
+      a.href = u.toString();
+    }
+    document.addEventListener('click', handoff, true);
+    document.addEventListener('auxclick', handoff, true);
+  })();
 </script>

@@ -153,8 +153,6 @@ export interface Scan {
     bodyLocation: string[];
     /** Conditions the test screens for, as plain names. */
     usedToDiagnose: string[];
-    /** MeSH or Wikidata URL for the test itself, for entity disambiguation. */
-    sameAs?: string[];
   };
 }
 

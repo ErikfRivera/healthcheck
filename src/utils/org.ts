@@ -19,13 +19,12 @@ export function organizationNode(origin: string) {
     slogan: org.tagline,
     description: siteSummary,
     disambiguatingDescription: footer.disclaimer,
-    founder: { '@type': 'Person', name: org.founder },
+    founder: { '@type': 'Person', '@id': abs('/about/#founder'), name: org.founder },
     publishingPrinciples: abs('/editorial-policy/'),
     ethicsPolicy: abs('/editorial-policy/#independence'),
     correctionsPolicy: abs('/corrections/'),
     actionableFeedbackPolicy: abs('/contact/'),
     ownershipFundingInfo: abs('/how-we-make-money/'),
-    masthead: abs('/team/'),
     sameAs: footer.social.map((s) => s.href),
   };
 }

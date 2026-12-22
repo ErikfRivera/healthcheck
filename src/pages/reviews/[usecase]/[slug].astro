@@ -78,8 +78,25 @@ const graph = {
       publisher: { '@id': new URL('#organization', origin).href },
       isPartOf: { '@id': new URL('#website', origin).href },
       breadcrumb: { '@id': `${url}#breadcrumb` },
+      mainEntity: { '@id': `${url}#article` },
       speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.art-title', '.art-answer', '#takeaways-list'] },
-      citation: a.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, publisher: s.publisher, url: s.url })),
+    },
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      url,
+      headline: a.question,
+      description: a.meta,
+      inLanguage: 'en-US',
+      datePublished: a.published,
+      dateModified: a.updated,
+      author: { '@type': 'Organization', '@id': new URL('#organization', origin).href, name: site.name, url: origin },
+      publisher: { '@id': new URL('#organization', origin).href },
+      citation: a.sources.map((s) => ({
+        '@type': 'CreativeWork', name: s.title, url: s.url,
+        publisher: { '@type': 'Organization', name: s.publisher },
+      })),
     },
     {
       '@type': 'BreadcrumbList',
@@ -454,4 +471,3 @@ const graph = {
     }
   }
 </style>
-

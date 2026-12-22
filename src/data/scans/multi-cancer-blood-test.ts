@@ -165,6 +165,5 @@ export const multiCancerBloodTest: Scan = {
     type: 'BloodTest',
     bodyLocation: ['Blood'],
     usedToDiagnose: ['Cancer', 'Pancreatic cancer', 'Ovarian cancer', 'Liver cancer', 'Colorectal cancer', 'Lung cancer'],
-    sameAs: ['https://www.wikidata.org/wiki/Q109542857'],
   },
 };

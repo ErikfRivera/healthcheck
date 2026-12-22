@@ -169,6 +169,5 @@ export const brainMri: Scan = {
     imagingTechnique: 'MRI',
     bodyLocation: ['Brain', 'Head', 'Cerebral arteries'],
     usedToDiagnose: ['Brain tumor', 'Intracranial aneurysm', 'Stroke', 'Multiple sclerosis', 'Hydrocephalus', 'Meningioma'],
-    sameAs: ['https://www.wikidata.org/wiki/Q161238'],
   },
 };

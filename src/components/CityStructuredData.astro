@@ -28,7 +28,12 @@ const pageUrl = new URL(cityPath(city), origin).href;
 const orgId = new URL('#organization', origin).href;
 const siteId = new URL('#website', origin).href;
 const placeId = `${pageUrl}#place`;
-const srcUrl = new Map(sources.map((s) => [s.id, s.url]));
+const state = {
+  '@type': 'State',
+  '@id': new URL('/fl/mri/#florida', origin).href,
+  name: 'Florida',
+  containedInPlace: { '@type': 'Country', name: 'United States' },
+};
 
 const businessType = {
   'Hospital outpatient': 'Hospital',
@@ -48,7 +53,7 @@ const graph = {
       name: city.city,
       containedInPlace: [
         { '@type': 'AdministrativeArea', name: city.county },
-        { '@type': 'State', name: 'Florida' },
+        state,
       ],
     },
     {
@@ -65,8 +70,8 @@ const graph = {
       about: {
         '@type': 'ImagingTest',
         name: 'Magnetic resonance imaging (MRI)',
-        imagingTechnique: 'MRI',
-        sameAs: ['https://www.wikidata.org/wiki/Q161238'],
+        imagingTechnique: 'https://schema.org/MRI',
+        sameAs: ['https://www.wikidata.org/entity/Q161238'],
       },
       contentLocation: { '@id': placeId },
       spatialCoverage: { '@id': placeId },
@@ -95,8 +100,9 @@ const graph = {
           '@type': businessType[pr.type],
           name: pr.name,
           address: pr.location,
-          url: srcUrl.get(pr.sourceId),
-          medicalSpecialty: 'Radiography',
+          // Price directories are citations on the page, not provider websites.
+          '@id': `${pageUrl}#provider-${encodeURIComponent(pr.name + '-' + pr.location)}`,
+          containedInPlace: { '@id': state['@id'] },
         },
       })),
     },

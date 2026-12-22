@@ -45,14 +45,21 @@ const profile = {
     url,
     sameAs: reviewer.profiles.map((p) => p.url),
     knowsAbout: [reviewer.specialty],
-    /* The pages this person reviewed; each of those names them back as reviewedBy. */
-    subjectOf: reviewed.map((s) => ({ '@id': new URL(`/scans/${s.slug}/#webpage`, origin).href })),
+    mainEntityOfPage: { '@id': `${url}#webpage` },
   },
 };
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     profile,
+    ...reviewed.map((s) => ({
+      '@type': 'MedicalWebPage',
+      '@id': new URL(`/scans/${s.slug}/#webpage`, origin).href,
+      url: new URL(`/scans/${s.slug}/`, origin).href,
+      headline: s.title,
+      reviewedBy: { '@id': `${url}#person` },
+      lastReviewed: s.reviewedBy?.date,
+    })),
     breadcrumbNode(origin, url, [
       [trustPage('medical-review-board').title, trustPath('medical-review-board')],
       [title, reviewer.path],

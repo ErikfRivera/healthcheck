@@ -161,6 +161,5 @@ export const skinCancerScreening: Scan = {
     type: 'MedicalProcedure',
     bodyLocation: ['Skin'],
     usedToDiagnose: ['Melanoma', 'Basal cell carcinoma', 'Squamous cell carcinoma', 'Actinic keratosis'],
-    sameAs: ['https://www.wikidata.org/wiki/Q7535248'],
   },
 };

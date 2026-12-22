@@ -282,6 +282,5 @@ export const dexaScan: Scan = {
     imagingTechnique: 'XRay',
     bodyLocation: ['Lumbar spine', 'Hip', 'Whole body'],
     usedToDiagnose: ['Osteoporosis', 'Osteopenia', 'Vertebral compression fracture'],
-    sameAs: ['https://www.wikidata.org/wiki/Q1222163', 'https://meshb.nlm.nih.gov/record/ui?ui=D015519'],
   },
 };

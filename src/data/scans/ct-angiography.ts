@@ -178,6 +178,5 @@ export const ctAngiography: Scan = {
     imagingTechnique: 'CT',
     bodyLocation: ['Heart', 'Coronary arteries'],
     usedToDiagnose: ['Coronary artery disease', 'Coronary artery stenosis', 'Coronary atherosclerosis', 'Anomalous coronary artery'],
-    sameAs: ['https://www.wikidata.org/wiki/Q5171184'],
   },
 };

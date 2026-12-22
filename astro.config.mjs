@@ -91,6 +91,54 @@ const noChatWidgetOnReviews = {
   },
 };
 
+// Check the emitted HTML, including any schema written by other templates.
+const checkStructuredData = {
+  name: 'check-structured-data',
+  hooks: {
+    /** @param {{ dir: URL }} options */
+    'astro:build:done': ({ dir }) => {
+      const root = fileURLToPath(dir);
+      /** @param {string} path */
+      const graph = (path) => {
+        const html = readFileSync(join(root, path, 'index.html'), 'utf8');
+        const nodes = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+          .flatMap(([, raw]) => {
+            const data = JSON.parse(raw);
+            return data['@graph'] ?? data;
+          });
+        if (!nodes.length || nodes.some(n => n['@type'] === 'Organization' && n.masthead))
+          throw new Error(`Missing graph or invalid publisher at ${path}`);
+        return nodes;
+      };
+      for (const scan of scans) {
+        const path = `scans/${scan.slug}`;
+        const nodes = graph(path);
+        const page = nodes.find(n => n['@type'] === 'MedicalWebPage');
+        const test = nodes.find(n => n['@id'] === page?.mainEntity?.['@id']);
+        // No verified exact identity for these specific tests. Review additions individually.
+        if (!test || test.sameAs || test.mainEntityOfPage?.['@id'] !== page['@id'] ||
+            page.specialty === 'https://schema.org/Radiography' || test.procedureType === 'PhysicalExam' ||
+            (scan.reviewedBy && !page.reviewedBy?.['@id']))
+          throw new Error(`Invalid scan identity or review metadata at ${path}`);
+      }
+      for (const article of publishedArticles) {
+        const path = `reviews/${article.useCase}/${article.slug}`;
+        const nodes = graph(path);
+        const page = nodes.find(n => n['@type'] === 'MedicalWebPage');
+        const item = nodes.find(n => n['@type'] === 'Article');
+        if (!item || !page || item.mainEntityOfPage?.['@id'] !== page['@id'] ||
+            page.mainEntity?.['@id'] !== item['@id'])
+          throw new Error(`Broken article relationship at ${path}`);
+      }
+      const latest = graph('').find(n => n['@id'] === site + '/#latest');
+      const urls = [...hubPage.latest.side, ...hubPage.latest.more].filter(c => c.href).map(c => site + c.href);
+      if (latest?.numberOfItems !== urls.length ||
+          JSON.stringify(latest.itemListElement.map(i => i.url)) !== JSON.stringify(urls))
+        throw new Error('Homepage list does not match the published cards');
+    },
+  },
+};
+
 export default defineConfig({
   site,
   // Restored legacy pages are linked both as /faq and /faq/; both must resolve.
@@ -105,5 +153,6 @@ export default defineConfig({
       },
     }),
     noChatWidgetOnReviews,
+    checkStructuredData,
   ],
 });

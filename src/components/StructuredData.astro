@@ -12,11 +12,12 @@ import { scans } from '../data/site';
 import { hubPage, useCases } from '../data/reviews/catalog';
 import { useCaseIntros } from '../data/reviews/articles';
 import { organizationNode, websiteNode } from '../utils/org';
-import { publishedArticles, articlePath } from '../data/articles';
+import { publishedArticles } from '../data/articles';
 
 const origin = Astro.site?.href ?? '/';
 const abs = (path: string) => new URL(path, origin).href;
 
+const latest = [...hubPage.latest.side, ...hubPage.latest.more].filter((card) => card.href);
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,18 +35,18 @@ const graph = {
       publisher: { '@id': abs('#organization') },
       dateModified: [hubPage.updated, ...scans.map((s) => s.updated), ...publishedArticles.map((a) => a.updated)].sort().at(-1),
       mainEntity: { '@id': abs('#conditions') },
-      hasPart: { '@id': abs('#latest') },
+      mentions: { '@id': abs('#latest') },
     },
     {
       '@type': 'ItemList',
       '@id': abs('#latest'),
       name: hubPage.latest.heading,
-      numberOfItems: publishedArticles.length,
-      itemListElement: publishedArticles.map((a, i) => ({
+      numberOfItems: latest.length,
+      itemListElement: latest.map((a, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: a.question,
-        url: abs(articlePath(a)),
+        name: a.title,
+        url: abs(a.href!),
       })),
     },
     {

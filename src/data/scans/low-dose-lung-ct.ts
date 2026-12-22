@@ -169,6 +169,5 @@ export const lowDoseLungCt: Scan = {
     imagingTechnique: 'CT',
     bodyLocation: ['Lungs', 'Chest'],
     usedToDiagnose: ['Lung cancer', 'Pulmonary nodule', 'Emphysema'],
-    sameAs: ['https://www.wikidata.org/wiki/Q6692996'],
   },
 };

@@ -174,6 +174,5 @@ export const fullBodyMri: Scan = {
     imagingTechnique: 'MRI',
     bodyLocation: ['Head', 'Neck', 'Chest', 'Abdomen', 'Pelvis', 'Spine'],
     usedToDiagnose: ['Cancer', 'Intracranial aneurysm', 'Fatty liver disease', 'Renal cyst', 'Degenerative disc disease'],
-    sameAs: ['https://www.wikidata.org/wiki/Q7998200'],
   },
 };

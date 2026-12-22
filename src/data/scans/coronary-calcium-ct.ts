@@ -177,6 +177,5 @@ export const coronaryCalciumCt: Scan = {
     imagingTechnique: 'CT',
     bodyLocation: ['Heart', 'Coronary arteries'],
     usedToDiagnose: ['Coronary artery disease', 'Coronary atherosclerosis', 'Atherosclerotic cardiovascular disease risk'],
-    sameAs: ['https://www.wikidata.org/wiki/Q5171187'],
   },
 };

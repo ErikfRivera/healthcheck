@@ -170,6 +170,5 @@ export const abdominalUltrasound: Scan = {
     imagingTechnique: 'Ultrasound',
     bodyLocation: ['Liver', 'Gallbladder', 'Pancreas', 'Spleen', 'Kidneys', 'Abdominal aorta'],
     usedToDiagnose: ['Abdominal aortic aneurysm', 'Gallstones', 'Fatty liver disease', 'Kidney stones', 'Hydronephrosis', 'Splenomegaly'],
-    sameAs: ['https://www.wikidata.org/wiki/Q4667086'],
   },
 };

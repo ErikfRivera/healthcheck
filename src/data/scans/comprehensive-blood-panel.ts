@@ -178,6 +178,5 @@ export const comprehensiveBloodPanel: Scan = {
     type: 'BloodTest',
     bodyLocation: ['Blood'],
     usedToDiagnose: ['Type 2 diabetes', 'Prediabetes', 'Dyslipidemia', 'Elevated lipoprotein(a)', 'Anemia', 'Hypothyroidism', 'Vitamin D deficiency', 'Chronic kidney disease'],
-    sameAs: ['https://www.wikidata.org/wiki/Q848262'],
   },
 };

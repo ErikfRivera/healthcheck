@@ -63,10 +63,10 @@ const graph = {
       about: {
         '@type': 'ImagingTest',
         name: 'Magnetic resonance imaging (MRI)',
-        imagingTechnique: 'MRI',
-        sameAs: ['https://www.wikidata.org/wiki/Q161238'],
+        imagingTechnique: 'https://schema.org/MRI',
+        sameAs: ['https://www.wikidata.org/entity/Q161238'],
       },
-      spatialCoverage: { '@type': 'State', name: 'Florida' },
+      spatialCoverage: { '@type': 'State', '@id': `${pageUrl}#florida`, name: 'Florida' },
       citation: sources.map((s) => ({
         '@type': 'CreativeWork',
         name: s.title,

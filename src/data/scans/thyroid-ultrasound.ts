@@ -149,6 +149,5 @@ export const thyroidUltrasound: Scan = {
     imagingTechnique: 'Ultrasound',
     bodyLocation: ['Thyroid gland', 'Neck'],
     usedToDiagnose: ['Thyroid nodule', 'Goiter', 'Thyroiditis', 'Thyroid cancer', 'Cervical lymphadenopathy'],
-    sameAs: ['https://www.wikidata.org/wiki/Q7799902'],
   },
 };

@@ -169,6 +169,5 @@ export const cardiacMri: Scan = {
     imagingTechnique: 'MRI',
     bodyLocation: ['Heart', 'Pericardium', 'Thoracic aorta'],
     usedToDiagnose: ['Cardiomyopathy', 'Myocarditis', 'Heart failure', 'Cardiac amyloidosis', 'Congenital heart disease', 'Valvular heart disease', 'Myocardial scar'],
-    sameAs: ['https://www.wikidata.org/wiki/Q1035226'],
   },
 };

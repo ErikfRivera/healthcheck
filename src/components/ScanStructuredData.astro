@@ -52,11 +52,11 @@ const test: Record<string, unknown> = {
   alternateName: scan.aka,
   description: stripCites(scan.answer),
   url: pageUrl,
-  ...(scan.schema.imagingTechnique && { imagingTechnique: scan.schema.imagingTechnique }),
+  ...(scan.schema.imagingTechnique && { imagingTechnique: `https://schema.org/${scan.schema.imagingTechnique}` }),
   ...(scan.schema.type === 'MedicalProcedure'
-    ? { bodyLocation: scan.schema.bodyLocation.join(', '), procedureType: 'PhysicalExam' }
+    ? { bodyLocation: scan.schema.bodyLocation.join(', '), procedureType: scan.slug === 'skin-cancer-screening' ? 'https://schema.org/NoninvasiveProcedure' : undefined }
     : { usedToDiagnose: conditions }),
-  ...(scan.schema.sameAs?.length && { sameAs: scan.schema.sameAs }),
+  mainEntityOfPage: { '@id': pageId },
 };
 
 const graph = {
@@ -78,11 +78,11 @@ const graph = {
       mainEntity: { '@id': testId },
       dateModified: scan.updated,
       ...(reviewedBy && { reviewedBy }),
-      // The medical review date when there is one; otherwise the content review.
-      lastReviewed: scan.reviewedBy?.date ?? scan.updated,
+      lastReviewed: scan.reviewedBy?.date,
       audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
       medicalAudience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
-      specialty: 'https://schema.org/Radiography',
+      ...(scan.schema.type === 'BloodTest' && { specialty: 'https://schema.org/LaboratoryScience' }),
+      ...(scan.slug === 'skin-cancer-screening' && { specialty: 'https://schema.org/Dermatology' }),
       citation: scan.sources.map((s) => ({
         '@type': 'CreativeWork',
         name: s.title,
